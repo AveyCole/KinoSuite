@@ -71,6 +71,8 @@ BUILTIN_APP_SPECS: List[Dict[str, Any]] = [
         "bg_hex": "#211018",
         "exe_candidates": ["KinoCut.exe", os.path.join("KinoCut", "KinoCut.exe")],
         "folder_rel": "KinoCut",
+        "source_entry": "editor.py",
+        "build_entry": "Build KinoCut.ps1",
         "extensions": [".kcut", ".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v", ".ts"],
         "cloud_rel": [".kinocloud", os.path.join("KinoCut", ".kinocloud")],
         "plugin_rel": [os.path.join("KinoCut", "plugins")],
@@ -202,7 +204,8 @@ def discover_suite_apps(suite_root: str, cfg: SuiteConfig) -> List[KinoAppInfo]:
         folder = os.path.join(suite_root, sp["folder_rel"])
         if not os.path.isdir(folder):
             folder = suite_root
-        main_py = os.path.join(folder, "main.py") if os.path.isfile(os.path.join(folder, "main.py")) else ""
+        entry = os.path.join(suite_root, sp["folder_rel"], sp.get("source_entry", "main.py"))
+        main_py = entry if os.path.isfile(entry) else ""
         tests_dir = os.path.join(folder, "tests")
         test_script = ""
         if os.path.isdir(tests_dir):
@@ -211,7 +214,7 @@ def discover_suite_apps(suite_root: str, cfg: SuiteConfig) -> List[KinoAppInfo]:
                     test_script = os.path.join(tests_dir, fn)
                     break
         build_script = ""
-        for bname in ("build_launcher.ps1", "build_exe.py", "build_standalone.ps1"):
+        for bname in filter(None, (sp.get("build_entry"), "build_launcher.ps1", "build_exe.py", "build_standalone.ps1")):
             bp = os.path.join(folder, bname)
             if os.path.isfile(bp):
                 build_script = bp

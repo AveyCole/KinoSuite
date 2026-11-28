@@ -6,7 +6,7 @@
 
 | Badge | Application | Category | Highlights |
 | :---: | :--- | :--- | :--- |
-| **`Kc`** | **KinoCut** | Video & Motion | Non-linear video editing, timeline compositing, color grading & motion export |
+| **`Kc`** | [**KinoCut**](KinoCut/) | Video & Motion | Non-linear video editing, timeline compositing, color grading & motion export |
 | **`Ks`** | **KinoShop** | Photo & Raster | Non-destructive raster editing, layers, smart filters, brushes & export |
 | **`Kd`** | **KinoDraw** | Vector & Graphics | Precision Bezier vector illustration, artboards, typography, image trace & SVG |
 | **`Kw`** | **KinoWave** | Audio & Mastering | 32-bit float multitrack audio studio, 46+ DSP FX, spectrogram, MIDI & VST3/VST2 host |
@@ -18,7 +18,7 @@
 Download ready-to-run standalone Windows `.exe` executables directly from [**GitHub Releases**](https://github.com/AveyCole/KinoSuite/releases/latest):
 
 - **`KinoSuite.exe`** — Unified KinoSuite Hub (drop alongside any `Kino*.exe` apps to launch and route files)
-- **`KinoCut.exe`** — Non-linear Video Editor
+- [**`KinoCut.exe`**](https://github.com/AveyCole/KinoSuite/releases/latest/download/KinoCut.exe) — Non-linear video editor
 - **`KinoShop.exe`** — Raster Photo Editor
 - **`KinoDraw.exe`** — Vector Illustration Studio
 - **`KinoWave.exe`** — Multitrack Audio & VST3/VST2 Studio
@@ -45,6 +45,12 @@ python KinoWave/main.py
 python KinoFill/main.py
 python KinoPixel/main.py
 ```
+
+### Build KinoCut for Windows
+
+KinoCut uses a dedicated Windows host and bundles the editor, codecs, and
+offline transcription tools. Set up the [KinoCut build dependencies](KinoCut/README.md)
+and run `python build_releases.py kinocut` to produce `release_assets/KinoCut.exe`.
 
 ### Build Native Windows `.exe` Launchers
 

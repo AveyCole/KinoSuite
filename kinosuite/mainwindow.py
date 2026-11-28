@@ -988,11 +988,20 @@ class KinoSuiteHubWindow(QMainWindow):
             return
         self.txt_console.setPlainText(f"Running {app.build_script} ...\n")
         QApplication.processEvents()
-        if app.build_script.endswith(".ps1"):
+        timeout = 180
+        python = find_python_executable(windowed=False)
+        if app.app_id == "kinocut":
+            cmd = ["pwsh", "-NoProfile", "-File", app.build_script, "-Python", python]
+            timeout = 600
+        elif app.build_script.endswith(".ps1"):
             cmd = ["powershell", "-ExecutionPolicy", "Bypass", "-File", app.build_script]
         else:
-            cmd = [find_python_executable(windowed=False), app.build_script]
-        proc = subprocess.run(cmd, cwd=app.folder, capture_output=True, text=True, timeout=180)
+            cmd = [python, app.build_script]
+        try:
+            proc = subprocess.run(cmd, cwd=app.folder, capture_output=True, text=True, timeout=timeout)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            self.txt_console.appendPlainText(str(error))
+            return
         self.txt_console.appendPlainText(proc.stdout + "\n" + proc.stderr)
         self.txt_console.appendPlainText(f"\nExit code: {proc.returncode}")
         self.refresh_all()

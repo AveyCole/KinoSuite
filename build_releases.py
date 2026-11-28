@@ -70,6 +70,21 @@ def build_one(
     return out_exe
 
 
+def build_kinocut() -> None:
+    shell = shutil.which("pwsh")
+    if shell is None:
+        raise RuntimeError("Install PowerShell 7 to build KinoCut.")
+    folder = os.path.join(ROOT, "KinoCut")
+    script = os.path.join(folder, "Build KinoCut.ps1")
+    subprocess.run(
+        [shell, "-NoProfile", "-File", script, "-Python", sys.executable, "-Output", OUT_DIR],
+        cwd=folder,
+        check=True,
+    )
+    if not os.path.isfile(os.path.join(OUT_DIR, "KinoCut.exe")):
+        raise RuntimeError("KinoCut.exe is missing after the Windows build.")
+
+
 def sha256_file(path: str) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -140,10 +155,12 @@ def main() -> int:
             continue
         build_one(name, entry, ico, args, excl)
 
-    # Copy already-standalone KinoWave.exe & KinoCut.exe + all 5 showcase GBA ROMs
+    if not only or "kinocut" in only:
+        build_kinocut()
+
+    # Copy standalone KinoWave and the showcase GBA ROMs.
     for src, dst_name in [
         (os.path.join(ROOT, "KinoWave", "KinoWave.exe"), "KinoWave.exe"),
-        (os.path.join(ROOT, "KinoCut.exe"), "KinoCut.exe"),
         (os.path.join(ROOT, "KinoPixel", "examples", "starbit_quest.gba"), "starbit_quest.gba"),
         (os.path.join(ROOT, "KinoPixel", "examples", "bsl_fusion.gba"), "bsl_fusion.gba"),
         (os.path.join(ROOT, "KinoPixel", "examples", "legacy_rpg.gba"), "legacy_rpg.gba"),

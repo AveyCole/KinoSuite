@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KinoCut Preview</title>
+<link rel="icon" href="/kinocut.png" type="image/png">
+<style>
+html,body{margin:0;width:100%;height:100%;background:#000;color:#fff}
+body{display:grid;place-items:center}
+canvas{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+button{position:fixed;top:12px;right:12px;padding:7px 12px;border:1px solid #666;background:#191919;color:white;border-radius:4px;opacity:.5}
+button:hover,button:focus-visible{opacity:1}
+</style>
+<canvas id="previewScreen" aria-label="Detached KinoCut preview"></canvas>
+<button id="close" type="button">Close preview</button>
+<script>
+document.getElementById("close").onclick=()=>window.close();
+document.addEventListener("keydown",event=>{if(event.key==="Escape")window.close();});
+window.opener?.postMessage("kinocut-preview-ready",location.origin);
+</script>
+</html>

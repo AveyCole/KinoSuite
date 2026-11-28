@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinoCut</title>
+<link rel="icon" href="/kinocut.png" type="image/png">
+<link rel="stylesheet" href="/editor.css">
+<link rel="stylesheet" id="fontCatalog" href="/type-fonts/catalog.css">
+<script src="/loom-variants.js" defer></script>
+<script src="/loom-extra.js" defer></script>
+<script src="/loom-rack.js" defer></script>
+<script src="/loom-organic.js" defer></script>
+<script src="/loom-transitions.js" defer></script>
+<script src="/loom-editor.js" defer></script>
+<script src="/audition.js" defer></script>
+<script src="/editor.js" defer></script>
+<script src="/sequence-genie.js" defer></script>
+<script src="/excavator.js" defer></script>
+<script src="/projects.js" defer></script>
+<script src="/phone.js" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <h1 class="brand" aria-label="KinoCut"><img src="/kinocut.png" alt="" width="30" height="30"><span class="wordmark" aria-hidden="true">KinoCut</span></h1>
+  <div class="project-tools">
+    <details id="projectMenu">
+      <summary>Project <span aria-hidden="true">▾</span></summary>
+      <div class="project-menu-items" role="group" aria-label="Project actions">
+        <button id="newProject" type="button">New project</button>
+        <button id="openProject" type="button">Open project…</button>
+        <button id="saveProject" type="button">Save project…</button>
+      </div>
+    </details>
+    <input id="projectFile" type="file" accept=".kino" hidden>
+  </div>
+  <nav class="workspace-tabs" aria-label="Workspace">
+    <button id="editorTab" aria-pressed="true" aria-controls="editorWorkspace">Edit</button>
+    <button id="genieTab" aria-pressed="false" aria-controls="genieWorkspace">Sequence Genie</button>
+    <button id="excavatorTab" aria-pressed="false" aria-controls="excavatorWorkspace">Excavator</button>
+    <button id="phoneTab" aria-pressed="false" aria-controls="phoneWorkspace">Phone</button>
+  </nav>
+  <output id="phoneTransferStatus" aria-live="polite"></output>
+  <label class="output-device" title="Audio output"><span>Output</span><select id="audioOutput" aria-label="Audio output"><option value="">System default</option></select></label>
+  <button id="save" class="primary">Export <span aria-hidden="true">↓</span></button>
+</header>
+<main id="editorWorkspace">
+  <aside class="media panel">
+    <div class="panel-title"><h2>Media</h2><button id="import" title="Import video or audio">＋ Import</button></div>
+    <input id="files" type="file" multiple hidden>
+    <div id="assets"></div>
+    <p id="importStatus" role="status"></p>
+  </aside>
+  <section class="viewer" aria-label="Preview">
+    <div class="viewer-bar">
+      <span>Preview</span>
+      <select id="format" aria-label="Video aspect ratio">
+        <option value="1080,1920">9:16 · Vertical</option>
+        <option value="1920,1080">16:9 · Wide</option>
+        <option value="1080,1080">1:1 · Square</option>
+        <option value="720,1280">9:16 · 720p</option>
+      </select>
+      <div class="preview-controls">
+        <button type="button" data-fullscreen="preview">Fullscreen</button>
+        <button type="button" data-detach="preview">Second monitor</button>
+        <button id="cachePreview" type="button" title="Render this edit in the background for smoother preview">Cache preview</button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="preview" width="1080" height="1920" aria-label="Video preview and text positioning"></canvas>
+      <div id="textGuides" aria-hidden="true" hidden>
+        <div class="text-safe-area"></div>
+        <i class="text-guide vertical"></i><i class="text-guide horizontal"></i>
+        <i id="textGuideX" class="text-guide vertical locked" hidden></i>
+        <i id="textGuideY" class="text-guide horizontal locked" hidden></i>
+      </div>
+      <button type="button" class="exit-fullscreen">Exit fullscreen</button>
+      <div id="empty" class="empty"><span aria-hidden="true">▹</span><p>Add video or audio to start</p><button id="emptyImport">Import media</button></div>
+    </div>
+    <div class="transport">
+      <div class="timecode"><output id="clock">0:00.000</output><span class="slash">/</span><output id="total">0:00.000</output></div>
+      <div class="transport-buttons">
+        <button id="stepBack" type="button" title="Back one frame (←)" aria-label="Back one frame">‹</button>
+        <button id="play" title="Play or pause (Space)" aria-label="Play">▶</button>
+        <button id="stepForward" type="button" title="Forward one frame (→)" aria-label="Forward one frame">›</button>
+      </div>
+      <span class="key-hint" aria-hidden="true">J K L · I O · M</span>
+      <label class="snap-toggle"><input id="loopEditor" type="checkbox"> Loop</label>
+    </div>
+  </section>
+  <aside class="inspector panel" aria-label="Edit controls">
+    <div class="panel-title"><h2 id="inspectorTitle">Inspector</h2></div>
+    <div id="inspectorTabs" class="inspector-tabs" role="tablist" aria-label="Inspector sections" hidden>
+      <button type="button" role="tab" data-show="edit">Edit</button>
+      <button type="button" role="tab" data-show="smart">Smart</button>
+      <button type="button" role="tab" data-show="motion">Motion</button>
+      <button type="button" role="tab" data-show="look">Look</button>
+      <button type="button" role="tab" data-show="audio">Audio</button>
+    </div>
+    <p id="noSelection" class="hint">Select a clip or a text layer to edit it.</p>
+    <div id="audioFields" hidden>
+      <button id="detectBeats" type="button">Detect beats</button>
+      <p id="audioName" class="clip-name"></p>
+      <p id="audioRange" class="hint"></p>
+    </div>
+    <div id="layerFields" hidden>
+      <strong id="layerName"></strong>
+      <div class="field-grid">
+        <label>Start (s)<input id="layerStart" type="number" min="0" step=".033"></label>
+        <label>Length (s)<input id="layerLength" type="number" min=".033" step=".033"></label>
+        <label>Blend<select id="layerBlend"><option value="normal">Normal</option><option value="screen">Screen</option><option value="multiply">Multiply</option><option value="overlay">Overlay</option></select></label>
+        <label>Opacity %<input id="layerOpacity" type="number" min="0" max="100"></label>
+        <label>Mask inset %<input id="layerMask" type="number" min="0" max="48"></label>
+        <label class="snap-toggle"><input id="layerKeyEnabled" type="checkbox"> Chroma key</label>
+        <label>Key color<input id="layerKey" type="color"></label>
+        <label>Key tolerance %<input id="layerTolerance" type="number" min="1" max="80"></label>
+      </div>
+    </div>
+    <div id="clipFields" hidden>
+      <div class="field-grid smart-tools" data-tab="smart">
+        <button id="detectScenes" type="button">Split at scenes</button>
+        <button id="autoReframe" type="button">Track for 9:16</button>
+        <button id="faceReframe" type="button">Find face for 9:16</button>
+        <button id="clearReframe" type="button" disabled>Clear reframe</button>
+        <button id="splitBeats" type="button">Split at beats</button>
+        <button id="beatLoom" type="button">Pulse Loom on beats</button>
+        <button id="removeSilence" type="button">Remove silence</button>
+        <button id="transcribeClip" type="button">Transcript &amp; captions</button>
+        <label>Minimum pause (s)<input id="silenceThreshold" type="range" min=".15" max="2" step=".05" value=".45"></label>
+        <output id="silenceDuration">0.45 s</output>
+      </div>
+      <div class="field-grid" data-tab="audio">
+        <label>Clip volume %<input id="clipVolume" type="number" min="0" max="100" step="1"></label>
+        <label>Audio fade in (s)<input id="clipFadeIn" type="number" min="0" max="30" step=".05"></label>
+        <label>Audio fade out (s)<input id="clipFadeOut" type="number" min="0" max="30" step=".05"></label>
+      </div>
+      <div data-tab="edit">
+      <p id="clipName" class="clip-name"></p>
+      <label>Speed (×)<input id="speedValue" type="number" min=".1" max="8" step=".01" value="1"></label>
+      <input id="speed" type="range" min="0" max="1000" step="1" aria-label="Clip speed" aria-valuetext="1×">
+      <div class="quick"><button data-speed=".25">0.25×</button><button data-speed=".5">0.5×</button><button data-speed="1">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button data-speed="8">8×</button></div>
+      <div class="field-grid"><label>Source in (s)<input id="sourceIn" type="number" min="0" step=".01"></label><label>Source out (s)<input id="sourceOut" type="number" min="0" step=".01"></label></div>
+      <label class="check-row"><input id="stretchWide" type="checkbox"> Stretch to fill frame</label>
+      <div class="subhead"><h3>Crop</h3><button id="cropPreview" aria-pressed="false">Crop on video</button><button id="resetCrop">Reset</button></div>
+      <div class="field-grid" id="cropFields">
+        <label>Left %<input data-edge="0" type="number" min="0" max="95" step="1"></label>
+        <label>Right %<input data-edge="2" type="number" min="0" max="95" step="1"></label>
+        <label>Top %<input data-edge="1" type="number" min="0" max="95" step="1"></label>
+        <label>Bottom %<input data-edge="3" type="number" min="0" max="95" step="1"></label>
+      </div>
+      </div>
+      <div data-tab="look">
+      <div class="subhead"><h3>Temporal Loom FX</h3><button id="resetFx">Reset</button></div>
+      <div class="fx-presets"><select data-fx-preset aria-label="Load clip FX preset"></select><button type="button" data-save-fx>Save preset</button></div>
+      <div id="loomFields"></div>
+      <div class="fx-presets">
+        <button id="loadCube" type="button">Load .cube LUT</button>
+        <button id="clearCube" type="button" disabled>Remove LUT</button>
+        <input id="cubeFile" type="file" accept=".cube" hidden>
+      </div>
+      <button id="matchReference" type="button" title="Drop a reference image here or click to choose one">Match reference image</button>
+      <input id="referenceFile" type="file" accept="image/*" hidden>
+      </div>
+    </div>
+    <div id="textFields" hidden>
+      <div class="field-grid smart-tools" data-tab="smart">
+        <button id="trackOverlay" type="button">Track subject</button>
+        <button id="clearTrack" type="button" disabled>Clear track</button>
+        <button id="beatText" type="button">Pulse text on beats</button>
+      </div>
+      <div data-tab="edit">
+      <p class="text-position-hint">Drag text to position it. Hold Alt for free placement.</p>
+      <label>Text<textarea id="copy" rows="3" maxlength="500"></textarea></label>
+      <div id="emojis" class="quick emojis" aria-label="Insert emoji"></div>
+      <label>Font<select id="font"><option>Arial</option><option>Segoe UI</option><option>Bahnschrift</option><option>Georgia</option><option>Consolas</option><option>Impact</option><option>Trebuchet MS</option></select></label>
+      <div class="field-grid"><label>Size (px)<input id="size" type="number" min="12" max="400" step="1"></label><label>Color<input id="color" type="color"></label></div>
+      <label>Background<select id="background"><option value="none">None</option><option value="box">Box</option><option value="pill">Pill</option><option value="band">Full-width band</option><option value="lines">Each line</option></select></label>
+      <div class="field-grid" id="backgroundFields" hidden><label>Fill<input id="fill" type="color"></label><label>Opacity %<input id="fillOpacity" type="number" min="0" max="100" step="1"></label></div>
+      </div>
+      <div data-tab="motion">
+      <div class="field-grid times"><label>Start (s)<input id="start" type="number" min="0" step=".033"></label><label>End (s)<input id="end" type="number" min="0" step=".033"></label><button id="startHere">Start here</button><button id="endHere">End here</button></div>
+      <div class="field-grid"><label>Entrance<select id="textEntrance"></select></label><label>Exit<select id="textExit"></select></label></div>
+      <div class="field-grid"><label>Entrance (s)<input id="textEntranceLength" type="number" min=".1" max="10" step=".1"></label><label>Exit (s)<input id="textExitLength" type="number" min=".1" max="10" step=".1"></label></div>
+      </div>
+      <div data-tab="look">
+      <div class="subhead"><h3>Temporal Loom FX</h3><button id="resetTextFx">Reset</button></div>
+      <div class="fx-presets"><select data-fx-preset aria-label="Load text FX preset"></select><button type="button" data-save-fx>Save preset</button></div>
+      <div id="textLoomFields"></div>
+      </div>
+    </div>
+      <details id="textMotion" data-tab="motion" open hidden>
+        <summary>Motion keyframes</summary>
+        <div class="field-grid">
+          <label>Property<select id="motionProperty">
+            <option value="x">X position %</option><option value="y">Y position %</option>
+            <option value="scale">Scale %</option><option value="rotation">Rotation °</option>
+            <option value="opacity">Opacity %</option><option value="strength">Loom warp %</option>
+          </select></label>
+          <label>Value<input id="motionValue" type="number" step="1"></label>
+          <label>Ease into key<select id="motionEase"><option value="linear">Linear</option><option value="smooth">Ease in/out</option><option value="in">Ease in</option><option value="out">Ease out</option><option value="hold">Hold</option></select></label>
+          <button id="motionKey" type="button">Set at playhead</button>
+        </div>
+        <canvas id="motionCurve" width="240" height="70" aria-label="Animation curve. Click to seek."></canvas>
+        <button id="removeMotionKey" type="button">Remove key at playhead</button>
+      </details>
+  </aside>
+  <section class="timeline" aria-label="Timeline">
+    <div class="panel-title timeline-bar">
+      <h2>Timeline</h2>
+      <div class="tool-group" role="group" aria-label="Add to timeline">
+        <button id="addText">＋ Text</button>
+        <button id="addSticker" type="button">＋ Sticker</button>
+        <input id="stickerFile" type="file" accept=".png,.gif,image/png,image/gif" hidden>
+        <button id="addLayer" type="button" title="Add the selected video to the overlay lane">＋ Layer</button>
+      </div>
+      <div class="tool-group" role="group" aria-label="Edit">
+        <button id="split" title="Split clip at playhead (S)">Split <kbd>S</kbd></button>
+        <button id="delete" title="Delete selection (Delete)">Delete</button>
+        <button id="addMarker" type="button" title="Add a marker (M)">Marker <kbd>M</kbd></button>
+        <button id="pasteAttributes" type="button" title="Paste clip attributes (Ctrl+Shift+V)">Paste attributes</button>
+      </div>
+      <div class="tool-group" role="group" aria-label="History">
+        <button id="undoEdit" type="button" title="Undo last edit (Ctrl+Z)" aria-label="Undo" disabled>↶</button>
+        <button id="redoEdit" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>↷</button>
+      </div>
+      <button id="laneFades" type="button" aria-controls="automationLanes" aria-expanded="false">Fade curves</button>
+      <label class="snap-toggle switch"><input id="snapLanes" type="checkbox"> Snap</label>
+      <div class="timeline-zoom" role="group" aria-label="Timeline zoom">
+        <button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="zoomFit" type="button" title="Fit the timeline to the window">Fit</button>
+        <output id="zoomLevel" aria-label="Timeline zoom level">100%</output>
+      </div>
+      <progress id="trackingProgress" class="task-progress" max="100" aria-label="Subject tracking progress" hidden></progress>
+      <span id="editStatus" role="status"></span>
+    </div>
+    <div class="timeline-body">
+      <div class="track-labels"><span></span><span data-lane="text">Overlays</span><span data-lane="layer">Layer</span><span data-lane="video">Video</span><span data-lane="audio">Audio</span></div>
+      <div id="timelineViewport" class="timeline-viewport" tabindex="0" aria-label="Scrollable timeline">
+        <div id="tracks" class="tracks">
+          <div id="ruler" role="slider" tabindex="0" aria-label="Timeline position" aria-valuemin="0" aria-valuenow="0"></div>
+          <div id="markerTrack"></div>
+          <div id="textTrack" class="track"></div>
+          <div id="layerTrack" class="track"></div>
+          <div id="clipTrack" class="track"></div>
+          <div id="audioTrack" class="track" aria-label="Audio lane"></div>
+          <i id="playhead" aria-hidden="true"></i>
+          <i id="clipDropMarker" aria-hidden="true" hidden></i>
+          <i id="snapLockMarker" aria-hidden="true" hidden></i>
+        </div>
+      </div>
+    </div>
+    <div id="automationLanes" hidden aria-label="Lane fade automation"></div>
+    <div class="timeline-foot">
+      <div class="track-mixer" aria-label="Timeline audio mixer">
+        <div><label for="videoVolume">Video</label><input id="videoVolume" type="range" min="0" max="100" value="100"><button id="videoMute" type="button" aria-label="Mute video lane" aria-pressed="false">Mute</button></div>
+        <div><label for="audioVolume">Audio</label><input id="audioVolume" type="range" min="0" max="100" value="100"><button id="audioMute" type="button" aria-label="Mute audio lane" aria-pressed="false">Mute</button></div>
+      </div>
+      <p class="timeline-hint">Drag files onto a lane or a clip edge to trim. Ctrl + wheel zooms.</p>
+    </div>
+  </section>
+</main>
+<section id="genieWorkspace" class="genie-workspace" aria-label="Sequence Genie" hidden>
+  <form id="genieSetup" class="panel genie-setup">
+    <div class="panel-title"><h2>Sequence Genie</h2></div>
+    <div class="genie-fields">
+      <p class="section-label">Source</p>
+      <label>Video<select id="genieSource"></select></label>
+      <div class="field-grid">
+        <label>Source in (s)<input id="genieIn" type="number" min="0" step="any" value="0"></label>
+        <label>Source out (s)<input id="genieOut" type="number" min="0" step="any" value="0"></label>
+        <label>Step length (s)<input id="genieLength" type="number" min=".1" max="10" step="any" value=".5" required></label>
+        <label>Steps<input id="genieCount" type="number" min="1" max="128" value="8" required></label>
+      </div>
+      <button id="genieUseBeat" class="smart" type="button">Lock to detected beat</button>
+      <p class="section-label">Pattern</p>
+      <label>Order<select id="genieOrder"><option value="repeat">Random with repeats</option><option value="shuffle">Shuffle without repeats</option></select></label>
+      <label>Playback<select id="genieMode"><option value="once">Once</option><option value="loop">Loop</option><option value="ping">Ping-pong</option></select></label>
+      <label>Seed<input id="genieSeed" type="number" min="0" max="4294967295" step="1" placeholder="Random each time"></label>
+      <label>Library name<input id="genieName" type="text" maxlength="100" placeholder="Sequence Genie"></label>
+      <button class="primary" type="submit" id="genieGenerate">Generate</button>
+    </div>
+  </form>
+  <div class="genie-output">
+    <div class="genie-stage"><canvas id="genieCanvas" aria-label="Generated sequence preview"></canvas><button type="button" class="exit-fullscreen">Exit fullscreen</button></div>
+    <div class="genie-timeline">
+      <div class="genie-roll" id="genieRoll" aria-label="Generated steps"></div>
+      <div id="genieTrash" role="img" aria-label="Drop a step here to remove it" title="Drop a step here to remove it" aria-disabled="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
+        </svg>
+      </div>
+    </div>
+    <div class="genie-actions">
+      <button id="geniePlay" disabled>▶ Audition</button>
+      <button id="genieSave" class="primary" disabled>Resample to Media</button>
+      <button type="button" data-fullscreen="genieCanvas">Fullscreen</button>
+      <button type="button" data-detach="genieCanvas">Second monitor</button>
+      <progress id="genieProgress" max="100" hidden></progress>
+      <output id="genieStatus" role="status"></output>
+    </div>
+  </div>
+</section>
+<section id="excavatorWorkspace" class="excavator-workspace" aria-label="Excavator" hidden>
+  <form id="excavationSearch" class="panel">
+    <label class="excavation-query">Search or paste a public video page<input id="excavationQuery" type="search" placeholder="e.g. mission control, 16 mm ocean footage" required maxlength="2000"></label>
+    <label>Source<select id="excavationProvider"><option value="all">All collections</option><option value="commons">Wikimedia Commons</option><option value="archive">Internet Archive</option><option value="nasa">NASA</option><option value="page">Web page</option><option value="youtube">YouTube</option></select></label>
+    <label class="check-row" id="excavationFollowRow" hidden><input id="excavationFollow" type="checkbox"> Follow links on the same site</label>
+    <button class="primary" type="submit">Find video</button>
+    <div id="youtubeTools" hidden>
+      <button id="youtubeKeySettings" type="button">Set API key</button>
+      <button id="youtubeSearch" type="button">Open YouTube search</button>
+      <button id="youtubeStudio" type="button">Open YouTube Studio</button>
+    </div>
+  </form>
+  <output id="excavationStatus" role="status"></output>
+  <div id="excavationResults"></div>
+</section>
+<section id="phoneWorkspace" class="phone-workspace" aria-label="Phone transfer" hidden>
+  <ol class="phone-steps">
+    <li><strong>Open KinoPortal</strong><span>Start sharing on your phone over the same Wi-Fi or USB tethering.</span></li>
+    <li><strong>Match the code</strong><span>Find your phone here and check the code matches.</span></li>
+    <li><strong>Approve</strong><span>Tap Approve on Android to connect.</span></li>
+  </ol>
+  <div class="panel phone-connect">
+    <button id="phoneFind" class="primary" type="button">Find phone</button>
+    <button id="phoneDisconnect" type="button" hidden>Disconnect</button>
+    <div id="phoneChoices" hidden></div>
+    <div id="phoneComparison" hidden><output id="phoneCode" aria-label="Pairing code"></output><button id="phonePairCancel" type="button">Cancel</button></div>
+    <details id="phoneManual">
+      <summary>Use a pairing link</summary>
+      <form id="phoneConnect">
+        <label>KinoPortal pairing link<input id="phoneLink" type="password" placeholder="Paste the link from your Android phone" autocomplete="off" spellcheck="false"></label>
+        <button id="phonePair" type="submit">Connect</button>
+      </form>
+    </details>
+  </div>
+  <p class="hint" id="phoneHint">Start sharing in KinoPortal over the same Wi-Fi or USB tethering. Find your phone here, then check that the codes match and tap Approve on Android.</p>
+  <div id="phoneBrowser" class="panel" hidden>
+    <div class="panel-title phone-actions">
+      <button id="phoneUp" type="button">↑ Up</button>
+      <strong id="phonePath">Shared folder</strong>
+      <button id="phoneImport" class="primary" disabled>Import selected</button>
+    </div>
+    <div id="phoneItems"></div>
+  </div>
+  <div class="phone-progress"><progress id="phoneProgress" hidden></progress><button id="phoneCancel" type="button" hidden>Cancel transfer</button></div>
+  <label class="snap-toggle"><input id="phoneAppend" type="checkbox"> Append incoming videos to the timeline</label>
+  <div class="field-grid">
+    <button id="togglePhoneRemote" type="button">Start phone remote</button>
+    <label id="phoneRemoteField" hidden>Open on your phone over the same Wi-Fi
+      <input id="phoneRemoteLink" readonly>
+    </label>
+  </div>
+  <output id="phoneStatus" role="status" aria-live="polite"></output>
+</section>
+<dialog id="transcriptDialog" aria-labelledby="transcriptTitle">
+  <h2 id="transcriptTitle">Transcript</h2>
+  <p id="transcriptStatus" role="status"></p>
+  <progress id="transcriptProgress" class="task-progress" max="100" aria-label="Transcription progress" hidden></progress>
+  <div id="transcriptWords" aria-label="Transcript words"></div>
+  <form id="correctWordForm" hidden>
+    <label>Replacement text <input id="correctWordText" type="text" maxlength="80" required></label>
+    <button id="auditionWord" type="button">Play word</button>
+    <button id="applyWordCorrection" type="submit">Apply correction</button>
+  </form>
+  <div class="dialog-buttons">
+    <button id="closeTranscript" type="button">Close</button>
+    <button id="markTranscriptCuts" type="button" aria-pressed="false" disabled>Mark cuts</button>
+    <button id="markFillers" type="button" disabled>Select fillers</button>
+    <button id="cutWords" type="button" disabled>Cut selected</button>
+    <label><input id="bounceCaptions" type="checkbox"> Bouncing ball</label>
+    <button id="addCaptions" type="button" class="primary" disabled>Add captions</button>
+  </div>
+</dialog>
+<dialog id="markerDialog">
+  <form id="markerForm">
+    <h2>Timeline marker</h2>
+    <label>Name<input id="markerName" maxlength="60" required autofocus></label>
+    <label>Color<input id="markerColor" type="color"></label>
+    <div class="dialog-buttons">
+      <button id="removeMarker" type="button">Delete</button>
+      <button id="cancelMarker" type="button">Cancel</button>
+      <button type="submit" class="primary">Save marker</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="youtubeSignInDialog" aria-labelledby="youtubeSignInTitle">
+  <form id="youtubeSignInForm">
+    <h2 id="youtubeSignInTitle">Sign in to YouTube</h2>
+    <p>Sign in on YouTube in your browser, then choose a Netscape-format cookies file exported for youtube.com.</p>
+    <p>KinoCut uses the file for this retry and discards its temporary copy afterward.</p>
+    <div class="excavation-actions">
+      <button id="youtubeSignInOpen" type="button">Open YouTube</button>
+      <button id="youtubeSignInHelp" type="button">Cookie export guide</button>
+    </div>
+    <label>YouTube cookies file<input id="youtubeCookies" type="file" accept=".txt,text/plain" required></label>
+    <output id="youtubeSignInStatus" role="status"></output>
+    <div class="dialog-buttons">
+      <button id="youtubeSignInCancel" type="button">Cancel</button>
+      <button class="primary" type="submit">Retry import</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="youtubeKeyDialog" aria-labelledby="youtubeKeyTitle">
+  <form id="youtubeKeyForm">
+    <h2 id="youtubeKeyTitle">YouTube Data API key</h2>
+    <label>API key<input id="youtubeKey" type="password" autocomplete="off" minlength="20" maxlength="100" required autofocus></label>
+    <output id="youtubeKeyStatus" role="status"></output>
+    <div class="dialog-buttons">
+      <button id="youtubeKeyCancel" type="button">Cancel</button>
+      <button id="youtubeKeySave" class="primary" type="submit">Verify and save</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="fxPresetDialog" aria-labelledby="fxPresetTitle">
+  <form id="fxPresetForm">
+    <h2 id="fxPresetTitle">Save FX preset</h2>
+    <label>Preset name<input id="fxPresetName" maxlength="80" required></label>
+    <output id="fxPresetStatus" role="status"></output>
+    <div class="dialog-buttons"><button type="button" id="cancelFxPreset">Cancel</button><button type="submit" id="commitFxPreset" class="primary">Save preset</button></div>
+  </form>
+</dialog>
+<dialog id="projectDialog">
+  <form method="dialog">
+    <h2>KinoCut project</h2>
+    <label id="projectNaming">Project name<input id="projectName" maxlength="100" placeholder="KinoCut project"></label>
+    <output id="projectStatus" role="status"></output>
+    <div class="dialog-buttons"><button id="closeProject">Close</button><button id="prepareProject" type="button" class="primary">Prepare project</button><a id="projectDownload" class="primary" hidden>Save project file</a></div>
+  </form>
+</dialog>
+<dialog id="exportDialog">
+  <form method="dialog">
+    <h2>Export</h2>
+    <label id="videoNaming">File name<input id="project" maxlength="100" placeholder="KinoCut export"></label>
+    <label>Preset<select id="exportProfile">
+      <option value="mp4">MP4 · current project size</option>
+      <option value="youtube">YouTube · 1920 × 1080</option>
+      <option value="shorts">Shorts / Reels · 1080 × 1920</option>
+      <option value="prores">ProRes 422 HQ · MOV</option>
+      <option value="wav">Audio only · 24-bit WAV</option>
+    </select></label>
+    <div id="exportAudioEffects">
+      <label class="snap-toggle"><input id="exportDenoise" type="checkbox"> Denoise video audio</label>
+      <label>Optional RNNoise model<input id="exportRNNoise" type="file" accept=".rnnn"></label>
+      <label class="snap-toggle"><input id="exportDuck" type="checkbox"> Duck music under video audio</label>
+      <label class="snap-toggle"><input id="exportLoudness" type="checkbox"> Target −14 LUFS</label>
+    </div>
+    <p id="exportMessage" role="status"></p>
+    <progress id="exportProgress" value="0" max="100"></progress>
+    <div class="dialog-buttons"><button id="closeExport">Close</button><button id="prepareVideo" type="button" class="primary">Render</button><a id="download" class="primary" hidden>Download</a></div>
+  </form>
+</dialog>
+</body>
+</html>
