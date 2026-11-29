@@ -11,6 +11,12 @@
 | **`Kd`** | **KinoDraw** | Vector & Graphics | Precision Bezier vector illustration, artboards, typography, image trace & SVG |
 | **`Kw`** | **KinoWave** | Audio & Mastering | 32-bit float multitrack audio studio, 46+ DSP FX, spectrogram, MIDI & VST3/VST2 host |
 | **`Kf`** | **KinoFill** | PDF & Documents | PDF editing, interactive form filling, e-signatures, OCR, redaction & merging |
+| **`Kdo`** | [**KinoDoc**](KinoDoc/) | Documents | Word-style word processor |
+| **`Ksh`** | [**KinoSheet**](KinoSheet/) | Spreadsheets | Spreadsheet with 267 functions, Solver, pivots, Power Query & `.xlsx` round-trip |
+| **`Kp`** | [**KinoPoint**](KinoPoint/) | Presentations | Slide presentation app |
+| **`Km`** | [**KinoMotion**](KinoMotion/) | Video & Motion | Motion graphics studio |
+| **`Kco`** | [**KinoComic**](KinoComic/) | Comics | Comic & manga page maker |
+| **`Kpo`** | [**KinoPose**](KinoPose/) | 3D & Posing | Poser-style posing studio with an on-disk content library |
 
 ## Prebuilt Windows Downloads (No Python Required)
 
@@ -22,6 +28,13 @@ Download ready-to-run standalone Windows `.exe` executables directly from [**Git
 - **`KinoDraw.exe`** — Vector Illustration Studio
 - **`KinoWave.exe`** — Multitrack Audio & VST3/VST2 Studio
 - **`KinoFill.exe`** — PDF Editor & Form Studio
+
+### WebView2 apps (KinoDoc, KinoSheet, KinoPoint, KinoMotion, KinoComic, KinoPose)
+
+These are native Windows apps built on WebView2 — no Python required. Unzip the
+app's folder anywhere and double-click its `Kino*.exe`. They need .NET Framework
+4.7.2+ (built into Windows 10/11) and the WebView2 Runtime (bundled, or the one
+already on your PC). See each app's `README.md` and `RUN-ME.txt` for details.
 
 ## Quick Start (From Source)
 
