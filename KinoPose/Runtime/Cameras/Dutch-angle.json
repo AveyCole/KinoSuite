@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 2.6,
+  "focal": 42,
+  "kind": "camera",
+  "name": "Dutch-angle",
+  "phi": 1.5,
+  "theta": 0.35,
+  "ty": 0.9
+}

@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Side-kick",
+  "pose": {
+    "bones": {
+      "chest": [
+        0,
+        0,
+        6
+      ],
+      "foot.R": [
+        0,
+        0,
+        -12
+      ],
+      "foreArm.L": [
+        -30,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -20,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        -10,
+        -4
+      ],
+      "hips": [
+        0,
+        0,
+        -8
+      ],
+      "lowerLeg.L": [
+        8,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        6,
+        0,
+        0
+      ],
+      "spine": [
+        2,
+        0,
+        10
+      ],
+      "upperArm.L": [
+        -20,
+        0,
+        -40
+      ],
+      "upperArm.R": [
+        -10,
+        0,
+        30
+      ],
+      "upperLeg.L": [
+        0,
+        0,
+        -6
+      ],
+      "upperLeg.R": [
+        -8,
+        0,
+        72
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

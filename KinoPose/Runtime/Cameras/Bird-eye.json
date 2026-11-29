@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 4.5,
+  "focal": 32,
+  "kind": "camera",
+  "name": "Bird-eye",
+  "phi": 0.45,
+  "theta": 0.0,
+  "ty": 0.7
+}

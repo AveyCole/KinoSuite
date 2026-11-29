@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "base": "brute",
+  "kind": "figure",
+  "name": "Gus",
+  "outfit": {
+    "cHair": "#6e3f1f",
+    "cSkin": "#d9a075",
+    "cSkirt": "#8a6a42",
+    "cTop": "#5a3a2a",
+    "cVest": "#3a2418"
+  },
+  "scale": 1.06
+}

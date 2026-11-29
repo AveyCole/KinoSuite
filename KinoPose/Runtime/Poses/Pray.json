@@ -1,0 +1,66 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Pray",
+  "pose": {
+    "bones": {
+      "chest": [
+        4,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -88,
+        -28,
+        -8
+      ],
+      "foreArm.R": [
+        -88,
+        28,
+        8
+      ],
+      "hand.L": [
+        -20,
+        0,
+        10
+      ],
+      "hand.R": [
+        -20,
+        0,
+        -10
+      ],
+      "head": [
+        14,
+        0,
+        0
+      ],
+      "spine": [
+        6,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -42,
+        0,
+        -18
+      ],
+      "upperArm.R": [
+        -42,
+        0,
+        18
+      ],
+      "upperLeg.L": [
+        -4,
+        0,
+        -3
+      ],
+      "upperLeg.R": [
+        -4,
+        0,
+        3
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

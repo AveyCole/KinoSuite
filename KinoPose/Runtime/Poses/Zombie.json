@@ -1,0 +1,71 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Zombie",
+  "pose": {
+    "bones": {
+      "foreArm.L": [
+        -6,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -6,
+        0,
+        0
+      ],
+      "hand.L": [
+        18,
+        0,
+        0
+      ],
+      "hand.R": [
+        18,
+        0,
+        0
+      ],
+      "head": [
+        12,
+        8,
+        6
+      ],
+      "lowerLeg.L": [
+        14,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        10,
+        0,
+        0
+      ],
+      "spine": [
+        10,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -82,
+        0,
+        -10
+      ],
+      "upperArm.R": [
+        -82,
+        0,
+        10
+      ],
+      "upperLeg.L": [
+        -18,
+        0,
+        -5
+      ],
+      "upperLeg.R": [
+        10,
+        0,
+        5
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.03
+  }
+}

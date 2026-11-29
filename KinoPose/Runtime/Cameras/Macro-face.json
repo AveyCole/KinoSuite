@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 0.75,
+  "focal": 60,
+  "kind": "camera",
+  "name": "Macro-face",
+  "phi": 1.5,
+  "theta": 0.1,
+  "ty": 1.4
+}

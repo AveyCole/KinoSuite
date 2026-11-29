@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Peach",
+  "outfit": {
+    "cHair": "#7a3b2e",
+    "cSkin": "#f5cdb2",
+    "cSkirt": "#fde8dc",
+    "cTop": "#f2a88a",
+    "cVest": "#c27a5a"
+  }
+}

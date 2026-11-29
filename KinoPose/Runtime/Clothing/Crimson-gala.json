@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Crimson-gala",
+  "outfit": {
+    "cHair": "#2b1a12",
+    "cSkin": "#f5cdb2",
+    "cSkirt": "#e8c8c8",
+    "cTop": "#a31f34",
+    "cVest": "#5f1220"
+  }
+}

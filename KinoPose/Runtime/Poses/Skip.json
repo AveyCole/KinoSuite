@@ -1,0 +1,71 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Skip",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        22,
+        0,
+        0
+      ],
+      "foot.R": [
+        26,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -30,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -30,
+        0,
+        0
+      ],
+      "head": [
+        -4,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        46,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        30,
+        0,
+        0
+      ],
+      "spine": [
+        4,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -18,
+        0,
+        -24
+      ],
+      "upperArm.R": [
+        -26,
+        0,
+        24
+      ],
+      "upperLeg.L": [
+        -42,
+        0,
+        -5
+      ],
+      "upperLeg.R": [
+        20,
+        0,
+        5
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0.1
+  }
+}

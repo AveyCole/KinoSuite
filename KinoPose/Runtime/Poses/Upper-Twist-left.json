@@ -1,0 +1,33 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Upper \u2014 Twist left",
+  "pose": {
+    "bones": {
+      "chest": [
+        0,
+        -22,
+        0
+      ],
+      "head": [
+        0,
+        -26,
+        0
+      ],
+      "hips": [
+        0,
+        -10,
+        0
+      ],
+      "spine": [
+        0,
+        -18,
+        0
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "upper"
+  },
+  "scope": "upper"
+}

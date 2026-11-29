@@ -1,0 +1,43 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Lower \u2014 One knee",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        30,
+        0,
+        0
+      ],
+      "foot.R": [
+        55,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        125,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        95,
+        0,
+        0
+      ],
+      "upperLeg.L": [
+        -95,
+        0,
+        -3
+      ],
+      "upperLeg.R": [
+        -30,
+        0,
+        3
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "lower"
+  },
+  "scope": "lower"
+}

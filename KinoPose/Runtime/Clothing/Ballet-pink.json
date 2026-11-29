@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Ballet-pink",
+  "outfit": {
+    "cHair": "#6e3f1f",
+    "cSkin": "#f7ddc4",
+    "cSkirt": "#fdf0f4",
+    "cTop": "#f2c8d8",
+    "cVest": "#d89ab2"
+  }
+}

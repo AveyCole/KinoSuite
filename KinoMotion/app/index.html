@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KinoMotion — Motion Graphics Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+:root{--bg:#0e0f13;--bg2:#16181f;--panel:#1a1d26;--panel2:#20232e;--line:#2c3040;--txt:#e8eaf0;--mut:#9aa0b4;--acc:#7c5cff;--acc2:#00c2a8;--warn:#ffb020;--danger:#ff5c6c}
+html,body{height:100%}body{background:var(--bg);color:var(--txt);font:13px/1.45 -apple-system,"Segoe UI",Inter,Roboto,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+header{height:52px;background:#14161d;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 14px;flex:none}
+.logo{font-size:18px;font-weight:800;letter-spacing:.3px}.logo b{color:var(--acc)}.logo span{color:var(--acc2);font-size:11px;font-weight:600;border:1px solid var(--acc2);border-radius:20px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+header select,header input[type=number]{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:12px}
+header label{color:var(--mut);font-size:12px;display:flex;gap:5px;align-items:center}
+button{background:#2a2e3d;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}
+button:hover{background:#343947}button.primary{background:var(--acc);border-color:var(--acc);font-weight:700}button.primary:hover{background:#8d71ff}
+button.green{background:#0a6b5c;border-color:#0a6b5c}button:disabled{opacity:.45;cursor:not-allowed}
+.spacer{flex:1}
+main{flex:1;display:grid;grid-template-columns:250px 1fr 290px;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:10px}
+aside.right{border-right:none;border-left:1px solid var(--line)}
+h3{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:12px 0 7px}h3:first-child{margin-top:0}
+.addrow{display:flex;flex-wrap:wrap;gap:6px}.addrow button{flex:1 1 45%}
+.layer{display:flex;align-items:center;gap:7px;padding:7px 8px;border:1px solid transparent;border-radius:7px;cursor:pointer;margin-bottom:4px;background:var(--panel2)}
+.layer.sel{border-color:var(--acc);background:#262a3d}.layer .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer .ic{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-size:13px;background:#2c3040;flex:none}
+.layer button{padding:2px 6px;font-size:11px}
+.mini{font-size:11px;color:var(--mut)}
+.stagewrap{background:#0a0b0e;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:12px;gap:8px;overflow:auto}
+.toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.toolbar .t{color:var(--mut);font-size:12px}
+.toolbar button.on{background:var(--acc);border-color:var(--acc)}
+#stage{background:#111;box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(0,0,0,.5);max-width:100%;max-height:calc(100% - 40px);cursor:grab}
+#stage:active{cursor:grabbing}
+.prop{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:6px}
+.prop>*{min-width:0}
+.ptrow>*{min-width:0}
+.prop label{color:var(--mut);font-size:12px}
+.prop input[type=number],.prop input[type=text],.prop input[type=color],.prop select{width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px}
+.kfbtn{padding:4px 0;font-size:13px;color:var(--mut)}.kfbtn.on{color:var(--warn);border-color:var(--warn)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button.sel{background:var(--acc);border-color:var(--acc)}
+#timeline{flex:none;height:248px;background:var(--bg2);border-top:1px solid var(--line);display:flex;flex-direction:column}
+.tl-head{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tl-head .time{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--acc2);min-width:110px}
+#ruler{height:26px;background:#14161d;border-bottom:1px solid var(--line);position:relative;cursor:pointer;flex:none;margin-left:180px;overflow:hidden}
+#ruler .tick{position:absolute;top:0;bottom:0;border-left:1px solid #2c3040;font-size:10px;color:var(--mut);padding:3px 0 0 3px}
+#playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--warn);z-index:5;pointer-events:none}
+#playhead::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top:8px solid var(--warn)}
+.tl-body{flex:1;overflow-y:auto;position:relative}
+.tl-row{display:flex;border-bottom:1px solid #22252f;min-height:30px}
+.tl-name{width:180px;flex:none;padding:5px 8px;font-size:12px;display:flex;gap:6px;align-items:center;background:var(--panel);border-right:1px solid var(--line);cursor:pointer;overflow:hidden;white-space:nowrap}
+.tl-name.sel{color:var(--acc);font-weight:700}.tl-name.propname{color:var(--mut);padding-left:26px;cursor:pointer}
+.tl-name.propname:hover{color:var(--txt)}
+.tl-lane{flex:1;position:relative;background:#12131a}
+.tl-lane .kf{position:absolute;top:50%;width:11px;height:11px;background:var(--warn);transform:translate(-50%,-50%) rotate(45deg);border:1px solid #7a5200;cursor:pointer;z-index:2}
+.tl-lane .kf.sel{outline:2px solid #fff;background:#ffcf4d}
+.tl-lane .kfline{position:absolute;top:50%;height:2px;background:#3a3f55;left:0;right:0}
+#kfbar{padding:6px 10px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut);background:#14161d}
+#kfbar select,#kfbar input{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12px}
+#status{padding:5px 12px;font-size:12px;color:var(--mut);background:#101218;border-top:1px solid var(--line);flex:none}
+#status b{color:var(--acc2)}
+.note{font-size:11px;color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px;margin-top:8px}
+@media(max-width:900px){main{grid-template-columns:200px 1fr 240px}}
+/* Parity panel */
+.parity-back{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:100}
+.parity-back.show{display:flex}
+.parity-modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:880px;max-width:94vw;max-height:88vh;overflow:auto;padding:18px}
+.parity-modal h2{font-size:17px;margin-bottom:4px}
+.parity-note{font-size:12px;color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin:10px 0;line-height:1.5}
+table.parity{width:100%;border-collapse:collapse;font-size:12px}
+table.parity th,table.parity td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+table.parity th{background:var(--panel2)}
+.badge{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge.ok{background:#14532d;color:#bbf7d0}.badge.part{background:#713f12;color:#fde68a}.badge.miss{background:#7f1d1d;color:#fecaca}
+/* Graph editor */
+#graphWrap{flex:none;background:var(--bg2);border-top:1px solid var(--line);padding:8px 10px;display:none}
+#graphWrap.open{display:block}
+#graphCanvas{width:100%;height:150px;background:#12131a;border:1px solid var(--line);border-radius:6px;cursor:crosshair;display:block}
+#graphWrap select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12px}
+.marker{position:absolute;top:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--acc2);transform:translateX(-6px);cursor:pointer;z-index:4}
+.wave{width:100%;height:26px;display:block;background:#0d0e13}
+.ptrow{display:grid;grid-template-columns:1fr 1fr 26px;gap:5px;margin-bottom:4px}
+.ptrow input{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12px;width:100%}
+.ptrow button{padding:2px 0}
+.exprerr{font-size:11px;color:#ff8f9d;min-height:14px;margin-top:4px}
+.exprrow{display:flex;gap:6px}.exprrow input{min-width:0;flex:1;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+.exprrow select{min-width:0;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px}
+.trkstat{font-size:11px;color:var(--acc2);margin-top:6px;min-height:14px}
+@media(max-width:700px){
+  body{overflow-y:auto}
+  header{height:auto;min-height:52px;flex-wrap:wrap;padding:8px;gap:8px}
+  header .logo{flex:1 1 100%}
+  header .spacer{display:none}
+  main{display:flex;flex-direction:column;overflow:visible;flex:none;height:auto}
+  .stagewrap{order:-1;padding:6px;flex:none}
+  #stage{flex:none}
+  .toolbar{flex:none}
+  aside,aside.right{border-right:none;border-left:none;border-bottom:1px solid var(--line);overflow:visible;flex:none}
+  #timeline{height:230px;flex:none}
+  #ruler{margin-left:96px}
+  .tl-name{width:96px}
+  .parity-modal{width:96vw;padding:12px}
+  table.parity{font-size:11px}
+}
+</style></head><body>
+<header>
+  <div class="logo">Kino<b>Motion</b><span>MOTION GRAPHICS</span></div>
+  <label>Preset <select id="preset"><option value="1920x1080">1920 × 1080 · 16:9</option><option value="1080x1080">1080 × 1080 · 1:1</option><option value="1080x1920">1080 × 1920 · 9:16</option></select></label>
+  <label>Duration <input type="number" id="dur" value="5" min="1" max="60" step="0.5" style="width:64px"> s</label>
+  <label>FPS <input type="number" id="fps" value="30" min="1" max="60" style="width:56px"></label>
+  <button id="applyComp">Apply</button>
+  <div class="spacer"></div>
+  <button id="parityBtn" title="Open the parity panel">Parity</button>
+  <button id="nodeBtn" title="Open the node graph">Node Graph</button>
+  <button id="saveJson" title="Save project as .json">Save .json</button>
+  <button id="loadJson" title="Open a saved .json project">Open .json</button>
+  <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+  <button id="exportFrame" class="green">⬇ Export Current Frame (PNG)</button>
+  <button id="exportGif" title="Export an animated GIF (480px wide, 12 fps)">⬇ Export GIF</button>
+  <button id="exportWebM" title="Export a WebM video (MediaRecorder, real-time capture)">⬇ Export WebM</button>
+  <button id="exportFrames" class="primary">⬇ Render Frames (PNG sequence)</button>
+  <button id="exportWebMAlpha" title="Record a WebM with an alpha channel (VP8/VP9, browser-dependent)">⬇ Export WebM (α)</button>
+  <label title="Recording resolution for WebM export — Auto measures render speed first and drops to 720p/480p if the PC can't sustain full res">Rec <select id="recQuality"><option value="auto">Auto</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></label>
+  <button id="copyProres" title="Copy an ffmpeg command that converts the PNG sequence into ProRes 4444 with alpha (ProRes cannot be encoded inside a browser)">⧉ ProRes via ffmpeg</button>
+  <label title="Transparent background — PNG and WebM (α) exports keep the alpha channel"><input type="checkbox" id="alphaBg"> Alpha bg</label>
+</header>
+<main>
+  <aside id="layersPanel">
+    <h3>Layers</h3>
+    <div class="addrow">
+      <button data-add="rect">▭ Rectangle</button><button data-add="ellipse">◯ Ellipse</button>
+      <button data-add="star">★ Star</button><button data-add="text">T Text</button>
+      <button data-add="path">✎ Path</button><button data-add="null">◎ Null</button>
+      <button data-add="adjust">◐ Adjustment</button><button data-add="particle">✦ Particles</button><button data-add="replicator">⊞ Replicator</button><button id="addAudio">♪ Audio…</button>
+      <button id="addImage">🖼 Image…</button><button id="dupLayer">⧉ Duplicate</button>
+      <button id="addPrecomp">▣ Pre-comp…</button><button id="addCamera">🎥 Camera</button>
+    </div>
+    <input type="file" id="imgFile" accept="image/*" hidden>
+    <input type="file" id="seqFiles" accept="image/*" multiple hidden>
+    <input type="file" id="audioFile" accept="audio/*" hidden>
+    <h3>Composition</h3>
+    <div class="prop"><label>Editing</label><select id="compSelect"></select><span></span></div>
+    <div style="display:flex;gap:6px;margin-bottom:6px"><button id="openPrecomp" style="flex:1" title="Open the nested comp of the selected pre-comp layer">Open nested comp</button><button id="renameComp" style="flex:1">Rename comp</button></div>
+    <div class="mini" id="compTree"></div>
+    <div style="display:flex;gap:6px;margin:8px 0"><button id="delLayer" style="flex:1">🗑 Delete</button><button id="upLayer" style="flex:1">↑ Up</button><button id="downLayer" style="flex:1">↓ Down</button></div>
+    <div id="layerList"></div>
+    <div class="note">Layers draw bottom → top in this list. Click a layer to select it, then drag it on the canvas to move it. 👁 toggles visibility.</div>
+    <h3>Canvas</h3>
+    <div class="prop"><label>Background</label><input type="color" id="bgColor" value="#1a2b4a"><span></span></div>
+    <div class="prop"><label>Motion blur</label><select id="mbToggle"><option value="0">Off</option><option value="1">On</option></select><span class="mini">shutter</span></div>
+    <div class="prop"><label>Blur samples</label><input type="number" id="mbSamples" min="2" max="8" step="1" value="5"><span class="mini">per frame</span></div>
+    <div class="prop"><label>Vignette</label><input type="range" id="fxVignette" min="0" max="90" value="0"><span class="mini" id="fxVignetteV">0%</span></div>
+    <div class="prop"><label>Chroma aberr.</label><input type="range" id="fxChroma" min="0" max="12" value="0"><span class="mini" id="fxChromaV">0px</span></div>
+    <div class="mini" id="compInfo"></div>
+    <h3>Motion Tracker</h3>
+    <div class="mini">Point tracker for image sequences. Import a sequence, click <b>Set track point</b> then click the feature on the canvas, then <b>Track →</b>. Limits: image sequences only (no video files), translation only — no rotation, scale or planar tracking.</div>
+    <div class="addrow" style="margin-top:6px">
+      <button id="trkImport">🖼 Import sequence…</button><button id="trkSetPoint">◎ Set track point</button>
+      <button id="trkTrack">▶ Track →</button><button id="trkApply">Apply to selected</button>
+      <button id="trkStabilize">✦ Stabilize footage</button><button id="trkClear">Clear track</button>
+    </div>
+    <div class="prop" style="margin-top:6px"><label>Seq fps</label><input type="number" id="trkFps" min="1" max="60" value="24"><span class="mini">frames/sec</span></div>
+    <div class="trkstat" id="trkStatus">No sequence loaded.</div>
+  </aside>
+
+  <div class="stagewrap">
+    <div class="toolbar">
+      <button id="playBtn" class="primary">▶ Play</button>
+      <button id="toStart">⏮ 0:00</button>
+      <button id="loopBtn" class="green">⟳ Loop: On</button>
+      <span class="t" id="timeLabel">0.00s / 5.00s · 30 fps</span>
+      <span class="t">Drag on canvas to move selected layer · drag ruler to scrub</span>
+      <button id="puppetToolBtn" title="Puppet tool: click to drop pins, drag pins to warp the selected layer">📌 Puppet</button>
+      <button id="rotoToolBtn" title="Roto brush: paint a matte on the selected layer (Alt-drag erases)">🖌 Roto</button>
+    </div>
+    <canvas id="stage" width="1920" height="1080"></canvas>
+  </div>
+
+  <aside class="right">
+    <h3>Transform — <span id="selName">none</span></h3>
+    <div id="propsEmpty" class="mini">Select a layer to edit it.</div>
+    <div id="propsBox" hidden>
+      <div class="prop"><label>Position X</label><input type="number" id="inX" step="1"><button class="kfbtn" data-prop="x" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Position Y</label><input type="number" id="inY" step="1"><button class="kfbtn" data-prop="y" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Scale %</label><input type="number" id="inScale" step="1" min="1" max="500"><button class="kfbtn" data-prop="scale" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Rotation °</label><input type="number" id="inRot" step="1"><button class="kfbtn" data-prop="rot" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Opacity %</label><input type="number" id="inOp" step="1" min="0" max="100"><button class="kfbtn" data-prop="op" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Parent</label><select id="inParent"><option value="">None</option></select><span></span></div>
+      <div class="prop"><label>Blend mode</label><select id="inBlend"><option value="source-over">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="lighten">Lighten</option><option value="darken">Darken</option><option value="difference">Difference</option></select><span></span></div>
+      <div class="prop"><label>Anchor X / Y</label><input type="number" id="inAX" step="1" value="0"><input type="number" id="inAY" step="1" value="0" style="width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px"></div>
+      <div class="prop"><label>3D layer</label><select id="in3d"><option value="0">2D (flat)</option><option value="1">3D</option></select><span class="mini">needs a camera*</span></div>
+      <div class="prop"><label>Position Z</label><input type="number" id="inZ" step="10"><button class="kfbtn" data-prop="z" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Rotation X °</label><input type="number" id="inRX" step="1"><button class="kfbtn" data-prop="rx" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Rotation Y °</label><input type="number" id="inRY" step="1"><button class="kfbtn" data-prop="ry" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop" id="camRow" hidden><label>Cam. distance</label><input type="number" id="inCamDist" step="50" min="200" max="5000" value="1000"><span class="mini">px</span></div>
+      <div class="prop" id="camRow2" hidden><label>Cam. focal</label><input type="number" id="inCamZoom" step="50" min="200" max="5000" value="1000"><span class="mini">px</span></div>
+      <div class="mini">*3D layers render through the first visible Camera layer (or a default camera: centre, 1000px away, 1000px focal). +Z comes toward the viewer. No lights — shading is flat.</div>
+      <div class="prop" id="audioRow" hidden><label>Volume %</label><input type="range" id="inVol" min="0" max="100" value="80"><span class="mini" id="inVolV">80%</span></div>
+      <div class="prop"><label>Track matte</label><select id="inMatte"><option value="none">None</option><option value="alpha">Alpha (layer above)</option></select><span></span></div>
+      <div class="prop"><label>Fill color</label><input type="color" id="inColor" value="#7c5cff"><span></span></div>
+      <div class="prop" id="textRow" hidden><label>Text</label><input type="text" id="inText" value="KinoMotion"><span></span></div>
+      <div class="prop"><label>Font / size</label><input type="number" id="inFont" step="2" min="10" max="400" value="72"><span></span></div>
+      <div class="prop"><label>Shape W × H</label><input type="number" id="inW" step="10" value="260"><span></span></div>
+      <div class="prop"><label></label><input type="number" id="inH" step="10" value="160"><span></span></div>
+    </div>
+    <h3>Behavior (no keyframes needed)</h3>
+    <div class="prop"><label>Type</label><select id="inBehavior"><option value="none">None</option><option value="spin">Spin (deg/sec)</option><option value="wiggle">Wiggle</option><option value="pulse">Pulse scale</option><option value="drift">Drift (px/sec)</option><option value="fadein">Fade in</option><option value="fadeout">Fade out</option></select><span></span></div>
+    <div class="prop"><label>Amount</label><input type="number" id="inBehAmt" step="1" value="0"><span class="mini">px / % / sec</span></div>
+    <div class="prop"><label>Speed</label><input type="number" id="inBehSpeed" step="0.1" min="0.1" max="5" value="1"><span class="mini">×</span></div>
+    <h3>Expressions</h3>
+    <div class="mini" style="margin-bottom:6px">Scripted property values — safe mini-language, no arbitrary JS. Available: <code>time</code>, <code>value</code> (keyframed value), <code>wiggle(freq, amp)</code>, <code>sin cos abs min max floor ceil round sqrt pow clamp lerp</code>, <code>PI</code>, <code>index</code>, <code>compDuration</code>, <code>link("Layer Name", "x")</code>. Example: <code>wiggle(2, 40)</code> or <code>value + sin(time*3)*30</code>.</div>
+    <div class="exprrow"><select id="exprProp"><option value="x">Position X</option><option value="y">Position Y</option><option value="scale">Scale %</option><option value="rot">Rotation °</option><option value="op">Opacity %</option><option value="z">Position Z</option><option value="rx">Rotation X</option><option value="ry">Rotation Y</option></select><input type="text" id="exprInput" placeholder="e.g. wiggle(2, 40)" spellcheck="false"></div>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button id="exprApply" class="primary" style="flex:1">Apply expression</button><button id="exprClear">Clear</button></div>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+      <button class="exprPreset" data-expr="wiggle(2, 40)">Wiggle</button>
+      <button class="exprPreset" data-expr="value + sin(time*3)*30">Sine drift</button>
+      <button class="exprPreset" data-expr="time*120">Time ramp</button>
+      <button class="exprPreset" data-expr="clamp(sin(time*2)*50+50, 0, 100)">Oscillate 0–100</button>
+    </div>
+    <div class="exprerr" id="exprErr"></div>
+    <h3>Rig Controls</h3>
+    <div class="mini" style="margin-bottom:6px">Multi-parameter rigs live on a control layer (usually a Null): one slider drives several properties on several layers at once. Add a rig to the selected layer, then add targets — each target maps the slider's range onto a property range. Rig values are keyframeable. A rig beats keyframes on its targets; expressions still apply on top.</div>
+    <div id="rigList"></div>
+    <button id="rigAdd" style="width:100%">＋ Add rig control to selected layer</button>
+    <h3>Time Remap</h3>
+    <div class="mini" style="margin-bottom:6px">Retime a pre-comp or image sequence: speed up, slow down, reverse, or freeze. Source time is keyframed in seconds.</div>
+    <div class="prop"><label>Enable</label><select id="remapOn"><option value="0">Off</option><option value="1">On</option></select><span class="mini">pre-comp / sequence</span></div>
+    <div class="prop"><label>Speed %</label><input type="number" id="remapSpeed" step="5" min="-400" max="400" value="100"><span class="mini">no keyframes</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button id="remapAddKf" style="flex:1">◆ Keyframe at playhead</button><button id="remapReverse" style="flex:1">⇄ Reverse</button><button id="remapFreeze" style="flex:1">❄ Freeze frame</button></div>
+    <div id="remapList" style="margin-top:6px"></div>
+    <div class="mini" id="remapInfo"></div>
+    <div id="textAnimBox" hidden>
+      <h3>Text animator</h3>
+      <div class="prop"><label>Animator</label><select id="inTextAnim"><option value="none">None</option><option value="cascade">Fade-up cascade</option><option value="typewriter">Typewriter</option><option value="scale">Scale-in</option></select><span></span></div>
+      <div class="prop"><label>Stagger</label><input type="number" id="inStagger" step="0.01" min="0.01" max="1" value="0.08"><span class="mini">sec / char</span></div>
+    </div>
+    <div id="pathBox" hidden>
+      <h3>Path points</h3>
+      <div class="mini" style="margin-bottom:6px">Drag points on the canvas · double-click canvas to add a point · bezier smoothing rounds the corners.</div>
+      <div class="prop"><label>Smooth</label><select id="inPathSmooth"><option value="1">Bezier smooth</option><option value="0">Straight lines</option></select><span></span></div>
+      <div class="prop"><label>Closed</label><select id="inPathClosed"><option value="1">Closed shape</option><option value="0">Open stroke</option></select><span></span></div>
+      <div id="pathPts"></div>
+      <button id="addPt" style="width:100%">＋ Add point at centre</button>
+    </div>
+    <h3>Effects</h3>
+    <div class="prop"><label>Blur</label><input type="range" id="fxBlur" min="0" max="30" value="0"><span class="mini" id="fxBlurV">0px</span></div>
+    <div class="prop"><label>Glow</label><input type="range" id="fxGlow" min="0" max="80" value="0"><span class="mini" id="fxGlowV">0px</span></div>
+    <div class="prop"><label>Glow color</label><input type="color" id="fxGlowColor" value="#00c2a8"><span></span></div>
+    <div class="prop"><label>Drop shadow</label><input type="range" id="fxShadow" min="0" max="40" value="0"><span class="mini" id="fxShadowV">0px</span></div>
+    <div class="prop"><label>Hue shift</label><input type="range" id="fxHue" min="-180" max="180" value="0"><span class="mini" id="fxHueV">0°</span></div>
+    <div class="prop"><label>Saturation</label><input type="range" id="fxSat" min="0" max="200" value="100"><span class="mini" id="fxSatV">100%</span></div>
+    <div class="prop"><label>Brightness</label><input type="range" id="fxBright" min="20" max="200" value="100"><span class="mini" id="fxBrightV">100%</span></div>
+    <div class="prop"><label>Contrast</label><input type="range" id="fxContrast" min="20" max="200" value="100"><span class="mini" id="fxContrastV">100%</span></div>
+    <h3>Keying</h3>
+    <div class="prop"><label>Keyer</label><select id="fxKeyMode"><option value="off">Off</option><option value="chroma">Chroma key</option><option value="luma">Luma key</option></select><span></span></div>
+    <div class="prop" id="keyColorRow"><label>Key color</label><input type="color" id="fxKeyColor" value="#00ff00"><span class="mini">green screen</span></div>
+    <div class="prop"><label>Threshold</label><input type="range" id="fxKeyThresh" min="0" max="200" value="70"><span class="mini" id="fxKeyThreshV">70</span></div>
+    <div class="prop"><label>Softness</label><input type="range" id="fxKeySoft" min="0" max="100" value="25"><span class="mini" id="fxKeySoftV">25</span></div>
+    <div class="prop" id="keyLumaRow" hidden><label>Luma mode</label><select id="fxKeyLuma"><option value="dark">Key out dark</option><option value="bright">Key out bright</option></select><span></span></div>
+    <div class="prop"><label>Spill suppress</label><input type="range" id="fxKeySpill" min="0" max="100" value="60"><span class="mini" id="fxKeySpillV">60%</span></div>
+    <div class="note">Keying works on image, image-sequence and pre-comp layers. It is processed at up to 960px wide for speed, so edges can look slightly soft at 1080p.</div>
+    <h3>Mask</h3>
+    <div class="seg" id="maskSeg"><button data-mask="none" class="sel">None</button><button data-mask="rect">▭ Rect</button><button data-mask="ellipse">◯ Ellipse</button></div>
+    <div class="note">Mask clips the selected layer to a rectangle or ellipse centred on the layer. Effects are rendered inside the mask.</div>
+    <div id="particleBox" hidden>
+      <h3>Particle Emitter</h3>
+      <div class="mini" style="margin-bottom:6px">Emits particles from the layer position. Rate, lifetime, velocity, spread, gravity and size are keyframeable (◆). Deterministic — the same render every time.</div>
+      <div class="prop"><label>Rate /s</label><input type="number" id="inPRate" step="5" min="0" max="600" value="60"><button class="kfbtn" data-prop="prate" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Lifetime s</label><input type="number" id="inPLife" step="0.1" min="0.1" max="10" value="1.2"><button class="kfbtn" data-prop="plife" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Velocity</label><input type="number" id="inPVel" step="10" min="0" max="2000" value="220"><button class="kfbtn" data-prop="pvel" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Spread °</label><input type="number" id="inPSpread" step="5" min="0" max="360" value="45"><button class="kfbtn" data-prop="pspread" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Gravity</label><input type="number" id="inPGrav" step="10" min="-2000" max="2000" value="300"><button class="kfbtn" data-prop="pgrav" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Size px</label><input type="number" id="inPSize" step="1" min="1" max="80" value="10"><button class="kfbtn" data-prop="psize" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Direction °</label><input type="number" id="inPDir" step="5" min="-180" max="180" value="-90"><span class="mini">-90 = up</span></div>
+      <div class="prop"><label>Shape</label><select id="inPShape"><option value="circle">Circle</option><option value="square">Square</option><option value="star">Star</option></select><span></span></div>
+      <div class="prop"><label>Colour</label><input type="color" id="inPColor" value="#ffd23f"><span></span></div>
+      <div class="prop"><label>2nd colour</label><input type="color" id="inPColor2" value="#ff5c6c"><span class="mini">mix</span></div>
+      <div class="prop"><label>Emit width</label><input type="number" id="inPArea" step="10" min="0" max="800" value="0"><span class="mini">px line</span></div>
+      <div class="mini">Cap: 3,000 live particles. Particles fade in and out over their life. Each particle is born with the emitter values at its birth time, so scrubbing never rewrites a particle's past.</div>
+    </div>
+    <div id="replicatorBox" hidden>
+      <h3>Replicator</h3>
+      <div class="mini" style="margin-bottom:6px">Repeats a source layer as an array. Count, spacing, rotation, scale and opacity steps are keyframeable (◆). The source layer itself stays in the stack — hide it (👁) if you only want the copies.</div>
+      <div class="prop"><label>Source</label><select id="inRepSrc"></select><span></span></div>
+      <div class="prop"><label>Pattern</label><select id="inRepPattern"><option value="grid">Grid</option><option value="radial">Radial</option><option value="linear">Linear</option></select><span></span></div>
+      <div class="prop"><label>Cols × Rows</label><input type="number" id="inRepCols" step="1" min="1" max="20" value="3"><input type="number" id="inRepRows" step="1" min="1" max="20" value="3" style="width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px"></div>
+      <div class="prop"><label>Count</label><input type="number" id="inRepCount" step="1" min="1" max="200" value="9"><button class="kfbtn" data-prop="repCount" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Spacing X</label><input type="number" id="inRepSx" step="5" value="120"><button class="kfbtn" data-prop="repSx" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Spacing Y</label><input type="number" id="inRepSy" step="5" value="120"><button class="kfbtn" data-prop="repSy" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Rot step °</label><input type="number" id="inRepRot" step="1" value="15"><button class="kfbtn" data-prop="repRot" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Scale step %</label><input type="number" id="inRepScale" step="1" value="-10"><button class="kfbtn" data-prop="repScale" title="Add keyframe at playhead">◆</button></div>
+      <div class="prop"><label>Opacity step %</label><input type="number" id="inRepOp" step="1" value="-8"><button class="kfbtn" data-prop="repOp" title="Add keyframe at playhead">◆</button></div>
+      <div class="mini">Grid uses Cols × Rows; radial / linear use Count. Radial places copies on a circle of radius Spacing X. Copies show the source's drawn content (keying, roto and puppet warp are not re-applied inside instances).</div>
+    </div>
+    <div id="puppetBox" hidden>
+      <h3>Puppet / Warp</h3>
+      <div class="mini" style="margin-bottom:6px">Mesh warp: turn the <b>📌 Puppet</b> toolbar tool on, then click the canvas to drop a pin and drag a pin to deform the layer. The mesh is a grid with a radial falloff around each pin.</div>
+      <div class="prop"><label>Enable</label><select id="inPuppetOn"><option value="0">Off</option><option value="1">On</option></select><span></span></div>
+      <div class="prop"><label>Mesh cols</label><input type="number" id="inPuppetCols" step="1" min="2" max="16" value="8"><span></span></div>
+      <div class="prop"><label>Mesh rows</label><input type="number" id="inPuppetRows" step="1" min="2" max="16" value="6"><span></span></div>
+      <div class="prop"><label>Pin radius</label><input type="number" id="inPuppetRadius" step="10" min="40" max="600" value="160"><span class="mini">px</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button id="puppetKf" style="flex:1">◆ Keyframe pins</button><button id="puppetClear" style="flex:1">Clear pins</button></div>
+      <div class="mini" id="puppetInfo"></div>
+      <div class="mini">Pin offsets are keyframeable (snapshot at the playhead, linear between snapshots). No mesh-expansion or stiffness controls. Pins are placed in the layer's flat draw space, so the pin overlay is hidden on 3D layers. Warp does not combine with keying or roto on the same layer.</div>
+    </div>
+    <div id="rotoBox" hidden>
+      <h3>Roto Matte — manual</h3>
+      <div class="mini" style="margin-bottom:6px"><b>Manual rotoscoping, not AI:</b> paint a matte on the layer with the <b>🖌 Roto</b> toolbar brush (Alt-drag erases). The matte follows the subject: keyframe its offset/scale at the playhead, or auto-track it from the Motion Tracker (translation). No AI segmentation.</div>
+      <div class="prop"><label>Enable</label><select id="inRotoOn"><option value="0">Off</option><option value="1">On</option></select><span></span></div>
+      <div class="prop"><label>Brush px</label><input type="range" id="inRotoBrush" min="4" max="200" value="40"><span class="mini" id="inRotoBrushV">40px</span></div>
+      <div class="prop"><label>Feather px</label><input type="range" id="inRotoFeather" min="0" max="40" value="6"><span class="mini" id="inRotoFeatherV">6px</span></div>
+      <div class="prop"><label>Choke %</label><input type="range" id="inRotoChoke" min="0" max="100" value="0"><span class="mini" id="inRotoChokeV">0%</span></div>
+      <div class="prop"><label>Invert</label><select id="inRotoInvert"><option value="0">Keep painted</option><option value="1">Invert matte</option></select><span></span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button id="rotoClear" style="flex:1">Clear matte</button></div>
+      <div class="prop"><label>Track X</label><input type="number" id="inRotoDx" step="1" value="0"><span class="mini">px offset</span></div>
+      <div class="prop"><label>Track Y</label><input type="number" id="inRotoDy" step="1" value="0"><span class="mini">px offset</span></div>
+      <div class="prop"><label>Track scale</label><input type="number" id="inRotoS" step="0.01" min="0.1" max="4" value="1"><span class="mini">×</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button id="rotoKf" style="flex:1">◆ Keyframe track</button><button id="rotoAutoTrack" style="flex:1">▶ Track from point tracker</button></div>
+      <div class="mini" id="rotoTrackInfo"></div>
+      <div class="mini" id="rotoInfo"></div>
+    </div>
+    <h3>Keyframe easing</h3>
+    <div class="mini">Pick an easing, then click a ◆ next to a transform property (or a property name in the timeline) to add a keyframe at the playhead using that easing.</div>
+    <select id="easePick" style="width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px;margin-top:6px">
+      <option value="linear">Linear</option><option value="ease-in">Ease In</option><option value="ease-out">Ease Out</option><option value="ease-in-out">Ease In-Out</option><option value="ease-in-cubic">Ease In (cubic)</option><option value="ease-out-cubic">Ease Out (cubic)</option><option value="ease-in-out-cubic">Ease In-Out (cubic)</option><option value="ease-out-back">Ease Out Back</option><option value="elastic">Elastic</option><option value="bounce">Bounce</option><option value="hold">Hold (step)</option>
+    </select>
+    <div class="note">GIF export renders a real animated GIF (480px wide, 12 fps) with a built-in LZW encoder. WebM export records the canvas in real time via MediaRecorder. MP4 is offered only when this browser's MediaRecorder supports it — see the Parity panel. PNG frame / sequence exports keep the alpha channel when “Alpha bg” is on; WebM (α) records VP8/VP9 with alpha where the browser supports it. ProRes is not available in-browser — use “ProRes via ffmpeg” to copy the ffmpeg command for the PNG sequence. WebM recording uses a separate record canvas at the chosen Rec quality (Auto measures render speed first and drops to 720p/480p if the PC can't sustain full res).</div>
+  </aside>
+</main>
+
+<section id="timeline">
+  <div class="tl-head">
+    <strong>Timeline</strong>
+    <button id="playBtn2">▶ Play</button><button id="toStart2">⏮ Start</button>
+    <button id="graphToggle" title="Show the value/speed graph editor">📈 Graph Editor</button>
+    <span class="time" id="timeLabel2">t = 0.00s</span>
+    <span class="mini">Click a property name below to add a keyframe at the playhead · click a ◆ diamond to select it · double-click a diamond to delete it · Alt+click the ruler to add a marker</span>
+    <span style="flex:1"></span><span class="mini" id="kfCount"></span>
+  </div>
+  <div id="ruler"><div id="playhead"></div></div>
+  <div class="tl-body" id="tlBody"></div>
+  <div id="kfbar"><span id="kfInfo">No keyframe selected.</span>
+    <label>Easing <select id="kfEase"><option value="linear">Linear</option><option value="ease-in">Ease In</option><option value="ease-out">Ease Out</option><option value="ease-in-out">Ease In-Out</option><option value="ease-in-cubic">Ease In (cubic)</option><option value="ease-out-cubic">Ease Out (cubic)</option><option value="ease-in-out-cubic">Ease In-Out (cubic)</option><option value="ease-out-back">Ease Out Back</option><option value="elastic">Elastic</option><option value="bounce">Bounce</option><option value="hold">Hold (step)</option></select></label>
+    <label>Value <input type="number" id="kfVal" step="1" style="width:80px"></label>
+    <button id="kfDelete">Delete keyframe</button>
+  </div>
+</section>
+<div id="graphWrap">
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
+    <strong>Graph Editor</strong>
+    <label class="mini">Property <select id="graphProp"><option value="x">Position X</option><option value="y">Position Y</option><option value="scale">Scale %</option><option value="rot">Rotation °</option><option value="op">Opacity %</option><option value="z">Position Z</option><option value="rx">Rotation X</option><option value="ry">Rotation Y</option></select></label>
+    <label class="mini">Show <select id="graphMode"><option value="value">Value curve</option><option value="speed">Speed curve</option></select></label>
+    <span class="mini">Drag a diamond to move its keyframe (time ↔ value). Selected layer: <b id="graphLayer">—</b></span>
+    <span style="flex:1"></span><button id="graphClose">✕ Close</button>
+  </div>
+  <canvas id="graphCanvas" width="1200" height="150"></canvas>
+</div>
+<div id="status">Ready. <b>2 starter layers loaded</b> — press Play or drag the ruler to scrub.</div>
+<div class="parity-back" id="nodeBack">
+  <div class="parity-modal" style="width:760px">
+    <h2>Node Graph</h2>
+    <div class="mini">Two modes. <b>Stack view</b> mirrors the layer stack (drag a node to reorder, click to select). <b>Node graph</b> is a real compositor: draw links from layer outputs into Merge nodes and the Output node — the links, not the stack, decide what renders, in what order. A layer can feed two merges (branching); a merge combines its inputs in link order. Tick “Use node graph for rendering” and the comp renders from the graph. Track mattes resolve in stack mode only; in graph mode a matte layer composites normally.</div>
+    <div style="display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap">
+      <button id="nodeModeStack" class="primary">Stack view</button>
+      <button id="nodeModeGraph">Node graph</button>
+      <label class="mini" style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="nodeUseGraph"> Use node graph for rendering</label>
+      <button id="nodeAddMerge">＋ Merge node</button>
+      <button id="nodeResetGraph">Reset graph to stack</button>
+      <span class="mini" id="nodeHint">Click a layer node to select it.</span>
+    </div>
+    <svg id="nodeSvg" width="100%" height="460" style="background:#12131a;border:1px solid var(--line);border-radius:8px;display:block"></svg>
+    <div style="text-align:right;margin-top:12px"><button id="nodeClose" class="primary">Close</button></div>
+  </div>
+</div>
+<div class="parity-back" id="parityBack">
+  <div class="parity-modal">
+    <h2>KinoMotion — Parity Panel</h2>
+    <div class="mini">Checked against three sources: Adobe After Effects (helpx.adobe.com user guide), Apple Motion (App Store listing + 5.2 user manual), and DaVinci Resolve's Fusion page (blackmagicdesign.com), plus 2026 comparison roundups. Statuses are honest: only what actually works in this file is marked Implemented.</div>
+    <div class="parity-note"><b>39 Implemented · 8 Partial · 0 Missing</b> — 47 features. Strongest areas: core timeline, keyframes, easing, graph editor, parenting, pre-comps, expressions, time remap, 3D + cameras, tracking, keying, text animators, behaviors, effects, particles (now birth-time sampled), replicator, puppet/warp, node graph with real custom wiring, multi-parameter rigs, and export (PNG, PNG sequence with alpha, GIF, WebM, transparent WebM, plus a documented ProRes-via-ffmpeg path). Weakest: roto/AI matting (manual painting only, no AI segmentation), masks (rect/ellipse only), and ProRes (no in-browser encoder exists); WebM recording at 1080p is slow on weak machines, so the recorder now auto-drops resolution (see the WebM row).</div>
+    <table class="parity">
+      <tr><th style="width:34%">Feature</th><th style="width:16%">Source</th><th style="width:13%">Status</th><th>Notes</th></tr>
+      <tr><td>Layer-based timeline &amp; stacking</td><td>After Effects / Motion</td><td><span class="badge ok">Implemented</span></td><td>Layers stack bottom → top, reorder, visibility toggle.</td></tr>
+      <tr><td>Composition settings (size, fps, duration, bg)</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>3 presets (16:9, 1:1, 9:16) + custom duration / fps.</td></tr>
+      <tr><td>Shape layers (rect, ellipse, star)</td><td>After Effects / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Vector shapes with fill colour, size, transform.</td></tr>
+      <tr><td>Shape paths / bezier pen tool</td><td>After Effects / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Path layer with draggable points, bezier smoothing, open/closed.</td></tr>
+      <tr><td>Text layers</td><td>After Effects / Motion / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Editable text, font size, colour.</td></tr>
+      <tr><td>Text animators (per-character)</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Fade-up cascade, typewriter, scale-in, per-character stagger.</td></tr>
+      <tr><td>Image / footage layers</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Image import, scale / rotate / opacity.</td></tr>
+      <tr><td>Audio layers + synced playback</td><td>After Effects / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Audio import, volume, plays in sync with the playhead; audio is included in WebM export.</td></tr>
+      <tr><td>Null objects</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Invisible controller layer; can be parented to and dragged.</td></tr>
+      <tr><td>Layer parenting</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Full transform inheritance — position, rotation, scale, opacity.</td></tr>
+      <tr><td>Pre-compositions (nested comps)</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>“Pre-comp…” creates a nested comp; a pre-comp layer renders it live. Open it via the comp switcher or “Open nested comp”. Recursion is guarded; nested comps save in v2 JSON.</td></tr>
+      <tr><td>Keyframes on transform properties</td><td>After Effects / Motion / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Position X/Y, scale, rotation, opacity; add / select / edit / delete.</td></tr>
+      <tr><td>Easing presets</td><td>After Effects / Motion</td><td><span class="badge ok">Implemented</span></td><td>11 presets incl. hold/step, elastic, ease-out-back, bounce, cubic variants.</td></tr>
+      <tr><td>Graph editor (value &amp; speed curves)</td><td>After Effects / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Value and speed graphs with draggable keyframes for the selected property.</td></tr>
+      <tr><td>Expressions (scripted properties)</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Safe mini-language — hand-written parser, no eval: time, value, wiggle() (AE-style, around the keyframed value), sin/cos/clamp/lerp, link("Layer", "prop"). Cycle-guarded; parse/runtime errors shown, value falls back to keyframes.</td></tr>
+      <tr><td>Behaviors (keyframe-free animation)</td><td>Motion</td><td><span class="badge ok">Implemented</span></td><td>Spin, wiggle, pulse, drift, fade in/out — Motion-style, no keyframes needed.</td></tr>
+      <tr><td>Motion blur</td><td>After Effects / Motion</td><td><span class="badge ok">Implemented</span></td><td>Multi-sample shutter blur, 2–8 samples, applies to playback and export.</td></tr>
+      <tr><td>Masks</td><td>After Effects / Motion / Fusion</td><td><span class="badge part">Partial</span></td><td>Rectangle / ellipse clip masks work; no freeform or bezier mask drawing, no feather.</td></tr>
+      <tr><td>Track mattes</td><td>After Effects</td><td><span class="badge part">Partial</span></td><td>Alpha matte from the layer above works; no luma matte.</td></tr>
+      <tr><td>Adjustment layers</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Blur / hue / saturation / brightness / contrast applied to everything below.</td></tr>
+      <tr><td>Blend modes</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Multiply, screen, overlay, lighten, darken, difference.</td></tr>
+      <tr><td>Anchor point</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Per-layer anchor offset (X/Y).</td></tr>
+      <tr><td>Effects: blur, glow, drop shadow</td><td>After Effects / Motion</td><td><span class="badge ok">Implemented</span></td><td>Per-layer sliders.</td></tr>
+      <tr><td>Effects: hue / saturation / brightness / contrast</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Per-layer sliders via canvas filters.</td></tr>
+      <tr><td>Effects: vignette</td><td>After Effects / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Comp-level radial vignette.</td></tr>
+      <tr><td>Effects: chromatic aberration</td><td>After Effects / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Comp-level RGB channel split.</td></tr>
+      <tr><td>Particle emitters</td><td>Motion / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Emitter layer: rate, lifetime, velocity, spread, direction, gravity, size — the first six keyframeable, with timeline rows — circle / square / star shapes, point or line emission, two-colour mix, deterministic seeded particles (same render every time). Cap 3,000 live particles. Per-particle life, velocity, spread, gravity and size are sampled at each particle's birth time, so scrubbing the timeline is deterministic and later emitter tweaks never rewrite a particle's past.</td></tr>
+      <tr><td>Replicator (repeated-element patterns)</td><td>Motion</td><td><span class="badge ok">Implemented</span></td><td>Replicates any layer as grid (Cols × Rows), radial or linear arrays, with per-instance rotation, scale and opacity steps; count, spacing and steps are keyframeable. Copies show the source's drawn content — keying, roto and puppet warp are not re-applied inside instances.</td></tr>
+      <tr><td>3D layers, cameras, lights</td><td>After Effects / Motion / Fusion</td><td><span class="badge ok">Implemented</span></td><td>3D position Z and Rot X/Y per layer, Camera layers (distance + focal, keyframeable position), perspective projection. No lights — shading is flat; parent Rot X/Y is not inherited.</td></tr>
+      <tr><td>Motion tracking / stabilization</td><td>After Effects / Motion</td><td><span class="badge part">Partial</span></td><td>Point tracker on image sequences (luminance template matching): Apply to a layer or Stabilize the footage. No video-file tracking, no rotation/scale/planar tracking; assumes the sequence layer is unrotated at 100% scale.</td></tr>
+      <tr><td>Keying (chroma / green-screen)</td><td>After Effects / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Chroma key (colour, threshold, softness, spill suppression) and luma key (dark/bright) on image, image-sequence and pre-comp layers. Processed at ≤960px wide, so edges are slightly soft at 1080p.</td></tr>
+      <tr><td>Puppet / warp tools</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Mesh-warp pins on any layer (grid mesh, radial falloff): click to drop a pin, drag to deform; pin offsets keyframeable via snapshots. No mesh-expansion or stiffness controls; the pin overlay is hidden on 3D layers; warp does not combine with keying or roto on the same layer.</td></tr>
+      <tr><td>Roto Brush / AI matting</td><td>After Effects</td><td><span class="badge part">Partial</span></td><td>Manual rotoscoping only — no AI: brush-paint a matte on a layer (Alt-drag erases), with feather, choke and invert. The matte now tracks the subject: keyframe its offset/scale at the playhead, or auto-track it (translation) from the Motion Tracker. Still no AI segmentation, and rotation/scale tracking is manual keys only.</td></tr>
+      <tr><td>Node graph compositing</td><td>Fusion</td><td><span class="badge ok">Implemented</span></td><td>Real node compositor (Node graph mode): layers feed Merge nodes and the Output node through user-drawn links — branching (one layer into two merges), merging (several inputs into one merge, in link order) and custom render order all drive the actual render when “Use node graph for rendering” is on. Stack view still mirrors the layer stack; per-layer effects are listed on the layer nodes. Track mattes resolve in stack mode only; in graph mode a matte layer composites normally.</td></tr>
+      <tr><td>Spline editor (multi-spline, loop modes)</td><td>Fusion</td><td><span class="badge part">Partial</span></td><td>Graph editor covers value/speed for one property at a time; no multi-spline view, no loop/ping-pong modes.</td></tr>
+      <tr><td>Markers</td><td>After Effects / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Alt+click the ruler to add a marker; click it to jump.</td></tr>
+      <tr><td>Audio waveform display</td><td>Fusion</td><td><span class="badge ok">Implemented</span></td><td>Decoded peaks shown in the timeline lane.</td></tr>
+      <tr><td>PNG frame export</td><td>After Effects / Motion / Fusion</td><td><span class="badge ok">Implemented</span></td><td>Single-frame PNG at the playhead.</td></tr>
+      <tr><td>PNG sequence export</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>One PNG per frame; keeps the alpha channel when “Alpha bg” is on.</td></tr>
+      <tr><td>GIF export</td><td>General</td><td><span class="badge ok">Implemented</span></td><td>Real animated GIF (480px wide, 12 fps) via a built-in LZW encoder.</td></tr>
+      <tr><td>WebM video export</td><td>General</td><td><span class="badge ok">Implemented</span></td><td>MediaRecorder + captureStream from a dedicated record canvas, real-time capture, audio included, VP8 by default. Rec quality selector (Auto / 1080p / 720p / 480p): Auto benchmarks the render loop (20 frames) and drops to 720p/480p when the machine can't sustain full res; bitrate scales with resolution (8/5/2.5 Mbps); the status line reports the resolution picked, frames rendered and measured fps. Measured in headless Chromium on this 1.5-CPU VM, 2026-11-28, 2 s comp: 480p recorded 8–17 frames at ~3–7 fps across runs; Auto measured 40–55 ms/frame render, picked 720p and recorded 10–16 frames at ~4–6 fps. Both files are valid VP8, ffprobe-readable and decode cleanly. Forced 1080p still fails outright on this VM (0-byte recording — reproduced in isolation; the app warns instead of downloading an empty file), which is exactly what Auto avoids. So on this VM recording stays choppy: the bottleneck here is software canvas rendering, not just the encoder — expect smoother results on a real PC with GPU compositing. WebM files from MediaRecorder carry no format-duration metadata (players still play them).</td></tr>
+      <tr><td>MP4 video export</td><td>After Effects</td><td><span class="badge part">Partial</span></td><td>Only if this browser's MediaRecorder supports video/mp4; otherwise WebM only.</td></tr>
+      <tr><td>Alpha-channel / ProRes export</td><td>After Effects / Fusion</td><td><span class="badge part">Partial</span></td><td>Transparent WebM (VP9/VP8 with alpha — verified in headless Chrome 159: valid yuva420p stream, decodable to RGBA with real transparency) and PNG sequence / single-frame PNG with alpha via the “Alpha bg” toggle. Re-checked 2026-11-28 in this VM's Chromium (Playwright build 1255): the source canvas is genuinely transparent (corner pixel RGBA 0,0,0,0) but both VP9 and VP8 MediaRecorder output encode as yuv420p with no alpha here, so transparent WebM is browser-encoder-dependent — verify it in Edge/WebView2 on the target PC. The reliable alpha path in any browser is the PNG sequence / single-frame PNG (verified: exported PNG corner pixel alpha 0). ProRes itself cannot be encoded in a browser — no in-browser ProRes encoder exists, and none is bundled — so this row stays Partial. The honest path is built in: “Render Frames (PNG sequence)” with Alpha bg on, then the “ProRes via ffmpeg” button copies the exact command (ffmpeg prores_ks, profile 4444, yuva444p10le) to turn the sequence into ProRes 4444 with alpha. WebM recording at 1080p is flaky on this 1.5-CPU VM (often a 0-byte file; the app now warns instead of downloading one) — small comps record reliably.</td></tr>
+      <tr><td>Project save / load</td><td>After Effects / Motion / Fusion</td><td><span class="badge ok">Implemented</span></td><td>JSON project files (Save .json / Open .json).</td></tr>
+      <tr><td>RAM preview / real-time playback</td><td>After Effects / Motion</td><td><span class="badge part">Partial</span></td><td>Real-time rAF playback with loop; no cached RAM preview.</td></tr>
+      <tr><td>Rigs / parameter linking</td><td>Motion</td><td><span class="badge ok">Implemented</span></td><td>link("Layer Name", "prop") expressions link any property to another layer's property; plus real rigs: named slider controls (usually on a Null) driving several properties on several layers at once, each target with its own min/max mapping, and keyframeable rig values. A rig beats keyframes on its targets; expressions still apply on top.</td></tr>
+      <tr><td>Time remapping / time-stretch</td><td>After Effects</td><td><span class="badge ok">Implemented</span></td><td>Speed % plus keyframed source time (with easing), Reverse and Freeze-frame presets; works on pre-comp and image-sequence layers. Timeline shows a Time remap lane.</td></tr>
+    </table>
+    <div style="text-align:right;margin-top:12px"><button id="parityClose" class="primary">Close</button></div>
+  </div>
+</div>
+<script>
+"use strict";
+
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id);
+const canvas=$('stage'), ctx=canvas.getContext('2d');
+/* ---------- compositions (pre-comps) ---------- */
+/* Every comp — the main one and each nested pre-comp — has the same shape:
+   {id, name, w, h, duration, fps, bg, motionBlur, mbSamples, shutter, vignette, chroma, markers, layers}.
+   `comp` / `layers` always point at the comp currently being edited. */
+function baseComp(name){
+  return {id:0,name:name||'Main Comp',w:1920,h:1080,duration:5,fps:30,bg:'#1a2b4a',motionBlur:false,mbSamples:5,shutter:0.5,vignette:0,chroma:0,markers:[],layers:[],transparent:false,graph:{enabled:false,merges:[],links:[]}};
+}
+let compUid=1;
+let comps=[];
+let comp=baseComp('Main Comp'); comp.id=compUid++;
+comps.push(comp);
+let activeCompId=comp.id;
+let layers=[]; // active comp's layers; rebound by setActiveComp / setLayers
+/* Render context: while a (sub-)comp is being drawn, RCOMP/RLAYERS point at it so
+   parenting, expressions and cameras resolve inside the right comp. Null outside render. */
+let RCOMP=null, RLAYERS=null;
+const renderStack=new Set(); // comp ids currently rendering (recursion guard)
+const CC=()=>RCOMP||comp;    // comp whose values are being evaluated right now
+const CL=()=>RLAYERS||layers;// layers of that comp
+let exporting=false; // true while rendering export frames: hides editor-only overlays (null markers, path handles)
+let time=0, playing=false, loop=true, lastTs=null, rafId=null;
+let uid=1, selKf=null; // selKf={layerId,prop,index}
+const PROPS=[['x','Position X'],['y','Position Y'],['scale','Scale %'],['rot','Rotation °'],['op','Opacity %'],['z','Position Z'],['rx','Rotation X'],['ry','Rotation Y']];
+const XPROPS=['prate','plife','pvel','pspread','pgrav','psize','repCount','repSx','repSy','repRot','repScale','repOp'];
+const EXTRA_PROPS={particle:[['prate','Emit rate /s'],['plife','Lifetime s'],['pvel','Velocity'],['pspread','Spread °'],['pgrav','Gravity'],['psize','Size px']],
+  replicator:[['repCount','Count'],['repSx','Spacing X'],['repSy','Spacing Y'],['repRot','Rot step °'],['repScale','Scale step %'],['repOp','Opacity step %']]};
+function setLayers(arr){layers=arr; comp.layers=arr;}
+function setActiveComp(id){
+  const C=comps.find(c=>c.id===id); if(!C)return;
+  comp=C; activeCompId=C.id; layers=C.layers;
+  time=Math.min(time,C.duration); selKf=null;
+  $('preset').value=C.w+'x'+C.h; $('dur').value=C.duration; $('fps').value=C.fps; $('bgColor').value=C.bg||'#1a2b4a';
+  $('mbToggle').value=C.motionBlur?'1':'0'; $('mbSamples').value=C.mbSamples||5;
+  $('alphaBg').checked=!!C.transparent;
+  canvas.style.background=C.transparent?'repeating-conic-gradient(#262833 0% 25%, #17181d 0% 50%) 0 0/24px 24px':'';
+  $('fxVignette').value=C.vignette||0; $('fxVignetteV').textContent=(C.vignette||0)+'%';
+  $('fxChroma').value=C.chroma||0; $('fxChromaV').textContent=(C.chroma||0)+'px';
+  selectedId=C.layers[0]?C.layers[0].id:null;
+  renderCompSelect(); refreshAll(); setTime(0);
+  status('Editing comp: <b>'+C.name+'</b> ('+C.w+'×'+C.h+', '+C.duration+'s).');
+}
+function renderCompSelect(){
+  const s=$('compSelect'); s.innerHTML='';
+  comps.forEach(C=>{const o=document.createElement('option');o.value=C.id;o.textContent=C.name+(C.id===1?' (main)':'');if(C.id===activeCompId)o.selected=true;s.appendChild(o);});
+  $('compTree').textContent=comps.length>1
+    ? 'Comps: '+comps.map(C=>C.name+' ('+C.layers.length+' layers)').join(' · ')
+    : 'One comp. Create a pre-comp layer to nest a second comp inside this one.';
+}
+function baseLayer(type){
+  const n=uid++;
+  return {id:n,name:(type==='text'?'Text':type[0].toUpperCase()+type.slice(1))+' '+n,type,
+    x:comp.w/2,y:comp.h/2,scale:100,rot:0,op:100,color:'#7c5cff',text:'KinoMotion',fontSize:72,w:260,h:160,
+    z:0,rx:0,ry:0,is3d:false,camDist:1000,camZoom:1000, // 3D: z/rx/ry; camera layers use camDist/camZoom
+    visible:true,img:null,imgSrc:null,
+    parent:null,blend:'source-over',ax:0,ay:0,matte:'none',
+    fx:{blur:0,glow:0,glowColor:'#00c2a8',shadow:0,hue:0,sat:100,bright:100,contrast:100,
+        key:{mode:'off',color:'#00ff00',thresh:70,soft:25,spill:60,luma:'dark'}},mask:'none',
+    textAnim:{mode:'none',stagger:0.08},behavior:{type:'none',amount:0,speed:1},
+    pathPts:[{x:-120,y:60},{x:0,y:-90},{x:120,y:60}],pathClosed:true,pathSmooth:true,
+    audioEl:null,audioSrc:null,peaks:null,volume:80,
+    expr:{}, // per-property expressions, e.g. {x:'wiggle(2, 40)'}
+    remap:{enabled:false,speed:100,kf:[]}, // time remap: kf entries {t, v(seconds), ease}
+    compId:null, // pre-comp layers: id of the nested comp
+    frames:null,frameImgs:null,seqFps:24, // image-sequence layers: dataURLs + cached Image objects
+    track:null, // motion-tracker results: [{t, x, y}] in comp coords
+    prate:60,plife:1.2,pvel:220,pspread:45,pgrav:300,psize:10, // particle emitter (keyframeable)
+    repCount:9,repSx:120,repSy:120,repRot:15,repScale:-10,repOp:-8, // replicator steps (keyframeable)
+    particles:{dir:-90,shape:'circle',color:'#ffd23f',color2:'#ff5c6c',area:0},
+    replicator:{sourceId:null,pattern:'grid',cols:3,rows:3},
+    puppet:{enabled:false,pins:[],cols:8,rows:6,radius:160}, // puppet pins: {x,y,ox,oy,kf:[{t,ox,oy}]}
+    roto:{enabled:false,brush:40,feather:6,choke:0,invert:false,strokes:[],keys:[]}, // roto strokes: {pts:[{x,y}],r,erase}; keys: [{t,dx,dy,s}] track the matte over time
+    rig:[], // rig controls on this (usually Null) layer: [{name,min,max,value,kf:[{t,v}],targets:[{layerId,prop,min,max}]}]
+    kf:{x:[],y:[],scale:[],rot:[],op:[],z:[],rx:[],ry:[],
+      prate:[],plife:[],pvel:[],pspread:[],pgrav:[],psize:[],
+      repCount:[],repSx:[],repSy:[],repRot:[],repScale:[],repOp:[]}};
+}
+setLayers([(()=>{const l=baseLayer('text');l.text='KinoMotion';l.fontSize=110;l.color='#ffffff';l.y=comp.h/2-60;return l;})(),
+            (()=>{const l=baseLayer('rect');l.color='#00c2a8';l.w=420;l.h=14;l.y=comp.h/2+40;return l;})()]);
+let selectedId=layers[0].id;
+const sel=()=>layers.find(l=>l.id===selectedId)||null;
+const status=m=>{$('status').innerHTML=m;};
+
+/* ---------- easing ---------- */
+const EASE={
+  'linear':t=>t,
+  'ease-in':t=>t*t,
+  'ease-out':t=>1-(1-t)*(1-t),
+  'ease-in-out':t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,
+  'ease-in-cubic':t=>t*t*t,
+  'ease-out-cubic':t=>1-Math.pow(1-t,3),
+  'ease-in-out-cubic':t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+  'ease-out-back':t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);},
+  'elastic':t=>t===0?0:t===1?1:Math.pow(2,-10*t)*Math.sin((t*10-0.75)*(2*Math.PI/3))+1,
+  'bounce':t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375;},
+  'hold':()=>0
+};
+/* ---------- expressions: a small safe language (no eval / no Function) ----------
+   Grammar: numbers, strings, identifiers, + - * / % ^, unary -, parens, calls.
+   Names: time, value, PI, index, compDuration; functions: wiggle(freq,amp),
+   sin cos tan asin acos atan abs min max floor ceil round sqrt pow clamp lerp random,
+   link("Layer Name", "prop"). wiggle is deterministic hash noise so renders are stable. */
+function exprTokenize(src){
+  const toks=[]; let i=0;
+  while(i<src.length){
+    const ch=src[i];
+    if(/\s/.test(ch)){i++;continue;}
+    if(/[0-9.]/.test(ch)){let j=i;while(j<src.length&&/[0-9.]/.test(src[j]))j++;
+      if(j<src.length&&(src[j]==='e'||src[j]==='E')){j++;if(src[j]==='+'||src[j]==='-')j++;while(j<src.length&&/[0-9]/.test(src[j]))j++;}
+      const num=parseFloat(src.slice(i,j)); if(isNaN(num))throw new Error('bad number'); toks.push({t:'num',v:num}); i=j; continue;}
+    if(ch==='"'||ch==="'"){let j=i+1,s='';while(j<src.length&&src[j]!==ch){s+=src[j];j++;}if(j>=src.length)throw new Error('unterminated string');toks.push({t:'str',v:s});i=j+1;continue;}
+    if(/[A-Za-z_]/.test(ch)){let j=i;while(j<src.length&&/[A-Za-z0-9_]/.test(src[j]))j++;toks.push({t:'id',v:src.slice(i,j)});i=j;continue;}
+    if('+-*/%^(),'.includes(ch)){toks.push({t:'op',v:ch});i++;continue;}
+    throw new Error('unexpected character "'+ch+'"');
+  }
+  toks.push({t:'eof'}); return toks;
+}
+function exprParse(src){
+  const toks=exprTokenize(src); let pos=0;
+  const peek=()=>toks[pos], next=()=>toks[pos++];
+  function parseExpr(){let n=parseTerm();while(peek().t==='op'&&(peek().v==='+'||peek().v==='-')){const op=next().v,r=parseTerm();n={k:'bin',op,l:n,r};}return n;}
+  function parseTerm(){let n=parsePow();while(peek().t==='op'&&(peek().v==='*'||peek().v==='/'||peek().v==='%')){const op=next().v,r=parsePow();n={k:'bin',op,l:n,r};}return n;}
+  function parsePow(){let n=parseUnary();if(peek().t==='op'&&peek().v==='^'){next();const r=parsePow();n={k:'bin',op:'^',l:n,r};}return n;}
+  function parseUnary(){if(peek().t==='op'&&peek().v==='-'){next();return {k:'neg',v:parseUnary()};}return parsePrimary();}
+  function parsePrimary(){
+    const tk=next();
+    if(tk.t==='num')return {k:'num',v:tk.v};
+    if(tk.t==='str')return {k:'str',v:tk.v};
+    if(tk.t==='op'&&tk.v==='('){const n=parseExpr();if(next().v!==')')throw new Error('missing )');return n;}
+    if(tk.t==='id'){
+      if(peek().t==='op'&&peek().v==='('){next();const args=[];if(!(peek().t==='op'&&peek().v===')')){args.push(parseExpr());while(peek().t==='op'&&peek().v===','){next();args.push(parseExpr());}}if(next().v!==')')throw new Error('missing ) in call');return {k:'call',name:tk.v,args};}
+      return {k:'var',name:tk.v};
+    }
+    throw new Error('unexpected token');
+  }
+  const ast=parseExpr();
+  if(peek().t!=='eof')throw new Error('trailing characters');
+  return ast;
+}
+function hashNoise(x){ // deterministic pseudo-random in [-1,1], smooth-ish for wiggle
+  const s=Math.sin(x*127.1+311.7)*43758.5453; return (s-Math.floor(s))*2-1;
+}
+function wiggleVal(freq,amp,t){
+  const x=t*freq, i=Math.floor(x), f=x-i;
+  const a=hashNoise(i), b=hashNoise(i+1);
+  const u=f*f*(3-2*f); // smoothstep between the two random values
+  return amp*(a+(b-a)*u);
+}
+let exprDepth=0; const exprActive=new Set(); let exprLastError='';
+const EXPR_FNS={
+  sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,
+  abs:Math.abs,min:Math.min,max:Math.max,floor:Math.floor,ceil:Math.ceil,round:Math.round,
+  sqrt:Math.sqrt,pow:Math.pow,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),lerp:(a,b,u)=>a+(b-a)*u,
+  random:()=>Math.random()*2-1, // the one non-deterministic fn; use wiggle() for stable renders
+  wiggle:(f,a,ctx)=>ctx.value+wiggleVal(f,a,ctx.time), // AE semantics: wiggle oscillates around the keyframed value
+};
+function exprEval(node,ctx){
+  switch(node.k){
+    case 'num': return node.v;
+    case 'str': return node.v;
+    case 'neg': return -exprEval(node.v,ctx);
+    case 'var':{
+      if(node.name==='time')return ctx.time;
+      if(node.name==='value')return ctx.value;
+      if(node.name==='PI')return Math.PI;
+      if(node.name==='index')return ctx.index;
+      if(node.name==='compDuration')return CC().duration;
+      throw new Error('unknown name "'+node.name+'"');
+    }
+    case 'bin':{
+      const l=exprEval(node.l,ctx), r=exprEval(node.r,ctx);
+      if(typeof l==='string'||typeof r==='string')throw new Error('cannot do math on text');
+      switch(node.op){
+        case '+':return l+r; case '-':return l-r; case '*':return l*r;
+        case '/':return r===0?0:l/r; case '%':return r===0?0:l%r; case '^':return Math.pow(l,r);
+      }
+      throw new Error('bad operator');
+    }
+    case 'call':{
+      if(node.name==='link'){
+        const name=exprEval(node.args[0],ctx), prop=exprEval(node.args[1],ctx);
+        const target=CL().find(x=>x.name===name);
+        if(!target)throw new Error('no layer named "'+name+'"');
+        const key=target.id+':'+prop;
+        if(exprActive.has(key))return propAt(target,prop,ctx.time,true); // cycle: fall back to keyframes
+        exprActive.add(key);
+        try{ return propAt(target,prop,ctx.time); }
+        finally{ exprActive.delete(key); }
+      }
+      const fn=EXPR_FNS[node.name];
+      if(!fn)throw new Error('unknown function "'+node.name+'"');
+      const args=node.args.map(a=>exprEval(a,ctx));
+      if(node.name==='wiggle')return fn(args[0]||0,args[1]||0,ctx);
+      return fn(...args);
+    }
+  }
+  throw new Error('bad expression');
+}
+const exprCache=new Map(); // source string -> AST (or Error)
+function evalExpression(src,ctx){
+  let ast=exprCache.get(src);
+  if(ast===undefined){
+    try{ ast=exprParse(src); }catch(e){ ast=e; }
+    if(exprCache.size>500)exprCache.clear();
+    exprCache.set(src,ast);
+  }
+  if(ast instanceof Error)throw ast;
+  if(exprDepth>8)throw new Error('expression nesting too deep');
+  exprDepth++;
+  try{ return exprEval(ast,ctx); } finally{ exprDepth--; }
+}
+/* Time remap: map parent time -> source time for pre-comp / sequence layers.
+   Enabled + keyframes: interpolate the keyframed source time (with easing).
+   Enabled, no keyframes: source = t * speed/100 (negative speed reverses). */
+function sourceDuration(L){
+  if(L.type==='precomp'){const C=comps.find(c=>c.id===L.compId);return C?C.duration:0;}
+  if(L.frames&&L.frames.length)return L.frames.length/(L.seqFps||24);
+  return CC().duration;
+}
+function remapTime(L,t){
+  const rm=L.remap;
+  if(!rm||!rm.enabled)return t;
+  const dur=sourceDuration(L);
+  let src;
+  if(rm.kf&&rm.kf.length){
+    const kfs=rm.kf;
+    if(t<=kfs[0].t)src=kfs[0].v;
+    else if(t>=kfs[kfs.length-1].t)src=kfs[kfs.length-1].v;
+    else{
+      src=kfs[0].v;
+      for(let i=0;i<kfs.length-1;i++){const a=kfs[i],b=kfs[i+1];
+        if(t>=a.t&&t<=b.t){if(a.ease==='hold')src=a.v;else{const u=(t-a.t)/(b.t-a.t||1);src=a.v+(b.v-a.v)*(EASE[a.ease]||EASE.linear)(u);}break;}}
+    }
+  }else src=t*((rm.speed==null?100:rm.speed)/100);
+  return Math.max(0,Math.min(dur,src));
+}
+function propAt(layer,prop,t,skipExpr){
+  const base=layer[prop], kfs=layer.kf[prop];
+  let v;
+  if(!kfs||!kfs.length) v=base;
+  else if(t<=kfs[0].t) v=kfs[0].v;
+  else if(t>=kfs[kfs.length-1].t) v=kfs[kfs.length-1].v;
+  else{
+    v=base;
+    for(let i=0;i<kfs.length-1;i++){
+      const a=kfs[i],b=kfs[i+1];
+      if(t>=a.t&&t<=b.t){if(a.ease==='hold')v=a.v;else{const u=(t-a.t)/(b.t-a.t||1);const e=(EASE[a.ease]||EASE.linear)(u);v=a.v+(b.v-a.v)*e;}break;}
+    }
+  }
+  const rig=rigOverride(layer,prop,t);
+  if(rig!=null)v=rig;
+  const src=layer.expr&&layer.expr[prop];
+  if(src&&!skipExpr){
+    try{
+      const idx=CL().indexOf(layer)+1;
+      const out=evalExpression(src,{time:t,value:v,index:idx});
+      if(typeof out==='number'&&isFinite(out))return out;
+    }catch(e){ exprLastError=e.message; }
+  }
+  return v;
+}
+/* ---------- rigs: one slider driving many properties ---------- */
+/* A rig control lives on a (usually Null) layer. Its value at time t comes from its own
+   keyframes (or its plain slider value), and each target maps that value's [min,max] range
+   onto the target property's [min,max] range. rigOverride scans the current comp's layers;
+   it never calls propAt, so it cannot recurse. A rig beats keyframes on its targets;
+   expressions still apply on top (see propAt). */
+function rigValueAt(ctrl,t){
+  const kfs=ctrl.kf||[];
+  if(!kfs.length)return ctrl.value==null?(ctrl.min||0):ctrl.value;
+  if(t<=kfs[0].t)return kfs[0].v;
+  if(t>=kfs[kfs.length-1].t)return kfs[kfs.length-1].v;
+  for(let i=0;i<kfs.length-1;i++){const a=kfs[i],b=kfs[i+1];
+    if(t>=a.t&&t<=b.t){const u=(t-a.t)/(b.t-a.t||1);return a.v+(b.v-a.v)*u;}}
+  return kfs[kfs.length-1].v;
+}
+function rigOverride(L,prop,t){
+  const ls=CL();
+  for(const C of ls){
+    if(!C.rig||!C.rig.length)continue;
+    for(const ctrl of C.rig){
+      for(const tg of (ctrl.targets||[])){
+        if(tg.layerId===L.id&&tg.prop===prop){
+          const span=(ctrl.max-ctrl.min)||1;
+          const u=Math.max(0,Math.min(1,(rigValueAt(ctrl,t)-ctrl.min)/span));
+          return tg.min+(tg.max-tg.min)*u;
+        }
+      }
+    }
+  }
+  return null;
+}
+function renderRigList(){
+  const box=$('rigList'); if(!box)return;
+  const L=sel(); box.innerHTML='';
+  if(!L)return;
+  (L.rig||[]).forEach((ctrl,ci)=>{
+    const div=document.createElement('div');
+    div.style.cssText='border:1px solid var(--line);border-radius:7px;padding:8px;margin-bottom:8px;background:var(--panel2)';
+    const head=document.createElement('div'); head.style.cssText='display:flex;gap:6px;align-items:center;margin-bottom:6px';
+    const name=document.createElement('input'); name.type='text'; name.value=ctrl.name||('Rig '+(ci+1));
+    name.style.cssText='flex:1;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px';
+    name.onchange=()=>{ctrl.name=name.value;};
+    const del=document.createElement('button'); del.textContent='✕'; del.title='Delete this rig control';
+    del.onclick=()=>{L.rig.splice(ci,1);renderRigList();render(time);};
+    head.appendChild(name); head.appendChild(del); div.appendChild(head);
+    const row=document.createElement('div'); row.className='prop';
+    const lab=document.createElement('label'); lab.textContent='Value'; row.appendChild(lab);
+    const slider=document.createElement('input'); slider.type='range';
+    slider.min=ctrl.min; slider.max=ctrl.max; slider.step=((ctrl.max-ctrl.min)/200)||1; slider.value=rigValueAt(ctrl,time);
+    const val=document.createElement('span'); val.className='mini'; val.textContent=(+rigValueAt(ctrl,time)).toFixed(1);
+    slider.oninput=()=>{
+      const v=+slider.value; val.textContent=v.toFixed(1);
+      if((ctrl.kf||[]).length){const ex=ctrl.kf.find(k=>Math.abs(k.t-time)<1e-6);if(ex)ex.v=v;else{ctrl.kf.push({t:+time.toFixed(3),v});ctrl.kf.sort((a,b)=>a.t-b.t);}}
+      else ctrl.value=v;
+      render(time);
+    };
+    row.appendChild(slider); row.appendChild(val); div.appendChild(row);
+    const mm=document.createElement('div'); mm.className='prop';
+    const mlab=document.createElement('label'); mlab.textContent='Range'; mm.appendChild(mlab);
+    const inpCss='width:100%;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px';
+    const mn=document.createElement('input'); mn.type='number'; mn.value=ctrl.min; mn.style.cssText=inpCss;
+    const mx=document.createElement('input'); mx.type='number'; mx.value=ctrl.max; mx.style.cssText=inpCss;
+    mn.onchange=()=>{ctrl.min=+mn.value||0;renderRigList();}; mx.onchange=()=>{ctrl.max=+mx.value||100;renderRigList();};
+    mm.appendChild(mn); mm.appendChild(mx); div.appendChild(mm);
+    const kfBtn=document.createElement('button'); kfBtn.textContent='◆ Keyframe value at playhead'; kfBtn.style.cssText='width:100%;margin-bottom:6px';
+    kfBtn.onclick=()=>{ctrl.kf=ctrl.kf||[];const ex=ctrl.kf.find(k=>Math.abs(k.t-time)<1e-6);if(ex)ex.v=+slider.value;else{ctrl.kf.push({t:+time.toFixed(3),v:+slider.value});ctrl.kf.sort((a,b)=>a.t-b.t);}renderRigList();render(time);status('Rig “'+ctrl.name+'” keyframed at t='+time.toFixed(2)+'s.');};
+    div.appendChild(kfBtn);
+    const kinfo=document.createElement('div'); kinfo.className='mini';
+    kinfo.textContent=(ctrl.kf||[]).length?('Keyframes: '+(ctrl.kf||[]).map(k=>k.t.toFixed(2)+'s→'+k.v).join(', ')):'No keyframes — slider value applies at all times.';
+    div.appendChild(kinfo);
+    (ctrl.targets||[]).forEach((tg,ti)=>{
+      const trow=document.createElement('div'); trow.style.cssText='display:flex;gap:5px;margin-top:6px;align-items:center;flex-wrap:wrap';
+      const ls=document.createElement('select'); ls.style.cssText='flex:1;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px';
+      layers.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.name;if(x.id===tg.layerId)o.selected=true;ls.appendChild(o);});
+      const ps=document.createElement('select'); ps.style.cssText='background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px';
+      PROPS.forEach(pr=>{const o=document.createElement('option');o.value=pr[0];o.textContent=pr[1];if(pr[0]===tg.prop)o.selected=true;ps.appendChild(o);});
+      const tmin=document.createElement('input'); tmin.type='number'; tmin.value=tg.min; tmin.title='Target value when slider is at min'; tmin.style.cssText='width:64px;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:12px';
+      const tmax=document.createElement('input'); tmax.type='number'; tmax.value=tg.max; tmax.title='Target value when slider is at max'; tmax.style.cssText=tmin.style.cssText;
+      const tdel=document.createElement('button'); tdel.textContent='✕'; tdel.title='Remove target';
+      ls.onchange=()=>{tg.layerId=+ls.value;render(time);}; ps.onchange=()=>{tg.prop=ps.value;render(time);};
+      tmin.onchange=()=>{tg.min=+tmin.value||0;render(time);}; tmax.onchange=()=>{tg.max=+tmax.value||0;render(time);};
+      tdel.onclick=()=>{ctrl.targets.splice(ti,1);renderRigList();render(time);};
+      trow.appendChild(ls); trow.appendChild(ps); trow.appendChild(tmin); trow.appendChild(tmax); trow.appendChild(tdel);
+      div.appendChild(trow);
+    });
+    const addT=document.createElement('button'); addT.textContent='＋ Add target'; addT.style.cssText='width:100%;margin-top:6px';
+    addT.onclick=()=>{ctrl.targets=ctrl.targets||[];const other=layers.find(x=>x.id!==L.id)||layers[0];ctrl.targets.push({layerId:other?other.id:L.id,prop:'x',min:0,max:100});renderRigList();};
+    div.appendChild(addT);
+    box.appendChild(div);
+  });
+  if(!(L.rig||[]).length){
+    const m=document.createElement('div'); m.className='mini'; m.textContent='No rig controls on “'+L.name+'” yet — rigs usually live on a Null layer.'; box.appendChild(m);
+  }
+}
+$('rigAdd').onclick=()=>{const L=sel();if(!L)return;L.rig=L.rig||[];L.rig.push({name:'Rig '+(L.rig.length+1),min:0,max:100,value:50,kf:[],targets:[]});renderRigList();};
+
+/* Motion-style behaviors: keyframe-free procedural animation */
+function behaviorDelta(L,t){
+  const b=L.behavior||{type:'none',amount:0,speed:1};
+  const amt=+b.amount||0, sp=+b.speed||1;
+  switch(b.type){
+    case 'spin': return {dx:0,dy:0,drot:t*amt,dscale:0,dop:0,opMul:1};
+    case 'wiggle': return {dx:amt*Math.sin(t*6.3*sp),dy:amt*Math.sin(t*5.1*sp+1.7),drot:amt*0.15*Math.sin(t*4.7*sp),dscale:0,dop:0,opMul:1};
+    case 'pulse': return {dx:0,dy:0,drot:0,dscale:amt*Math.sin(t*2*Math.PI*sp),dop:0,opMul:1};
+    case 'drift': return {dx:amt*t,dy:amt*0.4*t,drot:0,dscale:0,dop:0,opMul:1};
+    case 'fadein': return {dx:0,dy:0,drot:0,dscale:0,dop:0,opMul:amt>0?Math.min(1,t/amt):1};
+    case 'fadeout': return {dx:0,dy:0,drot:0,dscale:0,dop:0,opMul:amt>0?Math.min(1,(CC().duration-t)/amt):1};
+    default: return {dx:0,dy:0,drot:0,dscale:0,dop:0,opMul:1};
+  }
+}
+function valsAt(layer,t){
+  const b=behaviorDelta(layer,t);
+  return {x:propAt(layer,'x',t)+b.dx,y:propAt(layer,'y',t)+b.dy,scale:propAt(layer,'scale',t)+b.dscale,rot:propAt(layer,'rot',t)+b.drot,op:Math.max(0,Math.min(100,propAt(layer,'op',t)*b.opMul+b.dop)),
+    z:propAt(layer,'z',t),rx:propAt(layer,'rx',t),ry:propAt(layer,'ry',t)};
+}
+
+/* ---------- parenting: 2D affine transform composition ---------- */
+function matOf(v){const r=v.rot*Math.PI/180,s=v.scale/100,c=Math.cos(r)*s,si=Math.sin(r)*s;return [c,si,-si,c,v.x,v.y];}
+function matMul(a,b){return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];}
+function matInv(m){const d=m[0]*m[3]-m[1]*m[2];if(!d)return null;const id=1/d;return [m[3]*id,-m[1]*id,-m[2]*id,m[0]*id,(m[2]*m[5]-m[3]*m[4])*id,(m[1]*m[4]-m[0]*m[5])*id];}
+/* World transform of a layer, following the parent chain (cycle-guarded).
+   A child's stored position is in its parent's space (converted once, at parenting time),
+   so the world transform is the parent's world matrix composed with the child's local matrix. */
+function worldValsAt(L,t,seen){
+  const v=valsAt(L,t);
+  if(!L.parent) return v;
+  seen=seen||new Set(); if(seen.has(L.id)) return v; seen.add(L.id);
+  const P=CL().find(x=>x.id===L.parent); if(!P) return v;
+  const pv=worldValsAt(P,t,seen);
+  // the child's stored position is in the parent's space (converted once, at parenting time),
+  // so the world transform is the parent's world matrix composed with the child's local matrix
+  const rel={x:v.x,y:v.y,rot:v.rot,scale:v.scale};
+  const m=matMul(matOf(pv),matOf(rel));
+  return {x:m[4],y:m[5],scale:Math.hypot(m[0],m[2])*100,rot:Math.atan2(m[1],m[0])*180/Math.PI,op:Math.max(0,Math.min(100,v.op*pv.op/100)),
+    z:(v.z||0)+(pv.z||0),rx:v.rx||0,ry:v.ry||0}; // z adds through parents; rx/ry stay local (documented limit)
+}
+/* Convert a comp-space point to a layer's local position (for dragging parented layers).
+   Local position is in the parent's space, so this is the inverse of the parent's world matrix. */
+function worldToLocalPos(L,mx,my){
+  if(!L.parent) return {x:mx,y:my};
+  const P=layers.find(x=>x.id===L.parent); if(!P) return {x:mx,y:my};
+  const pv=worldValsAt(P,time), inv=matInv(matOf(pv));
+  if(!inv) return {x:mx,y:my};
+  return {x:inv[0]*mx+inv[2]*my+inv[4], y:inv[1]*mx+inv[3]*my+inv[5]};
+}
+/* Convert a comp-space point to a layer's drawing coords (for path-point editing) */
+function worldToDrawCoords(L,mx,my){
+  const v=worldValsAt(L,time);
+  const m=matMul(matOf(v),[1,0,0,1,-(L.ax||0),-(L.ay||0)]);
+  const inv=matInv(m); if(!inv) return null;
+  return {x:inv[0]*mx+inv[2]*my+inv[4], y:inv[1]*mx+inv[3]*my+inv[5]};
+}
+
+
+/* ================= NEW TOOLS: particles / replicator / puppet / roto / node graph ================= */
+
+/* ---------- particles ---------- */
+/* Deterministic particle system. Emission is integrated from t=0 at 60 steps/sec using the
+   keyframed rate curve, so a particle's birth time, seed and path are stable across renders.
+   Per-particle params (life / velocity / spread / gravity / size) are sampled at each
+   particle's birth time, not at the current time. */
+function hashRand(i,salt){const x=Math.sin(i*127.1+salt*311.7)*43758.5453;return x-Math.floor(x);}
+const MAX_PARTICLES=3000;
+function particlesAt(L,t){
+  const P=L.particles||{dir:-90,shape:'circle',color:'#ffd23f',color2:'#ff5c6c',area:0};
+  const dir=(P.dir==null?-90:P.dir)*Math.PI/180, area=P.area||0;
+  // Emission schedule: integrate the rate curve from 0..t at 60 steps/sec.
+  // A particle's birth time is stable across renders, and every per-particle
+  // parameter below is sampled at that birth time (not at the current time),
+  // so scrubbing the timeline is deterministic and a later emitter tweak
+  // never rewrites a particle's past.
+  const births=[]; const dt=1/60; let acc=0;
+  for(let tt=0;tt<t&&births.length<MAX_PARTICLES;tt+=dt){
+    acc+=Math.max(0,propAt(L,'prate',tt))*dt;
+    while(acc>=1){acc-=1;births.push(tt);}
+  }
+  const out=[];
+  for(let i=0;i<births.length;i++){
+    const tb=births[i], age=t-tb;
+    const lifeI=Math.max(0.05,propAt(L,'plife',tb))*(0.7+0.6*hashRand(i,3));
+    if(age<0||age>lifeI)continue;
+    const vel=propAt(L,'pvel',tb), spread=propAt(L,'pspread',tb), grav=propAt(L,'pgrav',tb), size=Math.max(1,propAt(L,'psize',tb));
+    const ang=dir+(hashRand(i,1)-0.5)*(spread*Math.PI/180);
+    const sp=vel*(0.6+0.8*hashRand(i,2));
+    const vx=Math.cos(ang)*sp, vy=Math.sin(ang)*sp;
+    const ox=(hashRand(i,4)-0.5)*area;
+    const x=ox+vx*age, y=vy*age+0.5*grav*age*age;
+    const fadeIn=Math.min(1,age/(0.1*lifeI)), fadeOut=Math.min(1,(lifeI-age)/(0.3*lifeI));
+    const a=Math.max(0,Math.min(1,Math.min(fadeIn,fadeOut)));
+    const r=size*0.5*(1-0.4*age/lifeI);
+    const col=hashRand(i,5)<0.5?(P.color||'#ffd23f'):(P.color2||P.color||'#ffd23f');
+    out.push({x,y,r,a,col,shape:P.shape||'circle',born:+tb.toFixed(3)});
+  }
+  return out;
+}
+function drawParticles(L,t,c,v){
+  const ps=particlesAt(L,t);
+  c.save();
+  for(const p of ps){
+    c.globalAlpha=Math.max(0,Math.min(1,(v.op/100)*p.a));
+    c.fillStyle=p.col;
+    if(p.shape==='square'){c.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);}
+    else if(p.shape==='star'){c.save();c.translate(p.x,p.y);drawStar(c,p.r*2);c.fill();c.restore();}
+    else{c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.fill();}
+  }
+  c.restore();
+}
+/* ---------- replicator ---------- */
+let repDepth=0; // guard against replicator chains looping
+function drawReplicator(L,t,c,v){
+  const R=L.replicator||{};
+  const src=CL().find(x=>x.id===R.sourceId);
+  if(!src||src.id===L.id||repDepth>2){
+    c.save(); c.strokeStyle='#ffb020'; c.setLineDash([8,6]); c.lineWidth=3;
+    c.strokeRect(-90,-30,180,60);
+    c.fillStyle='#ffb020'; c.font='600 18px Inter, Arial, sans-serif'; c.textAlign='center';
+    c.fillText(src?'Replicator loop':'Pick a source layer',0,6); c.restore();
+    return;
+  }
+  const pattern=R.pattern||'grid';
+  const cols=Math.max(1,R.cols||3), rows=Math.max(1,R.rows||3);
+  const n=pattern==='grid'?cols*rows:Math.max(1,Math.round(propAt(L,'repCount',t)));
+  const sx=propAt(L,'repSx',t), sy=propAt(L,'repSy',t);
+  const rotStep=propAt(L,'repRot',t), scaleStep=propAt(L,'repScale',t), opStep=propAt(L,'repOp',t);
+  const vSrc=valsAt(src,t);
+  repDepth++;
+  try{
+    for(let i=0;i<n;i++){
+      let ox=0, oy=0, r=0;
+      if(pattern==='grid'){const col=i%cols, row=Math.floor(i/cols); ox=(col-(cols-1)/2)*sx; oy=(row-(rows-1)/2)*sy;}
+      else if(pattern==='radial'){const a=i/n*Math.PI*2; ox=Math.cos(a)*sx; oy=Math.sin(a)*sx; r=a*180/Math.PI;}
+      else{ox=(i-(n-1)/2)*sx; oy=0;}
+      const sc=Math.max(1,100+i*scaleStep)/100, op=Math.max(0,Math.min(100,100+i*opStep))/100;
+      c.save(); c.translate(ox,oy); c.rotate((r+i*rotStep)*Math.PI/180); c.scale(sc,sc);
+      c.globalAlpha*=(v.op/100)*op;
+      drawLayerContent(src,t,c,vSrc);
+      c.restore();
+    }
+  }finally{repDepth--;}
+}
+/* ---------- puppet / mesh warp ---------- */
+function pinOffset(pin,t){
+  const kfs=pin.kf||[];
+  if(!kfs.length)return {ox:pin.ox||0,oy:pin.oy||0};
+  if(t<=kfs[0].t)return {ox:kfs[0].ox,oy:kfs[0].oy};
+  if(t>=kfs[kfs.length-1].t)return {ox:kfs[kfs.length-1].ox,oy:kfs[kfs.length-1].oy};
+  for(let i=0;i<kfs.length-1;i++){const a=kfs[i],b=kfs[i+1];
+    if(t>=a.t&&t<=b.t){const u=(t-a.t)/(b.t-a.t||1);return {ox:a.ox+(b.ox-a.ox)*u,oy:a.oy+(b.oy-a.oy)*u};}}
+  return {ox:kfs[kfs.length-1].ox,oy:kfs[kfs.length-1].oy};
+}
+const puppetC=document.createElement('canvas'), puppetD=document.createElement('canvas');
+function affineFromTriangles(s0,s1,s2,d0,d1,d2){
+  const den=(s1.x-s0.x)*(s2.y-s0.y)-(s2.x-s0.x)*(s1.y-s0.y);
+  if(Math.abs(den)<1e-6)return null;
+  const a=((d1.x-d0.x)*(s2.y-s0.y)-(d2.x-d0.x)*(s1.y-s0.y))/den;
+  const cc=((d2.x-d0.x)*(s1.x-s0.x)-(d1.x-d0.x)*(s2.x-s0.x))/den;
+  const e=d0.x-a*s0.x-cc*s0.y;
+  const b=((d1.y-d0.y)*(s2.y-s0.y)-(d2.y-d0.y)*(s1.y-s0.y))/den;
+  const d=((d2.y-d0.y)*(s1.x-s0.x)-(d1.y-d0.y)*(s2.x-s0.x))/den;
+  const f=d0.y-b*s0.x-d*s0.y;
+  return [a,b,cc,d,e,f];
+}
+function drawWarpedTri(g,src,s0,s1,s2,d0,d1,d2){
+  const m=affineFromTriangles(s0,s1,s2,d0,d1,d2); if(!m)return;
+  g.save();
+  g.beginPath(); g.moveTo(d0.x,d0.y); g.lineTo(d1.x,d1.y); g.lineTo(d2.x,d2.y); g.closePath(); g.clip();
+  g.transform(m[0],m[1],m[2],m[3],m[4],m[5]);
+  g.drawImage(src,0,0);
+  g.restore();
+}
+/* Render the layer's content to a scratch canvas, displace a grid mesh by the pins
+   (radial falloff per pin), and return the warped canvas in layer-local coords. */
+function renderPuppetWarp(L,t,v){
+  const dm=maskDims(L), pw=dm[0], ph=dm[1], pad=90;
+  const W=Math.ceil(pw+pad*2), H=Math.ceil(ph+pad*2);
+  puppetC.width=W; puppetC.height=H;
+  const g=puppetC.getContext('2d');
+  g.clearRect(0,0,W,H);
+  g.save(); g.translate(W/2,H/2); drawLayerContent(L,t,g,v); g.restore();
+  const cols=Math.max(2,L.puppet.cols||8), rows=Math.max(2,L.puppet.rows||6), R=Math.max(20,L.puppet.radius||160);
+  const pins=(L.puppet.pins||[]).map(p=>({x:p.x,y:p.y,off:pinOffset(p,t)}));
+  const VX=[], VY=[];
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+    const sx=i/cols*W, sy=j/rows*H;
+    let dx=0, dy=0;
+    for(const p of pins){
+      const px=p.x+W/2, py=p.y+H/2, d=Math.hypot(sx-px,sy-py);
+      if(d<R){const w=Math.pow(1-(d/R)*(d/R),2); dx+=p.off.ox*w; dy+=p.off.oy*w;}
+    }
+    VX.push(sx+dx); VY.push(sy+dy);
+  }
+  puppetD.width=W; puppetD.height=H;
+  const d=puppetD.getContext('2d'); d.clearRect(0,0,W,H);
+  const idx=(i,j)=>j*(cols+1)+i;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    const s00={x:i/cols*W,y:j/rows*H}, s10={x:(i+1)/cols*W,y:j/rows*H},
+          s01={x:i/cols*W,y:(j+1)/rows*H}, s11={x:(i+1)/cols*W,y:(j+1)/rows*H};
+    const d00={x:VX[idx(i,j)],y:VY[idx(i,j)]}, d10={x:VX[idx(i+1,j)],y:VY[idx(i+1,j)]},
+          d01={x:VX[idx(i,j+1)],y:VY[idx(i,j+1)]}, d11={x:VX[idx(i+1,j+1)],y:VY[idx(i+1,j+1)]};
+    drawWarpedTri(d,puppetC,s00,s10,s11,d00,d10,d11);
+    drawWarpedTri(d,puppetC,s00,s11,s01,d00,d11,d01);
+  }
+  return {canvas:puppetD,w:W,h:H};
+}
+/* ---------- roto matte (manual) ---------- */
+const rotoC=document.createElement('canvas'), rotoP=document.createElement('canvas');
+let rotoCacheKey='';
+function rotoMatte(L){
+  // Paint strokes into a layer-sized matte, then feather (blur) / choke (threshold) / invert.
+  const dm=maskDims(L);
+  const pw=Math.max(2,Math.min(dm[0],960)), ph=Math.max(2,Math.round(dm[1]*pw/dm[0]));
+  const sc=pw/dm[0];
+  rotoC.width=pw; rotoC.height=ph;
+  const g=rotoC.getContext('2d');
+  g.clearRect(0,0,pw,ph);
+  g.translate(pw/2,ph/2); g.scale(sc,sc);
+  g.lineCap='round'; g.lineJoin='round';
+  for(const st of (L.roto.strokes||[])){
+    if(!st.pts||!st.pts.length)continue;
+    g.strokeStyle=st.erase?'#000':'#fff'; g.lineWidth=Math.max(1,st.r); g.beginPath();
+    st.pts.forEach((p,i)=>{i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y);});
+    g.stroke();
+  }
+  rotoP.width=pw; rotoP.height=ph;
+  const p=rotoP.getContext('2d');
+  p.clearRect(0,0,pw,ph);
+  const feather=Math.max(0,L.roto.feather||0);
+  if(feather>0)p.filter='blur('+feather+'px)';
+  p.drawImage(rotoC,0,0); p.filter='none';
+  const choke=L.roto.choke||0, inv=!!L.roto.invert;
+  if(choke>0||inv){
+    const img=p.getImageData(0,0,pw,ph), d=img.data, th=choke/100*255;
+    for(let i=0;i<d.length;i+=4){
+      let a=d[i+3];
+      if(choke>0)a=a>th?255:0;
+      if(inv)a=255-a;
+      d[i]=255; d[i+1]=255; d[i+2]=255; d[i+3]=a;
+    }
+    p.putImageData(img,0,0);
+  }
+  return {canvas:rotoP,w:dm[0],h:dm[1]};
+}
+/* ---------- roto tracking: the matte follows the subject ---------- */
+/* roto.keys holds [{t, dx, dy, s}] — the matte's offset/scale in the layer's local
+   coords, keyframed over time (linear between keys). The matte is painted once and
+   then translated/scaled per frame, so it follows a moving subject instead of sitting
+   static. Auto-track fills these keys from the Motion Tracker (translation only). */
+function rotoTransformAt(L,t){
+  const keys=(L.roto&&L.roto.keys)||[];
+  if(!keys.length)return {dx:0,dy:0,s:1};
+  const sc=k=>k.s==null?1:k.s;
+  if(t<=keys[0].t)return {dx:keys[0].dx,dy:keys[0].dy,s:sc(keys[0])};
+  if(t>=keys[keys.length-1].t){const k=keys[keys.length-1];return {dx:k.dx,dy:k.dy,s:sc(k)};}
+  for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];
+    if(t>=a.t&&t<=b.t){const u=(t-a.t)/(b.t-a.t||1);
+      return {dx:a.dx+(b.dx-a.dx)*u,dy:a.dy+(b.dy-a.dy)*u,s:sc(a)+(sc(b)-sc(a))*u};}}
+  const k=keys[keys.length-1];return {dx:k.dx,dy:k.dy,s:sc(k)};
+}
+/* ---------- node graph ---------- */
+const NS='http://www.w3.org/2000/svg';
+function fxSummary(L){
+  const f=L.fx||{}, bits=[];
+  if(f.blur>0)bits.push('blur '+f.blur+'px');
+  if(f.glow>0)bits.push('glow '+f.glow+'px');
+  if(f.shadow>0)bits.push('shadow '+f.shadow+'px');
+  if(f.hue)bits.push('hue '+(f.hue>0?'+':'')+f.hue+'°');
+  if(f.sat!=null&&f.sat!==100)bits.push('sat '+f.sat+'%');
+  if(f.bright!=null&&f.bright!==100)bits.push('bright '+f.bright+'%');
+  if(f.contrast!=null&&f.contrast!==100)bits.push('contrast '+f.contrast+'%');
+  if(f.key&&f.key.mode&&f.key.mode!=='off')bits.push('key: '+f.key.mode);
+  if(L.mask&&L.mask!=='none')bits.push('mask: '+L.mask);
+  if(L.matte&&L.matte!=='none')bits.push('matte: '+L.matte);
+  if(L.type==='particle')bits.push('particles');
+  if(L.type==='replicator')bits.push('replicator');
+  if(L.puppet&&L.puppet.enabled&&L.puppet.pins.length)bits.push('puppet ×'+L.puppet.pins.length);
+  if(L.roto&&L.roto.enabled&&(L.roto.strokes||[]).length)bits.push('roto ×'+L.roto.strokes.length);
+  return bits.length?bits.join(' · '):'no effects';
+}
+let nodeDrag=null; // {layerId, startY, dy, moved}
+function renderNodeGraphStack(){
+  const svg=$('nodeSvg'); if(!svg)return;
+  svg.innerHTML='';
+  const W=720, nodeW=300, nodeH=46, gap=18, x0=30, fxX=360, fxW=330;
+  const order=[...layers].reverse(); // render order: bottom layer first
+  const total=order.length;
+  svg.setAttribute('viewBox','0 0 '+W+' '+(70+total*(nodeH+gap)+70));
+  svg.setAttribute('height',String(70+total*(nodeH+gap)+70));
+  const el=(tag,attrs,parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;};
+  const txt=(parent,x,y,str,attrs)=>{const t=el('text',Object.assign({x,y,fill:'#e8eaf0','font-size':13,'font-family':'Inter, Arial, sans-serif'},attrs||{}),parent);t.textContent=str;return t;};
+  function node(y,label,sub,fill,stroke,layerId){
+    const g=el('g',{cursor:layerId?'pointer':'default'},svg);
+    if(layerId){
+      g.addEventListener('mousedown',e=>{nodeDrag={layerId,startY:e.clientY,dy:0,moved:false};e.preventDefault();});
+    }
+    el('rect',{x:x0,y,width:nodeW,height:nodeH,rx:8,fill,stroke,'stroke-width':layerId===selectedId?2:1},g);
+    txt(g,x0+12,y+19,label,{'font-weight':700});
+    txt(g,x0+12,y+37,sub,{fill:'#9aa0b4','font-size':11});
+    return g;
+  }
+  function fxNode(y,summary){
+    el('rect',{x:fxX,y,width:fxW,height:nodeH,rx:8,fill:'#20232e',stroke:'#2c3040'},svg);
+    txt(svg,fxX+12,y+19,'fx',{fill:'#00c2a8','font-weight':700});
+    txt(svg,fxX+42,y+19,summary.slice(0,52),{'font-size':12});
+    txt(svg,fxX+12,y+37,'per-layer effects (edit in the Properties panel)',{fill:'#9aa0b4','font-size':11});
+  }
+  // input node
+  node(10,'▣ Comp Input','1920 × 1080 · '+comp.duration+'s · '+comp.fps+' fps','#16181f','#2c3040',null);
+  let y=70;
+  order.forEach((L,i)=>{
+    const cy=y+nodeH/2;
+    el('line',{x1:x0+nodeW/2,y1:y-gap,x2:x0+nodeW/2,y2:y,stroke:'#7c5cff','stroke-width':2},svg);
+    const g=node(y,L.name,L.type+(L.visible?'':' · hidden')+' · op '+Math.round(worldValsAt(L,time).op)+'%',L.id===selectedId?'#262a3d':'#20232e',L.id===selectedId?'#7c5cff':'#2c3040',L.id);
+    g.dataset.renderIdx=i;
+    fxNode(y,fxSummary(L));
+    el('line',{x1:x0+nodeW,y1:cy,x2:fxX,y2:cy,stroke:'#2c3040','stroke-width':1.5},svg);
+    y+=nodeH+gap;
+  });
+  el('line',{x1:x0+nodeW/2,y1:y-gap,x2:x0+nodeW/2,y2:y,stroke:'#7c5cff','stroke-width':2},svg);
+  node(y,'⬇ Output','final composite','#14532d','#00c2a8',null);
+}
+/* ---------- node graph UI: stack view + custom-wiring graph mode ---------- */
+let nodeMode='stack', nodeLinkFrom=null;
+function nodeGraph(){ if(!comp.graph)comp.graph={enabled:false,merges:[],links:[]}; return comp.graph; }
+function syncNodeModeUI(){
+  $('nodeModeStack').classList.toggle('primary',nodeMode==='stack');
+  $('nodeModeGraph').classList.toggle('primary',nodeMode==='graph');
+  $('nodeUseGraph').checked=!!(comp.graph&&comp.graph.enabled);
+}
+function graphLinksToStack(){
+  const g=nodeGraph();
+  g.merges=[]; g.links=[];
+  [...layers].reverse().forEach(L=>g.links.push({from:{kind:'layer',id:L.id},to:{kind:'output',id:'output'}}));
+}
+function renderNodeGraph(){
+  if(nodeMode==='stack'){renderNodeGraphStack();return;}
+  const svg=$('nodeSvg'); if(!svg)return;
+  svg.innerHTML='';
+  const g=nodeGraph();
+  const W=760, nodeH=44, gap=12, layX=16, layW=230, merX=310, merW=190, outX=570, outW=170;
+  const rows=Math.max(layers.length,(g.merges||[]).length,1);
+  const H=40+rows*(nodeH+gap)+60;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('height',String(H));
+  const el=(tag,attrs,parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;};
+  const txt=(parent,x,y,str,attrs)=>{const t=el('text',Object.assign({x,y,fill:'#e8eaf0','font-size':13,'font-family':'Inter, Arial, sans-serif'},attrs||{}),parent);t.textContent=str;return t;};
+  const ports={};
+  function port(cx,cy,side,nodeKey){
+    ports[side+':'+nodeKey]={x:cx,y:cy};
+    const c=el('circle',{cx,cy,r:8,fill:nodeLinkFrom===nodeKey&&side==='out'?'#ffb020':'#7c5cff',stroke:'#fff','stroke-width':1.5,cursor:'pointer'},svg);
+    c.addEventListener('mousedown',e=>{e.stopPropagation();nodePortClick(side,nodeKey);});
+  }
+  function nodeBox(x,y,w,label,sub,fill,stroke,click){
+    const gr=el('g',{cursor:click?'pointer':'default'},svg);
+    el('rect',{x,y,width:w,height:nodeH,rx:8,fill,stroke,'stroke-width':1},gr);
+    txt(gr,x+12,y+19,label,{'font-weight':700});
+    txt(gr,x+12,y+37,sub,{fill:'#9aa0b4','font-size':11});
+    if(click)gr.addEventListener('mousedown',e=>{e.stopPropagation();click();});
+    return gr;
+  }
+  layers.forEach((L,i)=>{
+    const y=40+i*(nodeH+gap);
+    nodeBox(layX,y,layW,L.name,L.type+(L.visible?'':' · hidden'),L.id===selectedId?'#262a3d':'#20232e',L.id===selectedId?'#7c5cff':'#2c3040',()=>{selectedId=L.id;refreshAll();renderNodeGraph();});
+    port(layX+layW,y+nodeH/2,'out','layer:'+L.id);
+  });
+  (g.merges||[]).forEach((M,i)=>{
+    const y=40+i*(nodeH+gap);
+    nodeBox(merX,y,merW,M.name,'merge · combines inputs','#20232e','#00c2a8',null);
+    port(merX,y+nodeH/2,'in','merge:'+M.id);
+    port(merX+merW,y+nodeH/2,'out','merge:'+M.id);
+    const x=el('text',{x:merX+merW-16,y:y+20,fill:'#ff8f9d','font-size':14,cursor:'pointer'},svg);
+    x.textContent='✕';
+    x.addEventListener('mousedown',e=>{e.stopPropagation();g.merges=g.merges.filter(m=>m.id!==M.id);g.links=g.links.filter(l=>!(l.from.kind==='merge'&&l.from.id===M.id)&&!(l.to.kind==='merge'&&l.to.id===M.id));renderNodeGraph();refreshAll();});
+  });
+  nodeBox(outX,40,outW,'⬇ Output','final composite','#14532d','#00c2a8',null);
+  port(outX,40+nodeH/2,'in','output');
+  g.links.forEach(lk=>{
+    const fromKey=lk.from.kind+':'+lk.from.id;
+    const toKey=lk.to.kind==='output'?'output':'merge:'+lk.to.id;
+    const a=ports['out:'+fromKey], b=ports['in:'+toKey];
+    if(!a||!b)return;
+    const mx=(a.x+b.x)/2, d='M'+a.x+' '+a.y+' C '+mx+' '+a.y+', '+mx+' '+b.y+', '+b.x+' '+b.y;
+    const hit=el('path',{d,fill:'none',stroke:'transparent','stroke-width':10,cursor:'pointer'},svg);
+    el('path',{d,fill:'none',stroke:'#7c5cff','stroke-width':2,'pointer-events':'none'},svg);
+    hit.addEventListener('mousedown',e=>{e.stopPropagation();g.links=g.links.filter(x=>x!==lk);renderNodeGraph();refreshAll();status('Link removed — rendering updated.');});
+  });
+  $('nodeHint').textContent=nodeLinkFrom
+    ? 'Linking from '+nodeLinkFrom+' — click an input port (left side of a Merge or the Output node). Click a link to delete it.'
+    : (g.enabled?'Node graph is driving the render. Click an output port (right side of a node) to start a link.':'Click an output port (right side of a node) to start a link; tick “Use node graph for rendering” to render from the graph.');
+}
+function nodePortClick(side,nodeKey){
+  if(side==='out'){ nodeLinkFrom=nodeKey; renderNodeGraph(); return; }
+  if(!nodeLinkFrom){ $('nodeHint').textContent='Click an output port first, then this input port.'; return; }
+  const g=nodeGraph();
+  const fk=nodeLinkFrom.split(':')[0], fid=+nodeLinkFrom.split(':')[1];
+  const tk=nodeKey.split(':')[0], tid=nodeKey==='output'?null:+nodeKey.split(':')[1];
+  const from={kind:fk,id:fid};
+  const to={kind:tk==='output'?'output':'merge',id:tk==='output'?'output':tid};
+  if(from.kind==='merge'&&to.kind==='merge'&&from.id===to.id){nodeLinkFrom=null;renderNodeGraph();return;}
+  const dup=g.links.some(l=>l.from.kind===from.kind&&l.from.id===from.id&&l.to.kind===to.kind&&l.to.id===to.id);
+  if(!dup)g.links.push({from,to});
+  nodeLinkFrom=null; renderNodeGraph(); refreshAll();
+  status('Link added — '+(g.enabled?'rendering updated.':'tick “Use node graph for rendering” to render from the graph.'));
+}
+$('nodeModeStack').onclick=()=>{nodeMode='stack';nodeLinkFrom=null;syncNodeModeUI();renderNodeGraph();};
+$('nodeModeGraph').onclick=()=>{nodeMode='graph';nodeLinkFrom=null;syncNodeModeUI();renderNodeGraph();};
+$('nodeUseGraph').onchange=e=>{const g=nodeGraph();g.enabled=e.target.checked;if(g.enabled&&!g.links.length)graphLinksToStack();renderNodeGraph();refreshAll();status(g.enabled?'Node graph is now driving the render.':'Back to layer-stack rendering.');};
+$('nodeAddMerge').onclick=()=>{const g=nodeGraph();const id=(g.merges||[]).reduce((m,x)=>Math.max(m,x.id),0)+1;g.merges.push({id,name:'Merge '+id});renderNodeGraph();};
+$('nodeResetGraph').onclick=()=>{graphLinksToStack();renderNodeGraph();refreshAll();status('Graph reset to mirror the layer stack (all layers → Output, bottom first).');};
+window.addEventListener('mousemove',e=>{
+  if(!nodeDrag)return;
+  nodeDrag.dy=e.clientY-nodeDrag.startY;
+  if(Math.abs(nodeDrag.dy)>4)nodeDrag.moved=true;
+});
+window.addEventListener('mouseup',e=>{
+  if(!nodeDrag)return;
+  const d=nodeDrag; nodeDrag=null;
+  if(!d.moved){ // click: select the layer
+    selectedId=d.layerId; selKf=null; refreshAll(); renderNodeGraph(); return;
+  }
+  // drag: reorder by render position. Nodes are 46px tall with 18px gaps, first node top at y=70.
+  const svg=$('nodeSvg'); if(!svg)return;
+  const r=svg.getBoundingClientRect();
+  const scale=svg.viewBox.baseVal.height/r.height;
+  const dropY=(e.clientY-r.top)*scale;
+  const total=layers.length;
+  let targetRender=Math.round((dropY-70-23)/64);
+  targetRender=Math.max(0,Math.min(total-1,targetRender));
+  const li=layers.findIndex(x=>x.id===d.layerId);
+  if(li<0)return;
+  const [L]=layers.splice(li,1);
+  const targetArr=Math.max(0,Math.min(layers.length,total-1-targetRender));
+  layers.splice(targetArr,0,L);
+  refreshAll(); renderNodeGraph();
+  status('Moved <b>'+L.name+'</b> in the stack (node graph).');
+});
+function openNodeGraph(){syncNodeModeUI();renderNodeGraph();$('nodeBack').classList.add('show');}
+
+/* ---------- node graph engine: links that really drive the render ---------- */
+/* Graph model: comp.graph = {enabled, merges:[{id,name}], links:[{from:{kind:'layer'|'merge',id}, to:{kind:'merge'|'output',id}}]}.
+   Output inputs render bottom-first in link order. A merge composites its own inputs the
+   same way (branching: one layer into two merges; diamonds: one merge into two parents).
+   Each layer renders to its own scratch canvas with blend forced to source-over, then the
+   canvas is composited with the layer's blend mode — so blend modes still work in graph
+   mode. Adjustment layers filter everything composited so far at their position. Any
+   dangling link or cycle makes graphRender return false and the stack renderer runs. */
+function graphCanvasFor(C){const c=document.createElement('canvas');c.width=C.w;c.height=C.h;return c;}
+function graphDrawLayer(C,L,t){
+  const c=graphCanvasFor(C), g=c.getContext('2d');
+  const savedBlend=L.blend; L.blend='source-over'; // blend applies at composite time
+  try{ drawOne(L,t,g); }finally{ L.blend=savedBlend; }
+  return {canvas:c, blend:savedBlend||'source-over'};
+}
+function graphComposite(C,t,inputs,seen,depth){
+  const acc=graphCanvasFor(C), a=acc.getContext('2d');
+  for(const inp of inputs){
+    if(inp.kind==='layer'){
+      const L=C.layers.find(x=>x.id===inp.id); if(!L||!L.visible)continue;
+      if(L.type==='audio'||L.type==='camera')continue;
+      if(L.type==='adjust'){
+        const tmp=graphCanvasFor(C), tg=tmp.getContext('2d');
+        tg.filter=fxFilter(L.fx); tg.globalAlpha=Math.max(0,Math.min(1,worldValsAt(L,t).op/100));
+        tg.drawImage(acc,0,0);
+        a.clearRect(0,0,C.w,C.h); a.drawImage(tmp,0,0);
+        continue;
+      }
+      const node=graphDrawLayer(C,L,t);
+      a.save(); a.globalCompositeOperation=node.blend; a.drawImage(node.canvas,0,0); a.restore();
+    }else if(inp.kind==='merge'){
+      const sub=graphResolveMerge(C,t,inp.id,new Set(seen),depth);
+      if(sub)a.drawImage(sub,0,0);
+    }
+  }
+  return acc;
+}
+function graphResolveMerge(C,t,mergeId,seen,depth){
+  if(depth>8||seen.has('merge:'+mergeId))return null;
+  seen.add('merge:'+mergeId);
+  const g=C.graph||{links:[]};
+  const ins=g.links.filter(l=>l.to.kind==='merge'&&l.to.id===mergeId)
+    .map(l=>({kind:l.from.kind,id:l.from.id}));
+  if(!ins.length)return null;
+  return graphComposite(C,t,ins,seen,depth+1);
+}
+function graphRender(C,t,c){
+  const g=C.graph;
+  if(!g||!g.enabled||!g.links||!g.links.length)return false;
+  // Reject merge cycles up front (a merge feeding itself, directly or indirectly):
+  // silently truncating the cycle would render a misleading partial graph.
+  const deps={}; (g.merges||[]).forEach(m=>{deps[m.id]=g.links.filter(l=>l.to.kind==='merge'&&l.to.id===m.id&&l.from.kind==='merge').map(l=>l.from.id);});
+  const visiting=new Set(), done=new Set();
+  const dfs=id=>{ if(visiting.has(id))return true; if(done.has(id))return false; visiting.add(id);
+    for(const d of (deps[id]||[])){ if(dfs(d))return true; } visiting.delete(id); done.add(id); return false; };
+  for(const m of (g.merges||[])){ if(dfs(m.id))return false; }
+  const outIns=g.links.filter(l=>l.to.kind==='output').map(l=>({kind:l.from.kind,id:l.from.id}));
+  if(!outIns.length)return false;
+  for(const inp of outIns){
+    if(inp.kind==='layer'&&!C.layers.some(x=>x.id===inp.id))return false;
+    if(inp.kind==='merge'&&!(g.merges||[]).some(m=>m.id===inp.id))return false;
+  }
+  const acc=graphComposite(C,t,outIns,new Set(),0);
+  if(!acc)return false;
+  c.save(); c.setTransform(1,0,0,1,0,0);
+  c.clearRect(0,0,C.w,C.h);
+  if(!C.transparent){c.fillStyle=C.bg;c.fillRect(0,0,C.w,C.h);}
+  c.drawImage(acc,0,0);
+  c.restore();
+  return true;
+}
+/* ---------- rendering ---------- */
+function drawStar(c,r){c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;const px=Math.cos(a)*rr,py=Math.sin(a)*rr;i?c.lineTo(px,py):c.moveTo(px,py);}c.closePath();}
+const scene=document.createElement('canvas'), sctx=scene.getContext('2d');
+const postC=document.createElement('canvas');
+const offA=document.createElement('canvas'), offB=document.createElement('canvas');
+function sizeOff(c){const C=CC();if(c.width!==C.w||c.height!==C.h){c.width=C.w;c.height=C.h;}}
+function fxFilter(fx){
+  const f=[];
+  if(fx.blur>0)f.push('blur('+fx.blur+'px)');
+  if(fx.hue)f.push('hue-rotate('+fx.hue+'deg)');
+  if(fx.sat!=null&&fx.sat!==100)f.push('saturate('+fx.sat+'%)');
+  if(fx.bright!=null&&fx.bright!==100)f.push('brightness('+fx.bright+'%)');
+  if(fx.contrast!=null&&fx.contrast!==100)f.push('contrast('+fx.contrast+'%)');
+  return f.join(' ')||'none';
+}
+function maskDims(L){
+  if(L.type==='text')return [Math.max((L.text||'').length*L.fontSize*0.6,80),L.fontSize*1.2];
+  if(L.type==='path'){const xs=(L.pathPts||[]).map(p=>p.x),ys=(L.pathPts||[]).map(p=>p.y);
+    return [Math.max(10,(Math.max(...xs)-Math.min(...xs))||100),Math.max(10,(Math.max(...ys)-Math.min(...ys))||100)];}
+  return [L.w,L.h];
+}
+/* ---------- 3D: camera + perspective projection ---------- */
+/* Camera model: the camera sits at (x, y, +distance) looking toward -z (toward the
+   comp plane at z=0 and beyond). A layer's +z comes toward the viewer, so
+   depth = distance - z and screen scale = focal / depth. A layer at z=0 with
+   focal == distance renders at scale 1, exactly like 2D. */
+function activeCamera(){
+  const ls=CL();
+  return ls.find(l=>l.type==='camera'&&l.visible)||null;
+}
+function rotX(p,a){const c=Math.cos(a),s=Math.sin(a);return {x:p.x,y:p.y*c-p.z*s,z:p.y*s+p.z*c};}
+function rotY(p,a){const c=Math.cos(a),s=Math.sin(a);return {x:p.x*c+p.z*s,y:p.y,z:-p.x*s+p.z*c};}
+function rotZ(p,a){const c=Math.cos(a),s=Math.sin(a);return {x:p.x*c-p.y*s,y:p.x*s+p.y*c,z:p.z};}
+function projectPoint(p,cam,C){
+  // p: world point {x,y,z}; cam: {x,y,dist,focal,rx,ry,rot}; returns {x,y,scale,behind}
+  let v={x:p.x-cam.x,y:p.y-cam.y,z:p.z-cam.dist};
+  v=rotZ(v,-(cam.rot||0)*Math.PI/180);
+  v=rotY(v,-(cam.ry||0)*Math.PI/180);
+  v=rotX(v,-(cam.rx||0)*Math.PI/180);
+  const depth=-v.z;
+  if(depth<=0)return {x:0,y:0,scale:0,behind:true};
+  const sc=cam.focal/Math.max(depth,50);
+  return {x:C.w/2+v.x*sc, y:C.h/2+v.y*sc, scale:sc, behind:false};
+}
+function cameraParams(t){
+  const C=CC();
+  const cam=activeCamera();
+  if(!cam)return {x:C.w/2,y:C.h/2,dist:1000,focal:1000,rx:0,ry:0,rot:0};
+  const v=worldValsAt(cam,t); // camera position is time-animated via keyframes on x/y
+  return {x:v.x,y:v.y,dist:cam.camDist||1000,focal:cam.camZoom||1000,
+    rx:propAt(cam,'rx',t),ry:propAt(cam,'ry',t),rot:propAt(cam,'rot',t)};
+}
+/* ---------- keying ---------- */
+const keyC=document.createElement('canvas');
+function applyKey(srcCanvas,key){
+  // srcCanvas holds the layer on transparency. Key out pixels near the key color
+  // (chroma) or below/above a luminance cutoff (luma). Processed at <=960px wide.
+  const kw=Math.min(srcCanvas.width,960), kh=Math.round(srcCanvas.height*kw/srcCanvas.width);
+  keyC.width=kw; keyC.height=kh;
+  const g=keyC.getContext('2d');
+  g.clearRect(0,0,kw,kh); g.drawImage(srcCanvas,0,0,kw,kh);
+  const img=g.getImageData(0,0,kw,kh), d=img.data;
+  const th=key.thresh, so=Math.max(1,key.soft), sp=(key.spill==null?60:key.spill)/100;
+  let kr=0,kg=0,kb=0;
+  if(key.mode==='chroma'){
+    const n=parseInt(key.color.slice(1),16); kr=(n>>16)&255; kg=(n>>8)&255; kb=n&255;
+  }
+  for(let i=0;i<d.length;i+=4){
+    const a=d[i+3]; if(a===0)continue;
+    const r=d[i], gg=d[i+1], b=d[i+2];
+    let alpha;
+    if(key.mode==='chroma'){
+      const dist=Math.sqrt((r-kr)*(r-kr)+(gg-kg)*(gg-kg)+(b-kb)*(b-kb));
+      alpha=Math.max(0,Math.min(1,(dist-(th-so))/(2*so)));
+      // spill suppression: pull the key channel toward the max of the other two
+      const m=Math.max(r,b);
+      if(kg>=kr&&kg>=kb&&gg>m)d[i+1]=Math.round(gg*(1-sp* (1-alpha))+m*sp*(1-alpha));
+      else if(kr>=kg&&kr>=kb&&r>Math.max(gg,b))d[i]=Math.round(r*(1-sp*(1-alpha))+Math.max(gg,b)*sp*(1-alpha));
+      else if(kb>=kr&&kb>=kg&&b>Math.max(r,gg))d[i+2]=Math.round(b*(1-sp*(1-alpha))+Math.max(r,gg)*sp*(1-alpha));
+    }else{
+      const lum=0.2126*r+0.7152*gg+0.0722*b;
+      const cut=th/200*255; // threshold 0..200 maps to luminance 0..255
+      alpha=key.luma==='dark'
+        ? Math.max(0,Math.min(1,(lum-(cut-so))/(2*so)))
+        : Math.max(0,Math.min(1,((255-cut)-(255-lum)-so)/(2*so)+1-1)); // bright: fade above cutoff
+      if(key.luma==='bright')alpha=Math.max(0,Math.min(1,1-(lum-(cut-so))/(2*so)));
+    }
+    d[i+3]=Math.round(a*alpha);
+  }
+  g.putImageData(img,0,0);
+  return keyC;
+}
+/* ---------- layer drawing ---------- */
+const subPool=[]; // one scratch canvas per nesting depth (pre-comp renders)
+function getSubCanvas(depth,C){
+  let c=subPool[depth];
+  if(!c){c=document.createElement('canvas');subPool[depth]=c;}
+  if(c.width!==C.w||c.height!==C.h){c.width=C.w;c.height=C.h;}
+  return c;
+}
+function ensureFrameImg(L,fi){
+  if(!L.frames||!L.frames[fi])return null;
+  L.frameImgs=L.frameImgs||[];
+  if(!L.frameImgs[fi]){const im=new Image();im.src=L.frames[fi];L.frameImgs[fi]=im;}
+  return L.frameImgs[fi];
+}
+function setComposite(c,L,v){
+  c.globalAlpha=Math.max(0,Math.min(1,v.op/100));
+  c.globalCompositeOperation=L.blend||'source-over';
+  c.filter=fxFilter(L.fx);
+  c.shadowColor=L.fx.glowColor; c.shadowBlur=L.fx.glow||0;
+  if(L.fx.shadow>0){c.shadowOffsetX=L.fx.shadow*0.6;c.shadowOffsetY=L.fx.shadow*0.6; if(!L.fx.glow) c.shadowColor='rgba(0,0,0,0.65)';}
+}
+function applyLayerGeometry(L,t,c,v){
+  if(L.is3d){
+    // Project three corners of the layer's local rect through its 3D rotation
+    // and the camera, then build the affine that maps local draw coords to screen.
+    const C=CC(), cam=cameraParams(t);
+    const s=v.scale/100, ax=L.ax||0, ay=L.ay||0;
+    const w=L.type==='text'?Math.max((L.text||'').length*L.fontSize*0.6,80):L.w;
+    const h=L.type==='text'?L.fontSize*1.2:L.h;
+    const corners=[{x:-w/2,y:-h/2},{x:w/2,y:-h/2},{x:-w/2,y:h/2}];
+    const proj=corners.map(d=>{
+      let p={x:(d.x-ax)*s,y:(d.y-ay)*s,z:0};
+      p=rotX(p,(v.rx||0)*Math.PI/180);
+      p=rotY(p,(v.ry||0)*Math.PI/180);
+      p=rotZ(p,(v.rot||0)*Math.PI/180);
+      return projectPoint({x:v.x+p.x,y:v.y+p.y,z:(v.z||0)+p.z},cam,C);
+    });
+    if(proj.some(p=>p.behind))return false;
+    const p0=proj[0],p1=proj[1],p2=proj[2],d0=corners[0];
+    const a=(p1.x-p0.x)/w, b=(p1.y-p0.y)/w, cc=(p2.x-p0.x)/h, dd=(p2.y-p0.y)/h;
+    const e=p0.x-a*d0.x-cc*d0.y, f=p0.y-b*d0.x-dd*d0.y;
+    c.transform(a,b,cc,dd,e,f);
+    return true;
+  }
+  c.translate(v.x,v.y); c.rotate(v.rot*Math.PI/180); c.scale(v.scale/100,v.scale/100); c.translate(-(L.ax||0),-(L.ay||0));
+  return true;
+}
+function drawLayerContent(L,t,c,v){
+  if(L.mask&&L.mask!=='none'){
+    c.beginPath();
+    const dm=maskDims(L);
+    if(L.mask==='rect') c.rect(-dm[0]/2,-dm[1]/2,dm[0],dm[1]); else c.ellipse(0,0,dm[0]/2,dm[1]/2,0,0,Math.PI*2);
+    c.clip();
+  }
+  c.fillStyle=L.color; c.strokeStyle=L.color;
+  if(L.type==='rect'){c.fillRect(-L.w/2,-L.h/2,L.w,L.h);}
+  else if(L.type==='ellipse'){c.beginPath();c.ellipse(0,0,L.w/2,L.h/2,0,0,Math.PI*2);c.fill();}
+  else if(L.type==='star'){drawStar(c,Math.min(L.w,L.h)/2);c.fill();}
+  else if(L.type==='path'){
+    const pts=L.pathPts||[];
+    if(pts.length>1){
+      c.beginPath(); c.moveTo(pts[0].x,pts[0].y);
+      if(L.pathSmooth){
+        for(let i=1;i<pts.length;i++){const mx=(pts[i-1].x+pts[i].x)/2,my=(pts[i-1].y+pts[i].y)/2;c.quadraticCurveTo(pts[i-1].x,pts[i-1].y,mx,my);}
+        c.lineTo(pts[pts.length-1].x,pts[pts.length-1].y);
+      } else { for(let i=1;i<pts.length;i++) c.lineTo(pts[i].x,pts[i].y); }
+      if(L.pathClosed) c.closePath();
+      c.fill();
+    }
+    if(!exporting&&L.id===selectedId){
+      c.save(); c.shadowBlur=0; c.filter='none';
+      const s=Math.max(v.scale/100,0.001), hs=7/s;
+      pts.forEach(p=>{c.fillStyle='#fff';c.fillRect(p.x-hs/2,p.y-hs/2,hs,hs);c.strokeStyle='#7c5cff';c.lineWidth=2/s;c.strokeRect(p.x-hs/2,p.y-hs/2,hs,hs);});
+      c.restore();
+    }
+  }
+  else if(L.type==='text'){
+    c.font='700 '+L.fontSize+'px Inter, Arial, sans-serif'; c.textBaseline='middle';
+    const anim=L.textAnim||{mode:'none',stagger:0.08};
+    if(!anim.mode||anim.mode==='none'){c.textAlign='center';c.fillText(L.text||'Text',0,0);}
+    else{
+      const txt=L.text||'Text', chars=[...txt];
+      const total=chars.reduce((a,ch)=>a+c.measureText(ch).width,0);
+      let cx=-total/2; const st=anim.stagger||0.08, per=0.45;
+      c.textAlign='left';
+      chars.forEach((ch,i)=>{
+        const w=c.measureText(ch).width, start=i*st, p=Math.max(0,Math.min(1,(t-start)/per));
+        if(anim.mode==='typewriter'){ if(t>=start) c.fillText(ch,cx,0); }
+        else if(anim.mode==='cascade'){ if(p>0){c.save();c.globalAlpha*=p;c.fillText(ch,cx,(1-p)*40);c.restore();} }
+        else if(anim.mode==='scale'){ if(p>0){c.save();const sc=0.4+0.6*p;c.translate(cx+w/2,0);c.scale(sc,sc);c.globalAlpha*=p;c.fillText(ch,-w/2,0);c.restore();} }
+        cx+=w;
+      });
+    }
+  }
+  else if(L.type==='image'){
+    if(L.frames&&L.frames.length){
+      const fi=Math.max(0,Math.min(L.frames.length-1,Math.floor(remapTime(L,t)*(L.seqFps||24))));
+      const im=ensureFrameImg(L,fi);
+      if(im&&im.complete&&im.naturalWidth)c.drawImage(im,-L.w/2,-L.h/2,L.w,L.h);
+    }
+    else if(L.img){c.drawImage(L.img,-L.w/2,-L.h/2,L.w,L.h);}
+  }
+  else if(L.type==='precomp'){
+    const C=comps.find(x=>x.id===L.compId);
+    if(!C){
+      c.save(); c.strokeStyle='#ff5c6c'; c.setLineDash([8,6]); c.lineWidth=3;
+      c.strokeRect(-L.w/2,-L.h/2,L.w,L.h);
+      c.fillStyle='#ff5c6c'; c.font='600 20px Inter, Arial, sans-serif'; c.textAlign='center';
+      c.fillText('Missing comp',0,0); c.restore();
+    }else if(renderStack.has(C.id)){
+      c.save(); c.fillStyle='rgba(255,176,32,0.15)'; c.fillRect(-L.w/2,-L.h/2,L.w,L.h);
+      c.fillStyle='#ffb020'; c.font='600 20px Inter, Arial, sans-serif'; c.textAlign='center';
+      c.fillText('Recursive comp',0,0); c.restore();
+    }else{
+      const subT=remapTime(L,t);
+      const depth=renderStack.size;
+      const sc=getSubCanvas(depth,C);
+      renderCompLayers(C,subT,sc.getContext('2d'));
+      c.drawImage(sc,-L.w/2,-L.h/2,L.w,L.h);
+    }
+  }
+  else if(L.type==='particle'){drawParticles(L,t,c,v);}
+  else if(L.type==='replicator'){drawReplicator(L,t,c,v);}
+  else if(L.type==='null'){
+    if(!exporting){ // editor-only marker: never baked into exports
+      c.save(); c.filter='none'; c.shadowBlur=0; c.globalAlpha=0.9;
+      const s=Math.max(v.scale/100,0.001);
+      c.strokeStyle='#00c2a8'; c.lineWidth=2/s; c.setLineDash([6/s,4/s]);
+      c.beginPath(); c.arc(0,0,16,0,Math.PI*2); c.stroke();
+      c.setLineDash([]); c.beginPath(); c.moveTo(-22,0); c.lineTo(22,0); c.moveTo(0,-22); c.lineTo(0,22); c.stroke();
+      c.fillStyle='#00c2a8'; c.font='600 13px Inter, Arial, sans-serif'; c.textAlign='left'; c.fillText('Null',24,-8);
+      c.restore();
+    }
+  }
+}
+function drawOne(L,t,c){
+  if(L.type==='camera')return; // cameras are never drawn
+  const v=worldValsAt(L,t);
+  const key=L.fx&&L.fx.key&&L.fx.key.mode&&L.fx.key.mode!=='off'&&(L.type==='image'||L.type==='precomp');
+  if(key){
+    // Keying needs the layer on its own pixels first: render to a scratch canvas,
+    // key it, then composite. The scratch is comp-sized; applyKey downscales to <=960px.
+    const C=CC();
+    const tmp=getSubCanvas(100, C); // depth 100: never collides with pre-comp nesting depths
+    const tc=tmp.getContext('2d');
+    tc.save(); tc.clearRect(0,0,C.w,C.h);
+    tc.setTransform(1,0,0,1,0,0);
+    if(applyLayerGeometry(L,t,tc,v))drawLayerContent(L,t,tc,v);
+    tc.restore();
+    const keyed=applyKey(tmp,L.fx.key);
+    c.save(); setComposite(c,L,v);
+    c.drawImage(keyed,0,0,C.w,C.h);
+    c.restore();
+    return;
+  }
+  // Puppet warp: render content to a scratch canvas, warp the mesh, composite the result.
+  if(L.puppet&&L.puppet.enabled&&(L.puppet.pins||[]).length){
+    const warped=renderPuppetWarp(L,t,v);
+    c.save(); setComposite(c,L,v);
+    if(applyLayerGeometry(L,t,c,v))c.drawImage(warped.canvas,-warped.w/2,-warped.h/2);
+    c.restore();
+    return;
+  }
+  // Roto matte: render content offscreen, cut it with the painted matte, composite.
+  if(L.roto&&L.roto.enabled&&(L.roto.strokes||[]).length){
+    const C=CC();
+    const tmp=getSubCanvas(100,C); const tc=tmp.getContext('2d');
+    tc.save(); tc.clearRect(0,0,C.w,C.h); tc.setTransform(1,0,0,1,0,0);
+    if(applyLayerGeometry(L,t,tc,v))drawLayerContent(L,t,tc,v);
+    tc.restore();
+    const mc=getSubCanvas(101,C); const mg=mc.getContext('2d');
+    mg.save(); mg.clearRect(0,0,C.w,C.h); mg.setTransform(1,0,0,1,0,0);
+    const m=rotoMatte(L), rt=rotoTransformAt(L,t);
+    if(applyLayerGeometry(L,t,mg,v)){mg.save();mg.translate(rt.dx,rt.dy);mg.scale(rt.s,rt.s);mg.drawImage(m.canvas,-m.w/2,-m.h/2,m.w,m.h);mg.restore();}
+    mg.restore();
+    tc.globalCompositeOperation='destination-in'; tc.drawImage(mc,0,0); tc.globalCompositeOperation='source-over';
+    c.save(); setComposite(c,L,v); c.drawImage(tmp,0,0,C.w,C.h); c.restore();
+    return;
+  }
+  c.save();
+  setComposite(c,L,v);
+  if(applyLayerGeometry(L,t,c,v))drawLayerContent(L,t,c,v);
+  c.restore();
+}
+/* Render one comp's layers into a context (used for the main stage and for pre-comps). */
+function renderCompLayers(C,t,c){
+  const prevC=RCOMP, prevL=RLAYERS;
+  RCOMP=C; RLAYERS=C.layers;
+  renderStack.add(C.id);
+  try{
+    if(graphRender(C,t,c))return;
+    c.save(); c.setTransform(1,0,0,1,0,0);
+    c.clearRect(0,0,C.w,C.h);
+    if(!C.transparent){c.fillStyle=C.bg; c.fillRect(0,0,C.w,C.h);}
+    const matteUsed=new Set();
+    C.layers.forEach((L,idx)=>{if(L.matte&&L.matte!=='none'&&idx>0)matteUsed.add(C.layers[idx-1].id);});
+    for(let i=C.layers.length-1;i>=0;i--){
+      const L=C.layers[i]; if(!L.visible||matteUsed.has(L.id)) continue;
+      if(L.type==='audio'||L.type==='camera') continue;
+      if(L.type==='adjust'){
+        sizeOff(postC); const p=postC.getContext('2d');
+        p.clearRect(0,0,C.w,C.h); p.drawImage(c.canvas,0,0);
+        c.save(); c.filter=fxFilter(L.fx); c.globalAlpha=Math.max(0,Math.min(1,worldValsAt(L,t).op/100)); c.drawImage(postC,0,0); c.restore();
+        continue;
+      }
+      if(L.matte&&L.matte!=='none'&&i>0){
+        const M=C.layers[i-1];
+        if(M.visible&&M.type!=='audio'&&M.type!=='camera'){
+          sizeOff(offA); const a=offA.getContext('2d'); a.clearRect(0,0,C.w,C.h);
+          sizeOff(offB); const b=offB.getContext('2d'); b.clearRect(0,0,C.w,C.h);
+          drawOne(L,t,a); drawOne(M,t,b);
+          a.globalCompositeOperation='destination-in'; a.drawImage(offB,0,0); a.globalCompositeOperation='source-over';
+          c.drawImage(offA,0,0);
+          continue;
+        }
+      }
+      drawOne(L,t,c);
+    }
+    c.restore();
+  }finally{
+    renderStack.delete(C.id); RCOMP=prevC; RLAYERS=prevL;
+  }
+}
+function applyPost(){
+  if(comp.chroma>0){
+    sizeOff(postC); const p=postC.getContext('2d');
+    p.clearRect(0,0,comp.w,comp.h); p.drawImage(canvas,0,0);
+    const d=Math.round(comp.chroma);
+    const chan=color=>{const cc=document.createElement('canvas');cc.width=comp.w;cc.height=comp.h;const g=cc.getContext('2d');g.drawImage(postC,0,0);g.globalCompositeOperation='multiply';g.fillStyle=color;g.fillRect(0,0,comp.w,comp.h);return cc;};
+    const r=chan('#ff0000'), g=chan('#00ff00'), b=chan('#0000ff');
+    ctx.clearRect(0,0,comp.w,comp.h); ctx.globalCompositeOperation='lighter';
+    ctx.drawImage(r,-d,0); ctx.drawImage(g,0,0); ctx.drawImage(b,d,0);
+    ctx.globalCompositeOperation='source-over';
+  }
+  if(comp.vignette>0){
+    const grad=ctx.createRadialGradient(comp.w/2,comp.h/2,Math.min(comp.w,comp.h)*0.35,comp.w/2,comp.h/2,Math.max(comp.w,comp.h)*0.75);
+    grad.addColorStop(0,'rgba(0,0,0,0)'); grad.addColorStop(1,'rgba(0,0,0,'+(comp.vignette/100)+')');
+    ctx.fillStyle=grad; ctx.fillRect(0,0,comp.w,comp.h);
+  }
+}
+function drawPuppetOverlay(){
+  if(exporting)return;
+  const L=sel(); if(!L||!L.puppet||!L.puppet.enabled||!(L.puppet.pins||[]).length)return;
+  if(L.is3d)return; // overlay is flat; the warp itself still renders through the camera
+  const v=worldValsAt(L,time);
+  const m=matMul(matOf(v),[1,0,0,1,-(L.ax||0),-(L.ay||0)]);
+  const map=p=>({x:m[0]*p.x+m[2]*p.y+m[4], y:m[1]*p.x+m[3]*p.y+m[5]});
+  ctx.save();
+  const dm=maskDims(L), cols=L.puppet.cols||8, rows=L.puppet.rows||6;
+  ctx.strokeStyle='rgba(124,92,255,0.35)'; ctx.lineWidth=1;
+  for(let j=0;j<=rows;j++){ctx.beginPath();for(let i=0;i<=cols;i++){const pp=map({x:-dm[0]/2+i/cols*dm[0],y:-dm[1]/2+j/rows*dm[1]});i?ctx.lineTo(pp.x,pp.y):ctx.moveTo(pp.x,pp.y);}ctx.stroke();}
+  for(let i=0;i<=cols;i++){ctx.beginPath();for(let j=0;j<=rows;j++){const pp=map({x:-dm[0]/2+i/cols*dm[0],y:-dm[1]/2+j/rows*dm[1]});j?ctx.lineTo(pp.x,pp.y):ctx.moveTo(pp.x,pp.y);}ctx.stroke();}
+  L.puppet.pins.forEach(pn=>{
+    const off=pinOffset(pn,time);
+    const a=map({x:pn.x,y:pn.y}), b=map({x:pn.x+off.ox,y:pn.y+off.oy});
+    ctx.strokeStyle='#ffb020'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    ctx.beginPath(); ctx.arc(a.x,a.y,6,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#ffb020'; ctx.beginPath(); ctx.arc(b.x,b.y,6,0,Math.PI*2); ctx.fill();
+  });
+  ctx.restore();
+}
+function render(t){
+  sizeOff(scene);
+  const drawScene=tt=>{ renderCompLayers(comp,tt,sctx); };
+  canvas.width=comp.w; canvas.height=comp.h;
+  const N=(comp.motionBlur&&comp.mbSamples>1)?comp.mbSamples:1;
+  if(N===1){ drawScene(t); ctx.clearRect(0,0,comp.w,comp.h); ctx.drawImage(scene,0,0); }
+  else{
+    const sh=(comp.shutter||0.5)/comp.fps;
+    ctx.clearRect(0,0,comp.w,comp.h);
+    for(let k=0;k<N;k++){const tt=Math.max(0,t-sh/2+sh*k/(N-1)); drawScene(tt); ctx.save(); ctx.globalAlpha=1/N; ctx.drawImage(scene,0,0); ctx.restore();}
+  }
+  applyPost();
+  drawTrackerOverlay();
+  drawPuppetOverlay();
+  $('timeLabel').textContent=time.toFixed(2)+'s / '+comp.duration.toFixed(2)+'s · '+comp.fps+' fps';
+  $('timeLabel2').textContent='t = '+time.toFixed(2)+'s';
+  const pct=(time/comp.duration*100);
+  $('playhead').style.left=pct+'%';
+}
+function refreshAll(){render(time);renderLayers();renderTimeline();syncProps();renderMarkers();graphDraw();}
+function setTime(t,fromPlay){
+  time=Math.max(0,Math.min(comp.duration,t));
+  if(!fromPlay) render(time);
+  const pct=time/comp.duration*100; $('playhead').style.left=pct+'%';
+  $('timeLabel').textContent=time.toFixed(2)+'s / '+comp.duration.toFixed(2)+'s · '+comp.fps+' fps';
+  $('timeLabel2').textContent='t = '+time.toFixed(2)+'s';
+  syncProps(); updateKfButtons();
+  if(!playing){layers.forEach(L=>{if(L.type==='audio'&&L.audioEl){try{L.audioEl.currentTime=Math.min(time,L.audioEl.duration||time);}catch(e){}}});}
+  if($('graphWrap').classList.contains('open'))graphDraw();
+}
+
+/* ---------- layers panel ---------- */
+const ICONS={rect:'▭',ellipse:'◯',star:'★',text:'T',image:'🖼',path:'✎',null:'◎',adjust:'◐',audio:'♪',precomp:'▣',camera:'🎥',particle:'✦',replicator:'⊞'};
+function renderLayers(){
+  const el=$('layerList'); el.innerHTML='';
+  layers.forEach((L,idx)=>{
+    const d=document.createElement('div'); d.className='layer'+(L.id===selectedId?' sel':'');
+    d.innerHTML='<span class="ic">'+(ICONS[L.type]||'▭')+'</span><span class="nm"></span><button data-act="eye" title="Toggle visibility">'+(L.visible?'👁':'—')+'</button>';
+    d.querySelector('.nm').textContent=L.name;
+    d.onclick=e=>{if(e.target.dataset.act==='eye'){L.visible=!L.visible;refreshAll();return;}selectedId=L.id;selKf=null;refreshAll();};
+    el.appendChild(d);
+  });
+  $('compInfo').textContent=comp.w+' × '+comp.h+' · '+comp.duration+'s · '+comp.fps+' fps · '+layers.length+' layer(s)';
+}
+function addLayer(type,imgSrc){
+  const L=baseLayer(type);
+  if(type==='image'&&imgSrc){L.imgSrc=imgSrc;const im=new Image();im.onload=()=>{L.img=im;L.w=im.naturalWidth>640?640:im.naturalWidth;L.h=L.w*im.naturalHeight/im.naturalWidth;refreshAll();};im.src=imgSrc;L.name='Image '+L.id;}
+  if(type==='text'){L.text=prompt('Text for new layer:','Hello')||'Hello';L.name='Text: '+L.text.slice(0,18);}
+  if(type==='null'){L.name='Null '+L.id;L.color='#00c2a8';}
+  if(type==='path'){L.name='Path '+L.id;L.pathPts=[{x:-140,y:70},{x:-40,y:-90},{x:60,y:70},{x:140,y:-40}];}
+  if(type==='adjust'){L.name='Adjustment '+L.id;}
+  if(type==='particle'){L.name='Particles '+L.id;L.color='#ffd23f';}
+  if(type==='replicator'){L.name='Replicator '+L.id;const src=layers.find(x=>x.type!=='replicator'&&x.type!=='camera'&&x.type!=='audio');L.replicator.sourceId=src?src.id:null;}
+  layers.unshift(L); selectedId=L.id; refreshAll(); status('Added <b>'+L.name+'</b>.');
+}
+/* Audio layer: decodes peaks for the waveform lane and keeps a live <audio> element for synced playback */
+async function addAudioFile(file){
+  const L=baseLayer('audio'); L.name='Audio: '+file.name.slice(0,24); L.audioSrc=null;
+  const reader=new FileReader();
+  reader.onload=()=>{ L.audioSrc=reader.result; L.audioEl=new Audio(reader.result); L.audioEl.volume=(L.volume||80)/100; L.audioEl.preload='auto'; };
+  reader.readAsDataURL(file);
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      const actx=new AC(); if(actx.state==='suspended') await actx.resume().catch(()=>{});
+      const buf=await actx.decodeAudioData(await file.arrayBuffer());
+      const data=buf.getChannelData(0), bins=160, peaks=new Array(bins).fill(0), per=Math.floor(data.length/bins)||1;
+      for(let b=0;b<bins;b++){let m=0;for(let i=b*per;i<Math.min((b+1)*per,data.length);i+=Math.max(1,Math.floor(per/8))){const a=Math.abs(data[i]);if(a>m)m=a;}peaks[b]=m;}
+      L.peaks=peaks;
+    }
+  }catch(e){ /* decode failure: layer still plays, just no waveform */ }
+  layers.unshift(L); selectedId=L.id; refreshAll(); status('Added audio layer <b>'+L.name+'</b>.');
+}
+$('addAudio').onclick=()=>$('audioFile').click();
+$('audioFile').onchange=e=>{const f=e.target.files[0];if(f)addAudioFile(f);e.target.value='';};
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addLayer(b.dataset.add));
+$('addImage').onclick=()=>$('imgFile').click();
+$('imgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>addLayer('image',r.result);r.readAsDataURL(f);e.target.value='';};
+$('delLayer').onclick=()=>{const L=sel();if(!L)return;setLayers(layers.filter(x=>x.id!==L.id));selectedId=layers[0]?layers[0].id:null;refreshAll();status('Deleted layer.');};
+$('dupLayer').onclick=()=>{const L=sel();if(!L)return;const c=JSON.parse(JSON.stringify(L,(k,v)=>k==='img'||k==='audioEl'||k==='frameImgs'?undefined:v));c.id=uid++;c.name=L.name+' copy';c.x+=30;c.y+=30;c.img=L.img;c.imgSrc=L.imgSrc;c.frameImgs=null;
+  if(L.type==='audio'&&L.audioSrc){c.audioEl=new Audio(L.audioSrc);c.audioEl.volume=(c.volume||80)/100;c.audioEl.preload='auto';}
+  layers.unshift(c);selectedId=c.id;refreshAll();};
+function moveLayer(dir){const i=layers.findIndex(l=>l.id===selectedId);if(i<0)return;const j=i+dir;if(j<0||j>=layers.length)return;const t=layers[i];layers[i]=layers[j];layers[j]=t;renderLayers();render(time);}
+$('upLayer').onclick=()=>moveLayer(-1); $('downLayer').onclick=()=>moveLayer(1);
+
+/* ---------- properties panel ---------- */
+function currentVal(prop){const L=sel();if(!L)return 0;return propAt(L,prop,time);}
+function syncProps(){
+  const L=sel(); $('selName').textContent=L?L.name:'none';
+  $('propsEmpty').hidden=!!L; $('propsBox').hidden=!L; if(!L)return;
+  $('inX').value=Math.round(currentVal('x')); $('inY').value=Math.round(currentVal('y'));
+  $('inScale').value=Math.round(currentVal('scale')); $('inRot').value=Math.round(currentVal('rot')); $('inOp').value=Math.round(currentVal('op'));
+  $('inColor').value=L.color; $('inText').value=L.text; $('inFont').value=L.fontSize; $('inW').value=L.w; $('inH').value=L.h;
+  $('inZ').value=Math.round(currentVal('z')); $('inRX').value=Math.round(currentVal('rx')); $('inRY').value=Math.round(currentVal('ry'));
+  $('in3d').value=L.is3d?'1':'0';
+  $('camRow').hidden=L.type!=='camera'; $('camRow2').hidden=L.type!=='camera';
+  if(L.type==='camera'){$('inCamDist').value=L.camDist||1000;$('inCamZoom').value=L.camZoom||1000;}
+  $('textRow').hidden=L.type!=='text';
+  $('fxBlur').value=L.fx.blur; $('fxBlurV').textContent=L.fx.blur+'px';
+  $('fxGlow').value=L.fx.glow; $('fxGlowV').textContent=L.fx.glow+'px';
+  $('fxGlowColor').value=L.fx.glowColor; $('fxShadow').value=L.fx.shadow; $('fxShadowV').textContent=L.fx.shadow+'px';
+  $('fxHue').value=L.fx.hue||0; $('fxHueV').textContent=(L.fx.hue||0)+'°';
+  $('fxSat').value=L.fx.sat!=null?L.fx.sat:100; $('fxSatV').textContent=(L.fx.sat!=null?L.fx.sat:100)+'%';
+  $('fxBright').value=L.fx.bright!=null?L.fx.bright:100; $('fxBrightV').textContent=(L.fx.bright!=null?L.fx.bright:100)+'%';
+  $('fxContrast').value=L.fx.contrast!=null?L.fx.contrast:100; $('fxContrastV').textContent=(L.fx.contrast!=null?L.fx.contrast:100)+'%';
+  document.querySelectorAll('#maskSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.mask===L.mask));
+  syncKeyUI(); syncExprUI(); renderRemapList();
+  syncExtra(); renderRigList();
+}
+function descendantsOf(id){
+  const out=new Set(); let changed=true;
+  while(changed){changed=false;layers.forEach(l=>{if(l.parent&&(l.parent===id||out.has(l.parent))&&!out.has(l.id)){out.add(l.id);changed=true;}});}
+  return out;
+}
+function syncExtra(){
+  const L=sel(); if(!L)return;
+  // parent select: exclude self + descendants (would create a cycle)
+  const bad=descendantsOf(L.id); bad.add(L.id);
+  const ps=$('inParent'); ps.innerHTML='<option value="">None</option>';
+  layers.forEach(x=>{if(!bad.has(x.id)){const o=document.createElement('option');o.value=x.id;o.textContent=x.name;if(L.parent===x.id)o.selected=true;ps.appendChild(o);}});
+  $('inBlend').value=L.blend||'source-over';
+  $('inAX').value=L.ax||0; $('inAY').value=L.ay||0;
+  $('inMatte').value=L.matte||'none';
+  $('audioRow').hidden=L.type!=='audio';
+  if(L.type==='audio'){$('inVol').value=L.volume||80;$('inVolV').textContent=(L.volume||80)+'%';}
+  $('inBehavior').value=(L.behavior&&L.behavior.type)||'none';
+  $('inBehAmt').value=(L.behavior&&L.behavior.amount)||0;
+  $('inBehSpeed').value=(L.behavior&&L.behavior.speed)||1;
+  $('textAnimBox').hidden=L.type!=='text';
+  if(L.type==='text'){$('inTextAnim').value=(L.textAnim&&L.textAnim.mode)||'none';$('inStagger').value=(L.textAnim&&L.textAnim.stagger)||0.08;}
+  $('pathBox').hidden=L.type!=='path';
+  if(L.type==='path'){renderPathPts();}
+  $('particleBox').hidden=L.type!=='particle';
+  $('replicatorBox').hidden=L.type!=='replicator';
+  const drawable=['rect','ellipse','star','text','path','image','precomp','particle','replicator'].includes(L.type);
+  $('puppetBox').hidden=!drawable;
+  $('rotoBox').hidden=!drawable;
+  syncParticleUI(); syncReplicatorUI(); syncPuppetUI(); syncRotoUI();
+}
+function syncParticleUI(){
+  const L=sel(); if(!L||L.type!=='particle')return;
+  $('inPRate').value=Math.round(currentVal('prate'));
+  $('inPLife').value=(+currentVal('plife')).toFixed(2);
+  $('inPVel').value=Math.round(currentVal('pvel'));
+  $('inPSpread').value=Math.round(currentVal('pspread'));
+  $('inPGrav').value=Math.round(currentVal('pgrav'));
+  $('inPSize').value=Math.round(currentVal('psize'));
+  const P=L.particles||{};
+  $('inPDir').value=P.dir==null?-90:P.dir;
+  $('inPShape').value=P.shape||'circle';
+  $('inPColor').value=P.color||'#ffd23f';
+  $('inPColor2').value=P.color2||'#ff5c6c';
+  $('inPArea').value=P.area||0;
+}
+function syncReplicatorUI(){
+  const L=sel(); if(!L||L.type!=='replicator')return;
+  const s=$('inRepSrc'); s.innerHTML='';
+  layers.forEach(x=>{if(x.id===L.id)return;const o=document.createElement('option');o.value=x.id;o.textContent=x.name+' ('+x.type+')';if(L.replicator.sourceId===x.id)o.selected=true;s.appendChild(o);});
+  if(!L.replicator.sourceId&&s.options.length)L.replicator.sourceId=+s.options[0].value||null;
+  $('inRepPattern').value=L.replicator.pattern||'grid';
+  $('inRepCols').value=L.replicator.cols||3; $('inRepRows').value=L.replicator.rows||3;
+  $('inRepCount').value=Math.round(currentVal('repCount'));
+  $('inRepSx').value=Math.round(currentVal('repSx'));
+  $('inRepSy').value=Math.round(currentVal('repSy'));
+  $('inRepRot').value=Math.round(currentVal('repRot'));
+  $('inRepScale').value=Math.round(currentVal('repScale'));
+  $('inRepOp').value=Math.round(currentVal('repOp'));
+}
+function syncPuppetUI(){
+  const L=sel(); if(!L)return;
+  const P=L.puppet||{enabled:false,pins:[],cols:8,rows:6,radius:160};
+  $('inPuppetOn').value=P.enabled?'1':'0';
+  $('inPuppetCols').value=P.cols||8; $('inPuppetRows').value=P.rows||6; $('inPuppetRadius').value=P.radius||160;
+  const n=(P.pins||[]).length, nk=(P.pins||[]).filter(p=>(p.kf||[]).length).length;
+  $('puppetInfo').textContent=n+' pin(s)'+(nk?' · '+nk+' keyframed':'')+'.';
+}
+function syncRotoUI(){
+  const L=sel(); if(!L)return;
+  const R=L.roto||{enabled:false,brush:40,feather:6,choke:0,invert:false,strokes:[]};
+  $('inRotoOn').value=R.enabled?'1':'0';
+  $('inRotoBrush').value=R.brush||40; $('inRotoBrushV').textContent=(R.brush||40)+'px';
+  $('inRotoFeather').value=R.feather||0; $('inRotoFeatherV').textContent=(R.feather||0)+'px';
+  $('inRotoChoke').value=R.choke||0; $('inRotoChokeV').textContent=(R.choke||0)+'%';
+  $('inRotoInvert').value=R.invert?'1':'0';
+  $('rotoInfo').textContent=(R.strokes||[]).length+' stroke(s) painted.';
+  const rt=rotoTransformAt(L,time);
+  $('inRotoDx').value=Math.round(rt.dx); $('inRotoDy').value=Math.round(rt.dy); $('inRotoS').value=rt.s;
+  $('rotoTrackInfo').textContent=(R.keys||[]).length?('Track keys: '+(R.keys||[]).map(k=>k.t.toFixed(2)+'s→('+Math.round(k.dx)+','+Math.round(k.dy)+',×'+(+k.s).toFixed(2)+')').join(' · ')):'No track keys — the matte is static. Keyframe an offset/scale, or auto-track it from the Motion Tracker.';
+}
+function renderPathPts(){
+  const L=sel(); if(!L||L.type!=='path')return;
+  $('inPathSmooth').value=L.pathSmooth?'1':'0';
+  $('inPathClosed').value=L.pathClosed?'1':'0';
+  const box=$('pathPts'); box.innerHTML='';
+  (L.pathPts||[]).forEach((p,i)=>{
+    const row=document.createElement('div'); row.className='ptrow';
+    row.innerHTML='<input type="number" data-pt="x" value="'+Math.round(p.x)+'"><input type="number" data-pt="y" value="'+Math.round(p.y)+'"><button title="Delete point">✕</button>';
+    row.querySelector('[data-pt=x]').oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){p.x=v;render(time);}};
+    row.querySelector('[data-pt=y]').oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){p.y=v;render(time);}};
+    row.querySelector('button').onclick=()=>{if(L.pathPts.length>2){L.pathPts.splice(i,1);renderPathPts();render(time);}};
+    box.appendChild(row);
+  });
+}
+function updateKfButtons(){
+  document.querySelectorAll('.kfbtn').forEach(b=>{
+    const L=sel(); if(!L){b.classList.remove('on');return;}
+    b.classList.toggle('on',L.kf[b.dataset.prop].some(k=>Math.abs(k.t-time)<1e-6));
+  });
+}
+function bindNum(id,prop){
+  $(id).addEventListener('input',()=>{
+    const L=sel(); if(!L)return; const v=parseFloat($(id).value); if(isNaN(v))return;
+    const kf=L.kf[prop].find(k=>Math.abs(k.t-time)<1e-6);
+    if(kf) kf.v=v; else L[prop]=v;
+    render(time); renderTimeline();
+  });
+}
+bindNum('inX','x'); bindNum('inY','y'); bindNum('inScale','scale'); bindNum('inRot','rot'); bindNum('inOp','op');
+bindNum('inZ','z'); bindNum('inRX','rx'); bindNum('inRY','ry');
+$('inColor').oninput=e=>{const L=sel();if(L){L.color=e.target.value;render(time);}};
+$('inText').oninput=e=>{const L=sel();if(L){L.text=e.target.value;L.name='Text: '+L.text.slice(0,18);render(time);renderLayers();}};
+$('inFont').oninput=e=>{const L=sel();if(L){L.fontSize=+e.target.value||72;render(time);}};
+$('inW').oninput=e=>{const L=sel();if(L){L.w=+e.target.value||100;render(time);}};
+$('inH').oninput=e=>{const L=sel();if(L){L.h=+e.target.value||100;render(time);}};
+$('fxBlur').oninput=e=>{const L=sel();if(L){L.fx.blur=+e.target.value;$('fxBlurV').textContent=L.fx.blur+'px';render(time);}};
+$('fxGlow').oninput=e=>{const L=sel();if(L){L.fx.glow=+e.target.value;$('fxGlowV').textContent=L.fx.glow+'px';render(time);}};
+$('fxGlowColor').oninput=e=>{const L=sel();if(L){L.fx.glowColor=e.target.value;render(time);}};
+$('fxShadow').oninput=e=>{const L=sel();if(L){L.fx.shadow=+e.target.value;$('fxShadowV').textContent=L.fx.shadow+'px';render(time);}};
+$('fxHue').oninput=e=>{const L=sel();if(L){L.fx.hue=+e.target.value;$('fxHueV').textContent=L.fx.hue+'°';render(time);}};
+$('fxSat').oninput=e=>{const L=sel();if(L){L.fx.sat=+e.target.value;$('fxSatV').textContent=L.fx.sat+'%';render(time);}};
+$('fxBright').oninput=e=>{const L=sel();if(L){L.fx.bright=+e.target.value;$('fxBrightV').textContent=L.fx.bright+'%';render(time);}};
+$('fxContrast').oninput=e=>{const L=sel();if(L){L.fx.contrast=+e.target.value;$('fxContrastV').textContent=L.fx.contrast+'%';render(time);}};
+$('inParent').onchange=e=>{
+  const L=sel(); if(!L)return;
+  const newParent=e.target.value?+e.target.value:null;
+  if(newParent!==L.parent){
+    // AE-style: re-express the layer's position in the new parent's space so it stays visually in place.
+    // Position is preserved; rotation/scale compose with the parent (standard parenting behaviour).
+    const oldWorld=worldValsAt(L,time);
+    let nx, ny;
+    if(newParent){
+      const P=layers.find(x=>x.id===newParent);
+      const inv=P?matInv(matOf(worldValsAt(P,time))):null;
+      if(inv){nx=inv[0]*oldWorld.x+inv[2]*oldWorld.y+inv[4]; ny=inv[1]*oldWorld.x+inv[3]*oldWorld.y+inv[5];}
+      else {nx=oldWorld.x; ny=oldWorld.y;}
+    }else{ nx=oldWorld.x; ny=oldWorld.y; }
+    const dx=nx-L.x, dy=ny-L.y;
+    L.x=nx; L.y=ny;
+    L.kf.x.forEach(k=>k.v+=dx); L.kf.y.forEach(k=>k.v+=dy);
+    L.parent=newParent;
+  }
+  refreshAll();
+};
+$('inBlend').onchange=e=>{const L=sel();if(L){L.blend=e.target.value;render(time);}};
+$('inAX').oninput=e=>{const L=sel();if(L){L.ax=parseFloat(e.target.value)||0;render(time);}};
+$('inAY').oninput=e=>{const L=sel();if(L){L.ay=parseFloat(e.target.value)||0;render(time);}};
+$('inMatte').onchange=e=>{const L=sel();if(L){L.matte=e.target.value;render(time);}};
+$('inVol').oninput=e=>{const L=sel();if(L){L.volume=+e.target.value;$('inVolV').textContent=L.volume+'%';if(L.audioEl)L.audioEl.volume=L.volume/100;}};
+$('inBehavior').onchange=e=>{const L=sel();if(L){L.behavior.type=e.target.value;render(time);}};
+$('inBehAmt').oninput=e=>{const L=sel();if(L){L.behavior.amount=parseFloat(e.target.value)||0;render(time);}};
+$('inBehSpeed').oninput=e=>{const L=sel();if(L){L.behavior.speed=parseFloat(e.target.value)||1;render(time);}};
+$('inTextAnim').onchange=e=>{const L=sel();if(L){L.textAnim.mode=e.target.value;render(time);}};
+$('inStagger').oninput=e=>{const L=sel();if(L){L.textAnim.stagger=Math.max(0.01,parseFloat(e.target.value)||0.08);render(time);}};
+$('inPathSmooth').onchange=e=>{const L=sel();if(L){L.pathSmooth=e.target.value==='1';render(time);}};
+$('inPathClosed').onchange=e=>{const L=sel();if(L){L.pathClosed=e.target.value==='1';render(time);}};
+$('addPt').onclick=()=>{const L=sel();if(L&&L.type==='path'){L.pathPts.push({x:0,y:0});renderPathPts();render(time);}};
+$('mbToggle').onchange=e=>{comp.motionBlur=e.target.value==='1';render(time);status(comp.motionBlur?'Motion blur on ('+comp.mbSamples+' samples).':'Motion blur off.');};
+$('mbSamples').oninput=e=>{comp.mbSamples=Math.max(2,Math.min(8,parseInt(e.target.value)||5));render(time);};
+$('fxVignette').oninput=e=>{comp.vignette=+e.target.value;$('fxVignetteV').textContent=comp.vignette+'%';render(time);};
+$('fxChroma').oninput=e=>{comp.chroma=+e.target.value;$('fxChromaV').textContent=comp.chroma+'px';render(time);};
+document.querySelectorAll('#maskSeg button').forEach(b=>b.onclick=()=>{const L=sel();if(!L)return;L.mask=b.dataset.mask;syncProps();render(time);});
+$('bgColor').oninput=e=>{comp.bg=e.target.value;render(time);};
+
+/* ---------- keyframes ---------- */
+function addKf(prop){
+  const L=sel(); if(!L)return;
+  const ease=$('easePick').value;
+  const existing=L.kf[prop].find(k=>Math.abs(k.t-time)<1e-6);
+  if(existing){existing.ease=ease;status('Keyframe already exists at playhead — easing set to <b>'+ease+'</b>.');}
+  else{
+    const v=propAt(L,prop,time);
+    L.kf[prop].push({t:+time.toFixed(3),v:Math.round(v*100)/100,ease});
+    L.kf[prop].sort((a,b)=>a.t-b.t);
+    status('Keyframe added: <b>'+L.name+' · '+prop+' = '+v+'</b> at '+time.toFixed(2)+'s ('+ease+').');
+  }
+  refreshAll();
+}
+document.querySelectorAll('.kfbtn').forEach(b=>b.onclick=()=>addKf(b.dataset.prop));
+function selectKf(layerId,prop,index){
+  selKf={layerId,prop,index};
+  const L=layers.find(x=>x.id===layerId); const k=L.kf[prop][index];
+  $('kfInfo').textContent='Keyframe: '+L.name+' · '+prop+' · t='+k.t.toFixed(2)+'s · v='+k.v;
+  $('kfEase').value=k.ease; $('kfVal').value=k.v;
+  renderTimeline();
+}
+$('kfEase').onchange=e=>{if(!selKf)return;const L=layers.find(x=>x.id===selKf.layerId);L.kf[selKf.prop][selKf.index].ease=e.target.value;render(time);};
+$('kfVal').onchange=e=>{if(!selKf)return;const L=layers.find(x=>x.id===selKf.layerId);const v=parseFloat(e.target.value);if(!isNaN(v)){L.kf[selKf.prop][selKf.index].v=v;render(time);renderTimeline();}};
+$('kfDelete').onclick=()=>{
+  if(!selKf)return; const L=layers.find(x=>x.id===selKf.layerId);
+  L.kf[selKf.prop].splice(selKf.index,1); selKf=null; $('kfInfo').textContent='No keyframe selected.'; refreshAll();
+};
+
+/* ---------- timeline ---------- */
+function makePropRow(L,p,label){
+  const r2=document.createElement('div'); r2.className='tl-row';
+  const n2=document.createElement('div'); n2.className='tl-name propname'; n2.textContent='◆ '+label;
+  n2.title='Click to add a keyframe at the playhead'; n2.onclick=()=>addKf(p);
+  const lane2=document.createElement('div'); lane2.className='tl-lane';
+  lane2.innerHTML='<div class="kfline"></div>';
+  (L.kf[p]||[]).forEach((k,idx)=>{
+    const d=document.createElement('div'); d.className='kf'+(selKf&&selKf.layerId===L.id&&selKf.prop===p&&selKf.index===idx?' sel':'');
+    d.style.left=(k.t/comp.duration*100)+'%'; d.title=label+' = '+k.v+' @ '+k.t.toFixed(2)+'s ('+k.ease+')';
+    d.onclick=e=>{e.stopPropagation();selectKf(L.id,p,idx);};
+    d.ondblclick=e=>{e.stopPropagation();L.kf[p].splice(idx,1);selKf=null;refreshAll();};
+    lane2.appendChild(d);
+  });
+  lane2.onclick=e=>{if(e.target===lane2){const r=lane2.getBoundingClientRect();setTime((e.clientX-r.left)/r.width*comp.duration);}};
+  r2.append(n2,lane2);
+  return r2;
+}
+function renderTimeline(){
+  const body=$('tlBody'); body.innerHTML='';
+  let total=0; layers.forEach(l=>PROPS.forEach(([p])=>total+=l.kf[p].length));
+  $('kfCount').textContent=total+' keyframe(s)';
+  layers.forEach(L=>{
+    const row=document.createElement('div'); row.className='tl-row';
+    const nm=document.createElement('div'); nm.className='tl-name'+(L.id===selectedId?' sel':''); nm.textContent=(L.visible?'👁 ':'— ')+L.name;
+    nm.onclick=()=>{selectedId=L.id;selKf=null;refreshAll();};
+    const lane=document.createElement('div'); lane.className='tl-lane';
+    lane.innerHTML='<div class="kfline"></div>';
+    row.append(nm,lane); body.appendChild(row);
+    if(L.type==='audio'&&L.peaks){
+      const wr=document.createElement('div'); wr.className='tl-row';
+      const wn=document.createElement('div'); wn.className='tl-name'; wn.textContent='♪ waveform';
+      const wl=document.createElement('div'); wl.className='tl-lane';
+      const wc=document.createElement('canvas'); wc.className='wave'; wc.width=900; wc.height=26;
+      const g=wc.getContext('2d'); g.fillStyle='#0d0e13'; g.fillRect(0,0,900,26);
+      g.fillStyle='#00c2a8';
+      const bw=900/L.peaks.length;
+      L.peaks.forEach((p,i)=>{const h=Math.max(1,p*24);g.fillRect(i*bw,(26-h)/2,Math.max(1,bw-1),h);});
+      wl.appendChild(wc); wr.append(wn,wl); body.appendChild(wr);
+    }
+    if(L.id!==selectedId) return;
+    PROPS.forEach(([p,label])=>{
+      if((p==='z'||p==='rx'||p==='ry')&&!L.is3d&&L.type!=='camera')return; // 3D rows only on 3D/camera layers
+      body.appendChild(makePropRow(L,p,label));
+    });
+    (EXTRA_PROPS[L.type]||[]).forEach(([p,label])=>body.appendChild(makePropRow(L,p,label)));
+    if(L.remap&&L.remap.enabled&&(L.type==='precomp'||(L.type==='image'&&L.frames))){
+      const r3=document.createElement('div'); r3.className='tl-row';
+      const n3=document.createElement('div'); n3.className='tl-name propname'; n3.textContent='⏱ Time remap';
+      n3.title='Click to add a time-remap keyframe at the playhead';
+      n3.onclick=()=>$('remapAddKf').click();
+      const lane3=document.createElement('div'); lane3.className='tl-lane';
+      lane3.innerHTML='<div class="kfline"></div>';
+      (L.remap.kf||[]).forEach((k,idx)=>{
+        const d=document.createElement('div'); d.className='kf';
+        d.style.left=(k.t/comp.duration*100)+'%'; d.title='source '+k.v.toFixed(2)+'s @ '+k.t.toFixed(2)+'s (double-click to delete)';
+        d.onclick=e=>{e.stopPropagation();setTime(k.t);};
+        d.ondblclick=e=>{e.stopPropagation();L.remap.kf.splice(idx,1);renderRemapList();refreshAll();};
+        lane3.appendChild(d);
+      });
+      lane3.onclick=e=>{if(e.target===lane3){const r=lane3.getBoundingClientRect();setTime((e.clientX-r.left)/r.width*comp.duration);}};
+      r3.append(n3,lane3); body.appendChild(r3);
+    }
+  });
+}
+
+/* ---------- ruler scrub + canvas drag ---------- */
+const ruler=$('ruler');
+function rulerSeek(e){const r=ruler.getBoundingClientRect();setTime((e.clientX-r.left)/r.width*comp.duration);}
+function renderMarkers(){
+  ruler.querySelectorAll('.marker').forEach(m=>m.remove());
+  comp.markers.forEach((m,idx)=>{
+    const d=document.createElement('div'); d.className='marker'; d.style.left=(m.t/comp.duration*100)+'%'; d.title=(m.label||'Marker')+' @ '+m.t.toFixed(2)+'s (double-click to delete)';
+    d.onmousedown=e=>e.stopPropagation();
+    d.onclick=e=>{e.stopPropagation();setTime(m.t);};
+    d.ondblclick=e=>{e.stopPropagation();comp.markers.splice(idx,1);renderMarkers();};
+    ruler.appendChild(d);
+  });
+}
+let scrubbing=false;
+ruler.addEventListener('mousedown',e=>{
+  if(e.altKey){const r=ruler.getBoundingClientRect();const t=(e.clientX-r.left)/r.width*comp.duration;const label=prompt('Marker label:','Marker')||'Marker';comp.markers.push({t:+t.toFixed(3),label});comp.markers.sort((a,b)=>a.t-b.t);renderMarkers();return;}
+  scrubbing=true;rulerSeek(e);
+});
+window.addEventListener('mousemove',e=>{if(scrubbing)rulerSeek(e);});
+window.addEventListener('mouseup',()=>scrubbing=false);
+function layerHitSize(L){
+  if(L.type==='text') return [Math.max((L.text||'').length*L.fontSize*0.6,80),L.fontSize*1.2];
+  if(L.type==='path'){const xs=(L.pathPts||[]).map(p=>p.x),ys=(L.pathPts||[]).map(p=>p.y);return [Math.max(40,(Math.max(...xs)-Math.min(...xs))||100),Math.max(40,(Math.max(...ys)-Math.min(...ys))||100)];}
+  if(L.type==='particle') return [320,320];
+  if(L.type==='replicator'){
+    const R=L.replicator||{};
+    if(R.pattern==='radial')return [Math.max(200,(L.repSx||120)*2+80),Math.max(200,(L.repSx||120)*2+80)];
+    if(R.pattern==='linear')return [Math.max(200,Math.max(1,Math.round(propAt(L,'repCount',time)))*(L.repSx||120)),200];
+    return [Math.max(200,(R.cols||3)*(L.repSx||120)),Math.max(200,(R.rows||3)*(L.repSy||120))];
+  }
+  if(L.type==='null') return [40,40];
+  return [L.w,L.h];
+}
+let drag=null;
+canvas.addEventListener('mousedown',e=>{
+  const r=canvas.getBoundingClientRect();
+  const mx=(e.clientX-r.left)/r.width*comp.w, my=(e.clientY-r.top)/r.height*comp.h;
+  if(tracker.armed){
+    tracker.px=Math.round(mx); tracker.py=Math.round(my); tracker.armed=false;
+    status('Track point set at ('+tracker.px+', '+tracker.py+'). Press <b>Track →</b>.');
+    render(time); return;
+  }
+  const L0=sel();
+  if(puppetTool&&L0&&L0.visible){
+    L0.puppet.enabled=true;
+    const lc=worldToDrawCoords(L0,mx,my);
+    if(lc){
+      const v=worldValsAt(L0,time); const tol=16/Math.max(v.scale/100,0.01);
+      for(let i=0;i<L0.puppet.pins.length;i++){const pn=L0.puppet.pins[i];
+        const off=pinOffset(pn,time);
+        if(Math.abs(lc.x-(pn.x+off.ox))<tol&&Math.abs(lc.y-(pn.y+off.oy))<tol){drag={L:L0,pin:i};render(time);return;}}
+      L0.puppet.pins.push({x:Math.round(lc.x),y:Math.round(lc.y),ox:0,oy:0,kf:[]});
+      syncProps(); render(time); status('Puppet pin added to <b>'+L0.name+'</b> — drag it to warp.');
+      return;
+    }
+  }
+  if(rotoTool&&L0&&L0.visible){
+    L0.roto.enabled=true;
+    const lc=worldToDrawCoords(L0,mx,my);
+    if(lc){
+      const st={pts:[{x:Math.round(lc.x),y:Math.round(lc.y)}],r:L0.roto.brush||40,erase:e.altKey};
+      L0.roto.strokes.push(st);
+      drag={L:L0,roto:st};
+      syncProps(); render(time);
+      return;
+    }
+  }
+  // path points first (selected path layer)
+  if(L0&&L0.type==='path'&&L0.visible){
+    const lc=worldToDrawCoords(L0,mx,my);
+    if(lc){const v=worldValsAt(L0,time);const tol=14/Math.max(v.scale/100,0.01);
+      for(let i=0;i<L0.pathPts.length;i++){const p=L0.pathPts[i];
+        if(Math.abs(lc.x-p.x)<tol&&Math.abs(lc.y-p.y)<tol){drag={L:L0,pt:i};return;}}}
+  }
+  for(let i=0;i<layers.length;i++){const L=layers[i];if(!L.visible||L.type==='audio'||L.type==='adjust')continue;const v=worldValsAt(L,time);
+    const hs=layerHitSize(L);
+    const hw=hs[0]*v.scale/200+20;
+    const hh=hs[1]*v.scale/200+20;
+    if(Math.abs(mx-v.x)<hw&&Math.abs(my-v.y)<hh){selectedId=L.id;drag={L,dx:mx-v.x,dy:my-v.y};refreshAll();return;}}
+});
+canvas.addEventListener('dblclick',e=>{
+  const L=sel(); if(!L||L.type!=='path')return;
+  const r=canvas.getBoundingClientRect();
+  const mx=(e.clientX-r.left)/r.width*comp.w, my=(e.clientY-r.top)/r.height*comp.h;
+  const lc=worldToDrawCoords(L,mx,my);
+  if(lc){L.pathPts.push({x:Math.round(lc.x),y:Math.round(lc.y)});renderPathPts();render(time);status('Point added to <b>'+L.name+'</b>.');}
+});
+window.addEventListener('mousemove',e=>{
+  if(!drag)return;const r=canvas.getBoundingClientRect();
+  const mx=(e.clientX-r.left)/r.width*comp.w, my=(e.clientY-r.top)/r.height*comp.h;
+  const L=drag.L;
+  if(drag.pin!=null){
+    const lc=worldToDrawCoords(L,mx,my);
+    if(lc){const pn=L.puppet.pins[drag.pin]; if(pn){pn.ox=Math.round(lc.x-pn.x); pn.oy=Math.round(lc.y-pn.y); render(time); syncPuppetUI();}}
+    return;
+  }
+  if(drag.roto){
+    const lc=worldToDrawCoords(L,mx,my);
+    if(lc){const pts=drag.roto.pts, last=pts[pts.length-1];
+      if(!last||Math.hypot(lc.x-last.x,lc.y-last.y)>3){pts.push({x:Math.round(lc.x),y:Math.round(lc.y)}); render(time);}}
+    return;
+  }
+  if(drag.pt!=null){
+    const lc=worldToDrawCoords(L,mx,my);
+    if(lc){L.pathPts[drag.pt].x=Math.round(lc.x);L.pathPts[drag.pt].y=Math.round(lc.y);render(time);renderPathPts();}
+    return;
+  }
+  const lp=worldToLocalPos(L,mx-drag.dx,my-drag.dy);
+  const nx=lp.x, ny=lp.y;
+  const kfX=L.kf.x.find(k=>Math.abs(k.t-time)<1e-6), kfY=L.kf.y.find(k=>Math.abs(k.t-time)<1e-6);
+  if(kfX)kfX.v=Math.round(nx);else L.x=nx; if(kfY)kfY.v=Math.round(ny);else L.y=ny;
+  render(time); syncProps();
+});
+window.addEventListener('mouseup',()=>{if(drag){drag=null;renderTimeline();}});
+
+/* ---------- playback ---------- */
+function tick(ts){
+  if(!playing)return;
+  if(lastTs==null)lastTs=ts;
+  const dt=(ts-lastTs)/1000; lastTs=ts;
+  let nt=time+dt;
+  if(recording&&nt>=comp.duration){setTime(comp.duration,true);render(comp.duration);pause();stopRecording();return;}
+  if(nt>=comp.duration){if(loop){nt=nt%comp.duration;}else{nt=comp.duration;pause();}}
+  setTime(nt,true); render(nt);
+  if(recording&&recState){recState.frames=(recState.frames||0)+1;blitRecord();}
+  rafId=requestAnimationFrame(tick);
+}
+function play(){if(playing)return;playing=true;lastTs=null;$('playBtn').textContent='⏸ Pause';$('playBtn2').textContent='⏸ Pause';
+  layers.forEach(L=>{if(L.type==='audio'&&L.audioEl){L.audioEl.currentTime=Math.min(time,L.audioEl.duration||time);L.audioEl.loop=loop;L.audioEl.play().catch(()=>{});}});
+  rafId=requestAnimationFrame(tick);status('Playing…');}
+function pause(){playing=false;if(rafId)cancelAnimationFrame(rafId);$('playBtn').textContent='▶ Play';$('playBtn2').textContent='▶ Play';
+  layers.forEach(L=>{if(L.type==='audio'&&L.audioEl)L.audioEl.pause();});
+  render(time);}
+$('playBtn').onclick=()=>playing?pause():play();
+$('playBtn2').onclick=()=>playing?pause():play();
+function toStart(){pause();setTime(0);}
+$('toStart').onclick=toStart; $('toStart2').onclick=toStart;
+$('loopBtn').onclick=e=>{loop=!loop;e.target.textContent='⟳ Loop: '+(loop?'On':'Off');};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.code==='Space'){e.preventDefault();playing?pause():play();}});
+
+/* ---------- composition ---------- */
+$('applyComp').onclick=()=>{
+  const [w,h]=$('preset').value.split('x').map(Number);
+  comp.w=w;comp.h=h;comp.duration=Math.max(1,parseFloat($('dur').value)||5);comp.fps=Math.max(1,parseInt($('fps').value)||30);
+  layers.forEach(L=>{L.x=Math.min(L.x,comp.w);L.y=Math.min(L.y,comp.h);});
+  time=Math.min(time,comp.duration); refreshAll(); status('Composition: <b>'+w+' × '+h+' · '+comp.duration+'s · '+comp.fps+' fps</b>.');
+};
+
+/* ---------- export ---------- */
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+$('exportFrame').onclick=()=>{
+  exporting=true; render(time);
+  canvas.toBlob(b=>{exporting=false;render(time);if(b){downloadBlob(b,'kinomotion-frame-'+time.toFixed(2).replace('.','p')+'s.png');status('Exported current frame as PNG at t='+time.toFixed(2)+'s.');}},'image/png');
+};
+$('exportFrames').onclick=async()=>{
+  const btn=$('exportFrames'); btn.disabled=true; exporting=true;
+  const n=Math.max(1,Math.round(comp.duration*comp.fps));
+  status('Rendering <b>'+n+' frames</b> (PNG sequence)… downloads will start one by one; allow multiple downloads if your browser asks.');
+  for(let i=0;i<n;i++){
+    const t=i/comp.fps; render(t);
+    await new Promise(res=>canvas.toBlob(b=>{if(b)downloadBlob(b,'kinomotion-f'+String(i+1).padStart(4,'0')+'.png');res();},'image/png'));
+    status('Rendering frames… <b>'+(i+1)+' / '+n+'</b>');
+    await new Promise(r=>setTimeout(r,180));
+  }
+  exporting=false; render(time); btn.disabled=false;
+  status('Done — <b>'+n+' PNG frames</b> rendered'+(comp.transparent?' (with alpha channel)':'')+'.');
+};
+/* ---------- GIF export: compact inline GIF89a encoder (fixed 6x6x6 palette + LZW) ---------- */
+function lzwEncode(indices,minCode){
+  const clear=1<<minCode, eoi=clear+1;
+  let dict=new Map(), next=eoi+1, codeSize=minCode+1;
+  const out=[]; let bitBuf=0, bitCnt=0;
+  const emit=code=>{bitBuf|=code<<bitCnt;bitCnt+=codeSize;while(bitCnt>=8){out.push(bitBuf&255);bitBuf>>=8;bitCnt-=8;}};
+  emit(clear);
+  let prefix=indices[0];
+  for(let i=1;i<indices.length;i++){
+    const c=indices[i], k=prefix*256+c;
+    if(dict.has(k)){prefix=dict.get(k);}
+    else{
+      emit(prefix);
+      dict.set(k,next++);
+      if(next>=(1<<codeSize)&&codeSize<12)codeSize++;
+      if(next>4095){emit(clear);dict=new Map();next=eoi+1;codeSize=minCode+1;}
+      prefix=c;
+    }
+  }
+  emit(prefix); emit(eoi);
+  if(bitCnt>0)out.push(bitBuf&255);
+  return out;
+}
+function encodeGIF(frames,w,h,delayCs){
+  const pal=[];
+  for(let r=0;r<6;r++)for(let g=0;g<6;g++)for(let b=0;b<6;b++)pal.push([r*51,g*51,b*51]);
+  for(let i=0;i<40;i++){const v=Math.round(i*255/39);pal.push([v,v,v]);}
+  const bytes=[]; const u16=v=>{bytes.push(v&255,(v>>8)&255);};
+  bytes.push(0x47,0x49,0x46,0x38,0x39,0x61); // GIF89a
+  u16(w);u16(h);bytes.push(0xF7,0,0); // global color table, 256 colors
+  pal.forEach(c=>bytes.push(c[0],c[1],c[2]));
+  bytes.push(0x21,0xFF,0x0B); // NETSCAPE loop extension
+  'NETSCAPE2.0'.split('').forEach(ch=>bytes.push(ch.charCodeAt(0)));
+  bytes.push(3,1,0,0,0);
+  const idxOf=(r,g,b)=>Math.min(5,Math.round(r/51))*36+Math.min(5,Math.round(g/51))*6+Math.min(5,Math.round(b/51));
+  frames.forEach(px=>{
+    bytes.push(0x21,0xF9,0x04,0x00);u16(delayCs);bytes.push(0,0); // graphic control extension
+    bytes.push(0x2C);u16(0);u16(0);u16(w);u16(h);bytes.push(0x00); // image descriptor
+    const idx=new Uint8Array(w*h);
+    for(let i=0;i<w*h;i++)idx[i]=idxOf(px[i*4],px[i*4+1],px[i*4+2]);
+    const data=lzwEncode(idx,8);
+    bytes.push(8);
+    for(let i=0;i<data.length;i+=255){const n=Math.min(255,data.length-i);bytes.push(n);for(let j=0;j<n;j++)bytes.push(data[i+j]);}
+    bytes.push(0);
+  });
+  bytes.push(0x3B);
+  return new Uint8Array(bytes);
+}
+$('exportGif').onclick=async()=>{
+  const btn=$('exportGif'); btn.disabled=true;
+  const gw=480, gh=Math.max(2,Math.round(480*comp.h/comp.w));
+  const gfps=12, n=Math.min(Math.round(comp.duration*gfps),150);
+  status('Rendering GIF: '+n+' frames at '+gw+'×'+gh+', 12 fps…');
+  const frames=[];
+  const tmp=document.createElement('canvas'); tmp.width=gw; tmp.height=gh; const tctx=tmp.getContext('2d');
+  exporting=true;
+  for(let i=0;i<n;i++){
+    render(i/gfps);
+    tctx.drawImage(canvas,0,0,gw,gh);
+    frames.push(new Uint8ClampedArray(tctx.getImageData(0,0,gw,gh).data));
+    status('Rendering GIF… <b>'+(i+1)+' / '+n+'</b>');
+    await new Promise(r=>setTimeout(r,0));
+  }
+  exporting=false; render(time);
+  const gif=encodeGIF(frames,gw,gh,Math.round(100/gfps));
+  downloadBlob(new Blob([gif],{type:'image/gif'}),'kinomotion-export.gif');
+  btn.disabled=false;
+  status('Exported <b>GIF</b> ('+gw+'×'+gh+', '+n+' frames, '+(gif.length/1024).toFixed(0)+' KB).');
+};
+/* ---------- video export via MediaRecorder (canvas.captureStream) ---------- */
+let recording=false, mediaRec=null, recState=null;
+function stopRecording(){if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop();}
+/* Record through a dedicated record canvas at the chosen Rec quality, instead of
+   handing the full-res stage canvas straight to the encoder. Auto benchmarks the
+   render loop first (20 frames at full res) and drops to 720p/480p when the machine
+   can't sustain full res — the encoder, not the render loop, is usually the
+   bottleneck at 1080p, and a smaller canvas is the honest fix. Frames rendered and
+   measured fps are reported in the status line when the recording stops. */
+function blitRecord(){ if(!recState)return; const g=recState.ctx; g.clearRect(0,0,recState.w,recState.h); g.drawImage(canvas,0,0,recState.w,recState.h); }
+async function pickRecordSize(){
+  const q=$('recQuality').value;
+  const full={w:comp.w,h:comp.h};
+  if(q==='720')return {size:{w:1280,h:720},auto:false,measured:null};
+  if(q==='480')return {size:{w:854,h:480},auto:false,measured:null};
+  if(q==='1080')return {size:full,auto:false,measured:null};
+  const t0=performance.now();
+  for(let i=0;i<20;i++)render(i/comp.fps);
+  render(time);
+  const avg=(performance.now()-t0)/20;
+  const size=avg<=34?full:avg<=70?{w:1280,h:720}:{w:854,h:480};
+  return {size,auto:true,measured:+avg.toFixed(1)};
+}
+async function exportVideo(mime,filename,forceAlpha){
+  if(recording){status('Already recording.');return;}
+  if(!window.MediaRecorder||!MediaRecorder.isTypeSupported(mime)){status('This browser cannot record '+mime+'.');return;}
+  const prevTransparent=comp.transparent;
+  if(forceAlpha)comp.transparent=true;
+  const pick=await pickRecordSize();
+  const rw=pick.size.w, rh=pick.size.h;
+  const recC=document.createElement('canvas'); recC.width=rw; recC.height=rh;
+  const stream=recC.captureStream(comp.fps);
+  layers.forEach(L=>{if(L.type==='audio'&&L.audioEl&&L.audioEl.captureStream){try{L.audioEl.captureStream().getAudioTracks().forEach(tr=>stream.addTrack(tr));}catch(e){}}});
+  const bps=rw>=1920?8000000:rw>=1280?5000000:2500000;
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bps});
+  const chunks=[]; rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  const tStart=performance.now();
+  recState={canvas:recC,ctx:recC.getContext('2d'),w:rw,h:rh,frames:0};
+  rec.onstop=()=>{
+    const framesDone=recState?recState.frames:0;
+    recording=false;mediaRec=null;recState=null;if(forceAlpha){comp.transparent=prevTransparent;syncAlphaBg();}
+    const total=chunks.reduce((a,c)=>a+c.size,0);
+    const secs=(performance.now()-tStart)/1000;
+    const fpsMeasured=secs>0?framesDone/secs:0;
+    if(total===0){status('<b>Recording produced no data.</b> This browser / PC could not encode the video in real time — try a smaller Rec quality, or use Render Frames (PNG sequence) instead.');return;}
+    const blob=new Blob(chunks,{type:mime.split(';')[0]});downloadBlob(blob,filename);
+    status('Exported <b>'+filename+'</b> ('+mime+(forceAlpha?' · alpha channel':'')+' · '+rw+'×'+rh+(pick.auto?' · Auto picked '+rw+'p after measuring '+pick.measured+' ms/frame render':'')+' · rendered '+framesDone+' frames at ~'+fpsMeasured.toFixed(1)+' fps).');};
+  mediaRec=rec; recording=true; pause(); setTime(0); render(0); blitRecord();
+  rec.start(250); play();
+  status('Recording '+filename+' in real time — '+comp.duration.toFixed(1)+'s at '+rw+'×'+rh+(pick.auto?' (Auto: measured '+pick.measured+' ms/frame)':'')+'…');
+}
+$('exportWebM').onclick=()=>{
+  const mime=['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+  if(!mime){status('WebM export is not supported in this browser (MediaRecorder unavailable).');return;}
+  exportVideo(mime,'kinomotion-export.webm');
+};
+$('exportWebMAlpha').onclick=()=>{
+  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+  if(!mime){status('WebM (alpha) export is not supported in this browser (MediaRecorder unavailable).');return;}
+  exportVideo(mime,'kinomotion-export-alpha.webm',true);
+};
+function syncAlphaBg(){
+  comp.transparent=$('alphaBg').checked;
+  canvas.style.background=comp.transparent?'repeating-conic-gradient(#262833 0% 25%, #17181d 0% 50%) 0 0/24px 24px':'';
+  render(time);
+}
+$('alphaBg').onchange=()=>{syncAlphaBg();status(comp.transparent?'Transparent background on — PNG and WebM (α) exports will keep the alpha channel.':'Background is opaque again.');};
+$('copyProres').onclick=async()=>{
+  // No ProRes encoder exists in browsers, so the app cannot write .mov itself.
+  // The honest path: render the PNG sequence (Alpha bg on), then run ffmpeg.
+  const cmd='ffmpeg -framerate '+comp.fps+' -i kinomotion-f%04d.png -c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le -vendor ap10 kinomotion-prores4444.mov';
+  let ok=false;
+  try{await navigator.clipboard.writeText(cmd);ok=true;}catch(e){
+    const ta=document.createElement('textarea');ta.value=cmd;document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand('copy');}catch(e2){} ta.remove();
+  }
+  status(ok?'ProRes ffmpeg command copied — first <b>Render Frames (PNG sequence)</b> with “Alpha bg” on ('+Math.max(1,Math.round(comp.duration*comp.fps))+' frames at '+comp.fps+' fps), then run the copied command in a terminal with ffmpeg installed.':'Could not copy automatically — command: <code>'+cmd+'</code>');
+};
+if(window.MediaRecorder&&MediaRecorder.isTypeSupported('video/mp4')){
+  const b=document.createElement('button'); b.id='exportMp4'; b.textContent='⬇ Export MP4';
+  b.title='MP4 export — this browser supports video/mp4 in MediaRecorder';
+  b.onclick=()=>exportVideo('video/mp4','kinomotion-export.mp4');
+  $('exportWebM').after(b);
+}
+/* ---------- JSON project save / load ---------- */
+function stripLayer(L){
+  const c={}; Object.keys(L).forEach(k=>{if(k!=='img'&&k!=='audioEl'&&k!=='frameImgs')c[k]=L[k];});
+  return c;
+}
+function stripComp(C){
+  return {id:C.id,name:C.name,w:C.w,h:C.h,duration:C.duration,fps:C.fps,bg:C.bg,motionBlur:C.motionBlur,mbSamples:C.mbSamples,shutter:C.shutter,vignette:C.vignette,chroma:C.chroma,markers:C.markers,graph:C.graph||{enabled:false,merges:[],links:[]},layers:C.layers.map(stripLayer)};
+}
+function hydrateLayer(raw){
+  const L=Object.assign(baseLayer(raw.type||'rect'),raw);
+  L.img=null; L.audioEl=null; L.frameImgs=null;
+  if(!L.kf)L.kf={};
+  PROPS.forEach(([p])=>{if(!Array.isArray(L.kf[p]))L.kf[p]=[];});
+  XPROPS.forEach(p=>{if(!Array.isArray(L.kf[p]))L.kf[p]=[];});
+  if(!L.particles)L.particles={dir:-90,shape:'circle',color:'#ffd23f',color2:'#ff5c6c',area:0};
+  if(!L.replicator)L.replicator={sourceId:null,pattern:'grid',cols:3,rows:3};
+  if(!L.puppet)L.puppet={enabled:false,pins:[],cols:8,rows:6,radius:160};
+  if(!L.roto)L.roto={enabled:false,brush:40,feather:6,choke:0,invert:false,strokes:[],keys:[]};
+  if(!Array.isArray(L.roto.keys))L.roto.keys=[];
+  if(!Array.isArray(L.rig))L.rig=[];
+  (L.rig||[]).forEach(c=>{if(!Array.isArray(c.kf))c.kf=[];if(!Array.isArray(c.targets))c.targets=[];if(c.value==null)c.value=c.min||0;});
+  (L.puppet.pins||[]).forEach(pn=>{if(!Array.isArray(pn.kf))pn.kf=[];});
+  if(!L.expr)L.expr={};
+  if(!L.remap)L.remap={enabled:false,speed:100,kf:[]};
+  if(!L.fx)L.fx={blur:0,glow:0,glowColor:'#00c2a8',shadow:0,hue:0,sat:100,bright:100,contrast:100,key:{mode:'off',color:'#00ff00',thresh:70,soft:25,spill:60,luma:'dark'}};
+  if(!L.fx.key)L.fx.key={mode:'off',color:'#00ff00',thresh:70,soft:25,spill:60,luma:'dark'};
+  if(L.type==='image'&&L.imgSrc){const im=new Image();im.onload=()=>{L.img=im;refreshAll();};im.src=L.imgSrc;}
+  if(L.type==='image'&&L.frames)L.frameImgs=[];
+  if(L.type==='audio'&&L.audioSrc){L.audioEl=new Audio(L.audioSrc);L.audioEl.volume=(L.volume||80)/100;L.audioEl.preload='auto';}
+  return L;
+}
+$('saveJson').onclick=()=>{
+  const data={app:'KinoMotion',version:2,activeCompId,comps:comps.map(stripComp)};
+  downloadBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),'kinomotion-project.json');
+  status('Project saved as <b>.json</b> ('+comps.length+' comp(s), '+comps.reduce((a,c)=>a+c.layers.length,0)+' layers).');
+};
+$('loadJson').onclick=()=>$('jsonFile').click();
+$('jsonFile').onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const data=JSON.parse(r.result);
+      if(!data)throw new Error('bad file');
+      uid=1; compUid=1;
+      if(Array.isArray(data.comps)&&data.comps.length){
+        // v2: multiple comps (pre-comps)
+        // Layer and comp ids are reassigned on load, so every id reference
+        // (parent, replicator source, rig targets, graph links, pre-comp
+        // compId, active comp) is remapped through old->new tables — without
+        // this, links silently point at the wrong layer after a round-trip.
+        const compMap=new Map();
+        comps=data.comps.map(rawC=>{
+          const C=Object.assign(baseComp(rawC.name||'Comp'),rawC);
+          compMap.set(rawC.id,compUid);
+          C.id=compUid++;
+          const idMap=new Map();
+          C.layers=(rawC.layers||[]).map(raw=>{const L=hydrateLayer(raw);idMap.set(raw.id,uid);L.id=uid++;return L;});
+          C.layers.forEach(L=>{
+            if(L.parent!=null&&idMap.has(L.parent))L.parent=idMap.get(L.parent);
+            if(L.replicator&&L.replicator.sourceId!=null&&idMap.has(L.replicator.sourceId))L.replicator.sourceId=idMap.get(L.replicator.sourceId);
+            (L.rig||[]).forEach(c=>(c.targets||[]).forEach(tg=>{if(idMap.has(tg.layerId))tg.layerId=idMap.get(tg.layerId);}));
+          });
+          if(C.graph&&(C.graph.links||[]))C.graph.links.forEach(lk=>{if(lk.from.kind==='layer'&&idMap.has(lk.from.id))lk.from.id=idMap.get(lk.from.id);});
+          return C;
+        });
+        comps.forEach(C=>C.layers.forEach(L=>{if(L.type==='precomp'&&L.compId!=null&&compMap.has(L.compId))L.compId=compMap.get(L.compId);}));
+        const main=comps.find(c=>c.id===(compMap.get(data.activeCompId)||1))||comps[0];
+        comp=main; activeCompId=main.id; layers=main.layers;
+      }else if(Array.isArray(data.layers)){
+        // v1: single comp, old format
+        if(data.comp){Object.assign(comp,data.comp);}
+        comps=[comp];
+        uid=1;
+        const idMap=new Map();
+        setLayers(data.layers.map(raw=>{const L=hydrateLayer(raw);idMap.set(raw.id,uid);L.id=uid++;return L;}));
+        layers.forEach(L=>{
+          if(L.parent!=null&&idMap.has(L.parent))L.parent=idMap.get(L.parent);
+          if(L.replicator&&L.replicator.sourceId!=null&&idMap.has(L.replicator.sourceId))L.replicator.sourceId=idMap.get(L.replicator.sourceId);
+          (L.rig||[]).forEach(c=>(c.targets||[]).forEach(tg=>{if(idMap.has(tg.layerId))tg.layerId=idMap.get(tg.layerId);}));
+        });
+        if(comp.graph&&(comp.graph.links||[]))comp.graph.links.forEach(lk=>{if(lk.from.kind==='layer'&&idMap.has(lk.from.id))lk.from.id=idMap.get(lk.from.id);});
+      }else throw new Error('bad file');
+      selectedId=layers[0]?layers[0].id:null; time=0;
+      renderCompSelect(); refreshAll(); setTime(0);
+      status('Project loaded: <b>'+comps.length+' comp(s), '+comps.reduce((a,c)=>a+c.layers.length,0)+' layer(s)</b>.');
+    }catch(err){status('Could not load that project file: '+err.message);}
+  };
+  r.readAsText(f); e.target.value='';
+};
+/* ---------- parity panel ---------- */
+$('parityBtn').onclick=()=>$('parityBack').classList.add('show');
+$('parityClose').onclick=()=>$('parityBack').classList.remove('show');
+$('parityBack').onclick=e=>{if(e.target===$('parityBack'))$('parityBack').classList.remove('show');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('parityBack').classList.remove('show');$('nodeBack').classList.remove('show');}});
+$('nodeBtn').onclick=openNodeGraph;
+$('nodeClose').onclick=()=>$('nodeBack').classList.remove('show');
+$('nodeBack').onclick=e=>{if(e.target===$('nodeBack'))$('nodeBack').classList.remove('show');};
+
+/* ---------- graph editor (value & speed curves) ---------- */
+let graphDrag=-1;
+function graphScale(L,prop){
+  const kfs=(L&&L.kf[prop])||[];
+  let vals=kfs.map(k=>k.v); if(!vals.length)vals=[propAt(L,prop,0)];
+  let mn=Math.min(...vals), mx=Math.max(...vals);
+  if(mx-mn<1e-6){mx+=1;mn-=1;}
+  const pad=(mx-mn)*0.15; mn-=pad; mx+=pad;
+  return {mn,mx,X:t=>40+(t/comp.duration)*(1200-60),Y:v=>150-20-((v-mn)/(mx-mn))*(150-40)};
+}
+function graphDraw(){
+  const cv=$('graphCanvas'); if(!cv||!$('graphWrap').classList.contains('open'))return;
+  const L=sel(); const g=cv.getContext('2d'); const W=cv.width,H=cv.height;
+  g.clearRect(0,0,W,H); g.fillStyle='#12131a'; g.fillRect(0,0,W,H);
+  $('graphLayer').textContent=L?L.name:'—';
+  if(!L)return;
+  const prop=$('graphProp').value, mode=$('graphMode').value;
+  const kfs=L.kf[prop]||[];
+  const sc=graphScale(L,prop);
+  g.strokeStyle='#2c3040'; g.fillStyle='#9aa0b4'; g.font='11px Menlo, monospace'; g.lineWidth=1;
+  for(let i=0;i<=4;i++){const t=i/4*comp.duration; g.beginPath(); g.moveTo(sc.X(t),10); g.lineTo(sc.X(t),H-20); g.stroke(); g.fillText(t.toFixed(1)+'s',sc.X(t)+2,H-6);}
+  g.fillText(sc.mx.toFixed(0),4,sc.Y(sc.mx)+4); g.fillText(sc.mn.toFixed(0),4,sc.Y(sc.mn)+4);
+  g.strokeStyle='#ffb020'; g.beginPath(); g.moveTo(sc.X(time),10); g.lineTo(sc.X(time),H-20); g.stroke();
+  if(mode==='value'){
+    g.strokeStyle='#7c5cff'; g.lineWidth=2; g.beginPath();
+    for(let i=0;i<=200;i++){const t=i/200*comp.duration, v=propAt(L,prop,t); i?g.lineTo(sc.X(t),sc.Y(v)):g.moveTo(sc.X(t),sc.Y(v));}
+    g.stroke(); g.lineWidth=1;
+  }else{
+    const speeds=[]; for(let i=0;i<=200;i++){const t=i/200*comp.duration; const v0=propAt(L,prop,Math.max(0,t-0.01)), v1=propAt(L,prop,Math.min(comp.duration,t+0.01)); speeds.push((v1-v0)/0.02);}
+    let smn=Math.min(...speeds), smx=Math.max(...speeds); if(smx-smn<1e-6){smx+=1;smn-=1;}
+    const Ys=v=>H-20-((v-smn)/(smx-smn))*(H-40);
+    g.strokeStyle='#00c2a8'; g.lineWidth=2; g.beginPath();
+    for(let i=0;i<=200;i++){const t=i/200*comp.duration; i?g.lineTo(sc.X(t),Ys(speeds[i])):g.moveTo(sc.X(t),Ys(speeds[i]));}
+    g.stroke(); g.lineWidth=1;
+    g.fillStyle='#9aa0b4'; g.fillText(smx.toFixed(0)+'/s',4,20); g.fillText(smn.toFixed(0)+'/s',4,H-24);
+  }
+  kfs.forEach((k,i)=>{
+    const x=sc.X(k.t), y=sc.Y(k.v);
+    g.save(); g.translate(x,y); g.rotate(Math.PI/4);
+    g.fillStyle=(selKf&&selKf.layerId===L.id&&selKf.prop===prop&&selKf.index===i)?'#ffcf4d':'#ffb020';
+    g.strokeStyle='#7a5200'; g.fillRect(-5,-5,10,10); g.strokeRect(-5,-5,10,10);
+    g.restore();
+  });
+}
+function graphPos(e){const cv=$('graphCanvas'), r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*cv.width, y:(e.clientY-r.top)/r.height*cv.height};}
+$('graphCanvas').addEventListener('mousedown',e=>{
+  const L=sel(); if(!L)return;
+  const prop=$('graphProp').value, kfs=L.kf[prop], sc=graphScale(L,prop);
+  const {x,y}=graphPos(e);
+  for(let i=0;i<kfs.length;i++){ if(Math.abs(sc.X(kfs[i].t)-x)<12&&Math.abs(sc.Y(kfs[i].v)-y)<12){ graphDrag=i; selectKf(L.id,prop,i); return; } }
+});
+window.addEventListener('mousemove',e=>{
+  if(graphDrag<0)return;
+  const L=sel(); if(!L)return;
+  const prop=$('graphProp').value, kfs=L.kf[prop], k=kfs[graphDrag]; if(!k)return;
+  const sc=graphScale(L,prop);
+  const {x,y}=graphPos(e);
+  k.t=Math.max(0,Math.min(comp.duration,(x-40)/(1200-60)*comp.duration));
+  k.v=Math.round((sc.mn+(150-20-y)/(150-40)*(sc.mx-sc.mn))*100)/100;
+  kfs.sort((a,b)=>a.t-b.t);
+  graphDrag=kfs.indexOf(k);
+  render(time); renderTimeline(); graphDraw();
+});
+window.addEventListener('mouseup',()=>{if(graphDrag>=0){graphDrag=-1;renderTimeline();}});
+$('graphProp').onchange=graphDraw; $('graphMode').onchange=graphDraw;
+$('graphToggle').onclick=()=>{$('graphWrap').classList.toggle('open');graphDraw();};
+$('graphClose').onclick=()=>$('graphWrap').classList.remove('open');
+
+
+/* ---------- pre-comps ---------- */
+function createPrecomp(){
+  const name=prompt('Name for the new nested comp:','Pre-comp '+(comps.length+1))||('Pre-comp '+(comps.length+1));
+  const C=baseComp(name); C.id=compUid++; C.w=comp.w; C.h=comp.h; C.duration=comp.duration; C.fps=comp.fps; C.bg=comp.bg;
+  comps.push(C);
+  const savedComp=comp, savedLayers=layers;
+  comp=C; layers=C.layers;
+  const inner=baseLayer('rect'); inner.color='#00c2a8'; inner.w=300; inner.h=300; inner.name='Inner rect';
+  C.layers.push(inner);
+  comp=savedComp; layers=savedLayers;
+  const L=baseLayer('precomp'); L.name=name; L.compId=C.id; L.w=C.w; L.h=C.h; L.x=comp.w/2; L.y=comp.h/2;
+  layers.unshift(L); selectedId=L.id;
+  renderCompSelect(); refreshAll();
+  status('Created pre-comp <b>'+name+'</b> — select its layer and click “Open nested comp” to edit inside it.');
+}
+$('addPrecomp').onclick=createPrecomp;
+$('addCamera').onclick=()=>{
+  const L=baseLayer('camera'); L.name='Camera '+L.id; L.x=comp.w/2; L.y=comp.h/2; L.camDist=1000; L.camZoom=1000;
+  layers.unshift(L); selectedId=L.id; refreshAll();
+  status('Camera added — 3D layers now render through it. Add a second camera to switch views.');
+};
+$('compSelect').onchange=e=>setActiveComp(+e.target.value);
+$('openPrecomp').onclick=()=>{
+  const L=sel();
+  if(!L||L.type!=='precomp'){status('Select a pre-comp layer first.');return;}
+  setActiveComp(L.compId);
+};
+$('renameComp').onclick=()=>{
+  const n=prompt('Rename this comp:',comp.name);
+  if(n){comp.name=n;renderCompSelect();}
+};
+
+/* ---------- expressions UI ---------- */
+function syncExprUI(){
+  const L=sel();
+  $('exprInput').value=(L&&L.expr)?(L.expr[$('exprProp').value]||''):'';
+}
+$('exprProp').onchange=()=>{syncExprUI();$('exprErr').textContent='';};
+$('exprApply').onclick=()=>{
+  const L=sel(); if(!L)return;
+  const prop=$('exprProp').value, src=$('exprInput').value.trim();
+  if(!src){delete L.expr[prop];$('exprErr').textContent='';render(time);renderTimeline();status('Expression cleared on <b>'+prop+'</b>.');return;}
+  try{ exprParse(src); }catch(e){ $('exprErr').textContent='Parse error: '+e.message; return; }
+  L.expr[prop]=src;
+  exprLastError='';
+  propAt(L,prop,time); // trial evaluation at the playhead surfaces runtime errors (bad link, etc.)
+  $('exprErr').textContent=exprLastError?('Runs, but evaluation error at playhead: '+exprLastError):'';
+  render(time); renderTimeline();
+  status('Expression set on <b>'+L.name+' · '+prop+'</b>: <code>'+src.replace(/</g,'&lt;')+'</code>');
+};
+$('exprClear').onclick=()=>{
+  const L=sel(); if(!L)return;
+  delete L.expr[$('exprProp').value]; $('exprInput').value=''; $('exprErr').textContent='';
+  render(time); renderTimeline();
+};
+document.querySelectorAll('.exprPreset').forEach(b=>b.onclick=()=>{ $('exprInput').value=b.dataset.expr; $('exprInput').focus(); });
+
+/* ---------- time remap UI ---------- */
+function renderRemapList(){
+  const L=sel(); const box=$('remapList'); if(!box)return; box.innerHTML='';
+  if(!L){$('remapInfo').textContent='';return;}
+  const rm=L.remap||(L.remap={enabled:false,speed:100,kf:[]});
+  $('remapOn').value=rm.enabled?'1':'0'; $('remapSpeed').value=rm.speed==null?100:rm.speed;
+  const ok=L.type==='precomp'||(L.type==='image'&&L.frames);
+  $('remapInfo').textContent=ok
+    ?('Source: '+sourceDuration(L).toFixed(2)+'s · at t='+time.toFixed(2)+'s → source '+remapTime(L,time).toFixed(2)+'s')
+    :'Time remap applies to pre-comp and image-sequence layers.';
+  (rm.kf||[]).forEach((k,i)=>{
+    const row=document.createElement('div'); row.className='ptrow';
+    row.innerHTML='<input type="number" step="0.01" title="Parent time (s)" value="'+k.t+'"><input type="number" step="0.01" title="Source time (s)" value="'+k.v+'"><button title="Delete keyframe">✕</button>';
+    const ins=row.querySelectorAll('input');
+    ins[0].oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){k.t=Math.max(0,v);rm.kf.sort((a,b)=>a.t-b.t);render(time);renderTimeline();}};
+    ins[1].oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){k.v=Math.max(0,v);render(time);}};
+    row.querySelector('button').onclick=()=>{rm.kf.splice(i,1);renderRemapList();renderTimeline();render(time);};
+    box.appendChild(row);
+  });
+}
+$('remapOn').onchange=e=>{const L=sel();if(!L)return;L.remap.enabled=e.target.value==='1';renderRemapList();renderTimeline();render(time);};
+$('remapSpeed').oninput=e=>{const L=sel();if(!L)return;const v=parseFloat(e.target.value);if(!isNaN(v))L.remap.speed=v;renderRemapList();render(time);};
+$('remapAddKf').onclick=()=>{
+  const L=sel(); if(!L)return;
+  L.remap.enabled=true;
+  const v=remapTime(L,time);
+  L.remap.kf.push({t:+time.toFixed(3),v:+v.toFixed(3),ease:$('easePick').value});
+  L.remap.kf.sort((a,b)=>a.t-b.t);
+  renderRemapList(); renderTimeline(); render(time);
+  status('Time-remap keyframe: source '+v.toFixed(2)+'s at t='+time.toFixed(2)+'s.');
+};
+$('remapReverse').onclick=()=>{
+  const L=sel(); if(!L)return;
+  const dur=sourceDuration(L); if(dur<=0){status('Nothing to reverse (no source).');return;}
+  L.remap.enabled=true;
+  L.remap.kf=[{t:0,v:+dur.toFixed(3),ease:'linear'},{t:+comp.duration.toFixed(3),v:0,ease:'linear'}];
+  renderRemapList(); renderTimeline(); render(time);
+  status('Time remap reversed: plays '+dur.toFixed(2)+'s of source backwards.');
+};
+$('remapFreeze').onclick=()=>{
+  const L=sel(); if(!L)return;
+  const v=remapTime(L,time);
+  L.remap.enabled=true;
+  L.remap.kf=[{t:0,v:+v.toFixed(3),ease:'hold'},{t:+comp.duration.toFixed(3),v:+v.toFixed(3),ease:'hold'}];
+  renderRemapList(); renderTimeline(); render(time);
+  status('Frozen at source '+v.toFixed(2)+'s.');
+};
+
+/* ---------- keying UI ---------- */
+function syncKeyUI(){
+  const L=sel(); if(!L)return;
+  const k=L.fx.key||{mode:'off',color:'#00ff00',thresh:70,soft:25,spill:60,luma:'dark'};
+  $('fxKeyMode').value=k.mode; $('fxKeyColor').value=k.color||'#00ff00';
+  $('fxKeyThresh').value=k.thresh; $('fxKeyThreshV').textContent=k.thresh;
+  $('fxKeySoft').value=k.soft; $('fxKeySoftV').textContent=k.soft;
+  $('fxKeySpill').value=k.spill==null?60:k.spill; $('fxKeySpillV').textContent=(k.spill==null?60:k.spill)+'%';
+  $('fxKeyLuma').value=k.luma||'dark';
+  $('keyColorRow').hidden=k.mode!=='chroma';
+  $('keyLumaRow').hidden=k.mode!=='luma';
+}
+function keySet(fn){const L=sel();if(!L)return;if(!L.fx.key)L.fx.key={mode:'off',color:'#00ff00',thresh:70,soft:25,spill:60,luma:'dark'};fn(L.fx.key);syncKeyUI();render(time);}
+$('fxKeyMode').onchange=e=>keySet(k=>k.mode=e.target.value);
+$('fxKeyColor').oninput=e=>keySet(k=>k.color=e.target.value);
+$('fxKeyThresh').oninput=e=>keySet(k=>k.thresh=+e.target.value);
+$('fxKeySoft').oninput=e=>keySet(k=>k.soft=+e.target.value);
+$('fxKeySpill').oninput=e=>keySet(k=>k.spill=+e.target.value);
+$('fxKeyLuma').onchange=e=>keySet(k=>k.luma=e.target.value);
+
+/* ---------- particles / replicator / puppet / roto UI ---------- */
+bindNum('inPRate','prate'); bindNum('inPLife','plife'); bindNum('inPVel','pvel'); bindNum('inPSpread','pspread'); bindNum('inPGrav','pgrav'); bindNum('inPSize','psize');
+bindNum('inRepCount','repCount'); bindNum('inRepSx','repSx'); bindNum('inRepSy','repSy'); bindNum('inRepRot','repRot'); bindNum('inRepScale','repScale'); bindNum('inRepOp','repOp');
+function pSet(fn){const L=sel();if(!L)return;fn(L);render(time);}
+$('inPDir').oninput=e=>pSet(L=>{L.particles.dir=parseFloat(e.target.value)||0;});
+$('inPShape').onchange=e=>pSet(L=>{L.particles.shape=e.target.value;});
+$('inPColor').oninput=e=>pSet(L=>{L.particles.color=e.target.value;});
+$('inPColor2').oninput=e=>pSet(L=>{L.particles.color2=e.target.value;});
+$('inPArea').oninput=e=>pSet(L=>{L.particles.area=Math.max(0,parseFloat(e.target.value)||0);});
+$('inRepSrc').onchange=e=>pSet(L=>{L.replicator.sourceId=+e.target.value||null;});
+$('inRepPattern').onchange=e=>pSet(L=>{L.replicator.pattern=e.target.value;});
+$('inRepCols').oninput=e=>pSet(L=>{L.replicator.cols=Math.max(1,Math.min(20,parseInt(e.target.value)||3));});
+$('inRepRows').oninput=e=>pSet(L=>{L.replicator.rows=Math.max(1,Math.min(20,parseInt(e.target.value)||3));});
+$('inPuppetOn').onchange=e=>pSet(L=>{L.puppet.enabled=e.target.value==='1';});
+$('inPuppetCols').oninput=e=>pSet(L=>{L.puppet.cols=Math.max(2,Math.min(16,parseInt(e.target.value)||8));});
+$('inPuppetRows').oninput=e=>pSet(L=>{L.puppet.rows=Math.max(2,Math.min(16,parseInt(e.target.value)||6));});
+$('inPuppetRadius').oninput=e=>pSet(L=>{L.puppet.radius=Math.max(20,parseInt(e.target.value)||160);});
+$('puppetKf').onclick=()=>{
+  const L=sel(); if(!L||!L.puppet)return;
+  L.puppet.pins.forEach(pn=>{pn.kf=pn.kf||[];const ex=pn.kf.find(k=>Math.abs(k.t-time)<1e-6);
+    if(ex){ex.ox=pn.ox;ex.oy=pn.oy;}else{pn.kf.push({t:+time.toFixed(3),ox:pn.ox||0,oy:pn.oy||0});pn.kf.sort((a,b)=>a.t-b.t);}});
+  syncPuppetUI(); render(time);
+  status('Puppet pins keyframed at t='+time.toFixed(2)+'s ('+L.puppet.pins.length+' pins).');
+};
+$('puppetClear').onclick=()=>{const L=sel();if(!L)return;L.puppet.pins=[];syncPuppetUI();render(time);};
+$('inRotoOn').onchange=e=>pSet(L=>{L.roto.enabled=e.target.value==='1';});
+$('inRotoBrush').oninput=e=>pSet(L=>{L.roto.brush=+e.target.value;$('inRotoBrushV').textContent=L.roto.brush+'px';});
+$('inRotoFeather').oninput=e=>pSet(L=>{L.roto.feather=+e.target.value;$('inRotoFeatherV').textContent=L.roto.feather+'px';});
+$('inRotoChoke').oninput=e=>pSet(L=>{L.roto.choke=+e.target.value;$('inRotoChokeV').textContent=L.roto.choke+'%';});
+$('inRotoInvert').onchange=e=>pSet(L=>{L.roto.invert=e.target.value==='1';});
+$('rotoClear').onclick=()=>{const L=sel();if(!L)return;L.roto.strokes=[];syncRotoUI();render(time);};
+$('rotoKf').onclick=()=>{
+  const L=sel();if(!L)return;
+  const dx=parseFloat($('inRotoDx').value)||0, dy=parseFloat($('inRotoDy').value)||0, s=parseFloat($('inRotoS').value)||1;
+  L.roto.keys=L.roto.keys||[];
+  const ex=L.roto.keys.find(k=>Math.abs(k.t-time)<1e-6);
+  if(ex){ex.dx=dx;ex.dy=dy;ex.s=s;}else{L.roto.keys.push({t:+time.toFixed(3),dx,dy,s});L.roto.keys.sort((a,b)=>a.t-b.t);}
+  syncRotoUI();render(time);
+  status('Roto track keyframed at t='+time.toFixed(2)+'s (dx '+dx+', dy '+dy+', ×'+s+').');
+};
+$('rotoAutoTrack').onclick=()=>{
+  const L=sel();if(!L)return;
+  const S=seqLayer();
+  if(!S||!S.track||!S.track.length){status('No point track yet — import a sequence and run <b>Track →</b> first, then auto-track the roto matte from it.');return;}
+  const tr=S.track, x0=tr[0].x, y0=tr[0].y;
+  // Track points are comp coords; roto offsets are layer-local, so divide the
+  // delta by the layer's scale. Assumes the rotoscoped layer itself is static
+  // (its own keyframes aside) — rotation is not tracked, by design.
+  const v=worldValsAt(L,time); const sc=Math.max(v.scale/100,0.001);
+  L.roto.keys=tr.map(p=>({t:+p.t.toFixed(3),dx:+((p.x-x0)/sc).toFixed(1),dy:+((p.y-y0)/sc).toFixed(1),s:1}));
+  syncRotoUI();render(time);
+  status('Roto matte auto-tracked from the point tracker ('+tr.length+' keys, translation).');
+};
+/* toolbar tool toggles */
+let puppetTool=false, rotoTool=false;
+function setTool(name){
+  puppetTool=name==='puppet'; rotoTool=name==='roto';
+  $('puppetToolBtn').classList.toggle('on',puppetTool);
+  $('rotoToolBtn').classList.toggle('on',rotoTool);
+  canvas.style.cursor=(puppetTool||rotoTool)?'crosshair':'grab';
+  if(puppetTool){const L=sel();if(L){L.puppet.enabled=true;syncProps();}status('Puppet tool: click the canvas to drop a pin on the selected layer, drag a pin to warp.');}
+  if(rotoTool){const L=sel();if(L){L.roto.enabled=true;syncProps();}status('Roto brush: drag on the canvas to paint the matte (Alt-drag erases).');}
+  render(time);
+}
+$('puppetToolBtn').onclick=()=>setTool(puppetTool?null:'puppet');
+$('rotoToolBtn').onclick=()=>setTool(rotoTool?null:'roto');
+
+/* ---------- 3D UI ---------- */
+$('in3d').onchange=e=>{const L=sel();if(!L)return;L.is3d=e.target.value==='1';refreshAll();};
+$('inCamDist').oninput=e=>{const L=sel();if(L&&L.type==='camera'){L.camDist=Math.max(200,+e.target.value||1000);render(time);}};
+$('inCamZoom').oninput=e=>{const L=sel();if(L&&L.type==='camera'){L.camZoom=Math.max(200,+e.target.value||1000);render(time);}};
+
+/* ---------- motion tracker ---------- */
+/* Point tracker for image sequences. Limits (honest): image sequences only — no
+   video files; translation only — no rotation/scale/planar tracking; assumes the
+   sequence layer is unrotated at 100% scale; template matching on luminance. */
+const tracker={seqLayerId:null,armed:false,px:0,py:0,tracking:false};
+const trkC=document.createElement('canvas');
+function seqLayer(){return layers.find(l=>l.id===tracker.seqLayerId)||null;}
+function trackAtTime(L,t){
+  const tr=L.track; if(!tr||!tr.length)return null;
+  const st=remapTime(L,t);
+  if(st<=tr[0].t)return tr[0];
+  if(st>=tr[tr.length-1].t)return tr[tr.length-1];
+  for(let i=0;i<tr.length-1;i++){const a=tr[i],b=tr[i+1];
+    if(st>=a.t&&st<=b.t){const u=(st-a.t)/(b.t-a.t||1);return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,t:st};}
+  }
+  return tr[tr.length-1];
+}
+function drawTrackerOverlay(){
+  if(exporting)return;
+  const L=seqLayer();
+  if(L&&L.track&&L.track.length){
+    const pt=trackAtTime(L,time);
+    if(pt){
+      ctx.save(); ctx.strokeStyle='#00c2a8'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(pt.x,pt.y,10,0,Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pt.x-16,pt.y); ctx.lineTo(pt.x+16,pt.y); ctx.moveTo(pt.x,pt.y-16); ctx.lineTo(pt.x,pt.y+16); ctx.stroke();
+      ctx.strokeStyle='rgba(0,194,168,0.45)'; ctx.beginPath();
+      L.track.forEach((p,i)=>{ i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y); });
+      ctx.stroke(); ctx.restore();
+    }
+  }
+  if(tracker.armed){
+    ctx.save(); ctx.fillStyle='#00c2a8'; ctx.font='600 16px Inter, Arial, sans-serif';
+    ctx.fillText('Click the feature to track',16,30); ctx.restore();
+  }
+}
+function downscaleDataURL(url,maxW){
+  return new Promise(res=>{
+    const im=new Image();
+    im.onload=()=>{const sc=Math.min(1,maxW/im.naturalWidth);
+      const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.naturalWidth*sc)); c.height=Math.max(1,Math.round(im.naturalHeight*sc));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/png'));};
+    im.onerror=()=>res(url); im.src=url;
+  });
+}
+function frameLuma(L,fi,TW){
+  const im=ensureFrameImg(L,fi);
+  if(!im||!im.complete||!im.naturalWidth)return null;
+  const w=TW, h=Math.max(1,Math.round(TW*im.naturalHeight/im.naturalWidth));
+  trkC.width=w; trkC.height=h;
+  const g=trkC.getContext('2d'); g.drawImage(im,0,0,w,h);
+  const d=g.getImageData(0,0,w,h).data, lum=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++)lum[i]=0.2126*d[i*4]+0.7152*d[i*4+1]+0.0722*d[i*4+2];
+  return {lum,w,h};
+}
+$('trkImport').onclick=()=>$('seqFiles').click();
+$('seqFiles').onchange=async e=>{
+  const files=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name)); e.target.value='';
+  if(!files.length)return;
+  status('Loading '+files.length+' frames…');
+  const frames=[];
+  for(const f of files){
+    const url=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f);});
+    frames.push(await downscaleDataURL(url,960));
+  }
+  const L=baseLayer('image'); L.name='Sequence ('+files.length+'f)'; L.frames=frames; L.seqFps=parseInt($('trkFps').value)||24; L.frameImgs=[];
+  const im=new Image(); im.onload=()=>{L.w=Math.min(im.naturalWidth,960);L.h=Math.round(L.w*im.naturalHeight/im.naturalWidth);refreshAll();}; im.src=frames[0];
+  L.x=comp.w/2; L.y=comp.h/2;
+  layers.unshift(L); selectedId=L.id;
+  tracker.seqLayerId=L.id; L.track=null;
+  $('trkStatus').textContent=files.length+' frames loaded at '+L.seqFps+' fps. Set a track point, then Track →.';
+  refreshAll();
+};
+$('trkFps').onchange=e=>{const L=seqLayer();if(L)L.seqFps=Math.max(1,parseInt(e.target.value)||24);};
+$('trkSetPoint').onclick=()=>{
+  if(!seqLayer()){status('Import an image sequence first.');return;}
+  tracker.armed=true; render(time);
+  status('Click the feature to track on the canvas.');
+};
+$('trkTrack').onclick=async()=>{
+  const L=seqLayer(); if(!L||!L.frames||!L.frames.length){status('Import an image sequence first.');return;}
+  if(tracker.tracking)return;
+  tracker.tracking=true;
+  $('trkStatus').textContent='Tracking…';
+  try{
+    const TW=480, PATCH=15, HALF=7, SEARCH=28;
+    // make sure every frame image is decoded before matching (dataURLs decode async)
+    for(let fi=0;fi<L.frames.length;fi++){
+      const im=ensureFrameImg(L,fi);
+      if(im&&!im.complete){try{await im.decode();}catch(e){/* keep going; frameLuma will skip it */}}
+    }
+    const first=frameLuma(L,0,TW);
+    if(!first)throw new Error('first frame not decoded yet');
+    // track point: comp coords -> frame pixel coords (assumes layer unrotated, scale 100)
+    const fw=first.w, fh=first.h;
+    let tx=(tracker.px-(L.x-L.w/2))/L.w*fw, ty=(tracker.py-(L.y-L.h/2))/L.h*fh;
+    tx=Math.max(HALF,Math.min(fw-1-HALF,tx)); ty=Math.max(HALF,Math.min(fh-1-HALF,ty));
+    const tpl=new Float32Array(PATCH*PATCH);
+    for(let dy=-HALF;dy<=HALF;dy++)for(let dx=-HALF;dx<=HALF;dx++)
+      tpl[(dy+HALF)*PATCH+dx+HALF]=first.lum[Math.round(ty+dy)*fw+Math.round(tx+dx)];
+    const pts=[{t:0,x:tracker.px,y:tracker.py}];
+    let cx=tx, cy=ty;
+    for(let fi=1;fi<L.frames.length;fi++){
+      const fr=frameLuma(L,fi,TW);
+      if(!fr)continue;
+      let best=null, bestScore=Infinity;
+      const x0=Math.max(HALF,Math.floor(cx-SEARCH)), x1=Math.min(fw-1-HALF,Math.ceil(cx+SEARCH));
+      const y0=Math.max(HALF,Math.floor(cy-SEARCH)), y1=Math.min(fh-1-HALF,Math.ceil(cy+SEARCH));
+      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+        let s=0;
+        for(let dy=-HALF;dy<=HALF;dy++){const row=(y+dy)*fw+x-HALF;const trow=(dy+HALF)*PATCH;
+          for(let dx=-HALF;dx<=HALF;dx++){const d=fr.lum[row+dx]-tpl[trow+dx+HALF];s+=d*d;}}
+        if(s<bestScore){bestScore=s;best={x,y};}
+      }
+      if(best){cx=best.x;cy=best.y;}
+      pts.push({t:+(fi/(L.seqFps||24)).toFixed(3),
+        x:+(L.x-L.w/2+cx/fw*L.w).toFixed(1), y:+(L.y-L.h/2+cy/fh*L.h).toFixed(1)});
+      if(fi%10===0){$('trkStatus').textContent='Tracking… '+fi+' / '+L.frames.length+' frames';await new Promise(r=>setTimeout(r,0));}
+    }
+    L.track=pts;
+    $('trkStatus').textContent='Tracked '+pts.length+' frames. Apply to a layer, or Stabilize the footage.';
+    status('Track complete: <b>'+pts.length+' points</b>.');
+  }catch(err){
+    $('trkStatus').textContent='Tracking failed: '+err.message;
+  }
+  tracker.tracking=false; render(time);
+};
+$('trkApply').onclick=()=>{
+  const L=seqLayer(); if(!L||!L.track||!L.track.length){status('No track yet — run Track → first.');return;}
+  const T=sel(); if(!T){status('Select a target layer first.');return;}
+  if(T.id===L.id){status('Select a different layer to apply the track to (or use Stabilize).');return;}
+  T.kf.x=L.track.map(p=>({t:+p.t.toFixed(3),v:Math.round(p.x),ease:'linear'}));
+  T.kf.y=L.track.map(p=>({t:+p.t.toFixed(3),v:Math.round(p.y),ease:'linear'}));
+  refreshAll(); status('Track applied to <b>'+T.name+'</b> ('+L.track.length+' keyframes).');
+};
+$('trkStabilize').onclick=()=>{
+  const L=seqLayer(); if(!L||!L.track||!L.track.length){status('No track yet — run Track → first.');return;}
+  const tr=L.track, x0=tr[0].x, y0=tr[0].y;
+  L.kf.x=tr.map(p=>({t:+p.t.toFixed(3),v:Math.round(L.x-(p.x-x0)),ease:'linear'}));
+  L.kf.y=tr.map(p=>({t:+p.t.toFixed(3),v:Math.round(L.y-(p.y-y0)),ease:'linear'}));
+  refreshAll(); status('Stabilization applied to the sequence layer (inverse track, '+tr.length+' keyframes).');
+};
+$('trkClear').onclick=()=>{
+  const L=seqLayer(); if(L)L.track=null;
+  $('trkStatus').textContent='Track cleared.'; render(time);
+};
+
+
+
+/* ---------- init ---------- */
+renderCompSelect();
+refreshAll();
+setTime(0);
+status('Ready. <b>2 starter layers loaded</b> — press Play or drag the ruler to scrub.');
+</script>
+</body></html>

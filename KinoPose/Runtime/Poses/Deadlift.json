@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Deadlift",
+  "pose": {
+    "bones": {
+      "chest": [
+        22,
+        0,
+        0
+      ],
+      "foot.L": [
+        -4,
+        0,
+        0
+      ],
+      "foot.R": [
+        -4,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -8,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -8,
+        0,
+        0
+      ],
+      "head": [
+        -18,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        62,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        62,
+        0,
+        0
+      ],
+      "spine": [
+        42,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        10,
+        0,
+        -8
+      ],
+      "upperArm.R": [
+        10,
+        0,
+        8
+      ],
+      "upperLeg.L": [
+        -52,
+        0,
+        -5
+      ],
+      "upperLeg.R": [
+        -52,
+        0,
+        5
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.22
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Camera-frame",
+  "pose": {
+    "bones": {
+      "chest": [
+        2,
+        -6,
+        0
+      ],
+      "foreArm.L": [
+        -18,
+        -30,
+        -8
+      ],
+      "foreArm.R": [
+        -18,
+        30,
+        8
+      ],
+      "hand.L": [
+        -10,
+        0,
+        18
+      ],
+      "hand.R": [
+        -10,
+        0,
+        -18
+      ],
+      "head": [
+        -2,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -72,
+        0,
+        -30
+      ],
+      "upperArm.R": [
+        -72,
+        0,
+        30
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

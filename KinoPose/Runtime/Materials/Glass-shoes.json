@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#cfe0ea",
+  "glow": 0,
+  "kind": "material",
+  "mat": "shoe",
+  "metal": 0,
+  "name": "Glass-shoes",
+  "opacity": 55,
+  "rough": 10
+}

@@ -1,0 +1,77 @@
+{
+  "app": "KinoPose",
+  "kind": "prop",
+  "name": "Bench",
+  "parts": [
+    {
+      "color": "#7a5c38",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        1.6,
+        0.08,
+        0.45
+      ]
+    },
+    {
+      "color": "#5f4526",
+      "metal": 0.0,
+      "pos": [
+        -0.7,
+        0.22,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.08,
+        0.45,
+        0.4
+      ]
+    },
+    {
+      "color": "#5f4526",
+      "metal": 0.0,
+      "pos": [
+        0.7,
+        0.22,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.08,
+        0.45,
+        0.4
+      ]
+    },
+    {
+      "color": "#7a5c38",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.75,
+        -0.2
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        1.6,
+        0.5,
+        0.06
+      ]
+    }
+  ],
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "rotationY": 0
+}

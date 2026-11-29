@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Midnight",
+  "outfit": {
+    "cHair": "#1a1a22",
+    "cSkin": "#eec39e",
+    "cSkirt": "#5a6a8a",
+    "cTop": "#232a3d",
+    "cVest": "#141824"
+  }
+}

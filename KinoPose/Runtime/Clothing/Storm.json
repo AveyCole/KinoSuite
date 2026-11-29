@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Storm",
+  "outfit": {
+    "cHair": "#2b2b30",
+    "cSkin": "#d9a075",
+    "cSkirt": "#8a9ab2",
+    "cTop": "#4a5568",
+    "cVest": "#2c3442"
+  }
+}

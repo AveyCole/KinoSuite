@@ -1,0 +1,66 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Pull",
+  "pose": {
+    "bones": {
+      "chest": [
+        -4,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -62,
+        -14,
+        -6
+      ],
+      "foreArm.R": [
+        -62,
+        14,
+        6
+      ],
+      "head": [
+        4,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        18,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        14,
+        0,
+        0
+      ],
+      "spine": [
+        -8,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -58,
+        0,
+        -14
+      ],
+      "upperArm.R": [
+        -58,
+        0,
+        14
+      ],
+      "upperLeg.L": [
+        -14,
+        0,
+        -5
+      ],
+      "upperLeg.R": [
+        10,
+        0,
+        5
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.03
+  }
+}

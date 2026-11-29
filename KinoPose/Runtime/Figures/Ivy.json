@@ -1,0 +1,15 @@
+{
+  "app": "KinoPose",
+  "base": "girl",
+  "hairStyle": "bun",
+  "kind": "figure",
+  "name": "Ivy",
+  "outfit": {
+    "cHair": "#17171a",
+    "cSkin": "#d9a075",
+    "cSkirt": "#d8dcbd",
+    "cTop": "#8a8f5a",
+    "cVest": "#55582f"
+  },
+  "scale": 1.0
+}

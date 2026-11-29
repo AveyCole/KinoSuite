@@ -1,0 +1,221 @@
+{
+version
+	{
+		number 11.0
+	}
+figure
+	{
+		name SampleGirl
+	}
+actor lShldr
+	{
+		name lShldr
+		channels
+		{
+			channel
+			{
+				name lShldr:xRotate
+				value -14
+			}
+			channel
+			{
+				name lShldr:zRotate
+				value -142
+			}
+		}
+	}
+actor lForeArm
+	{
+		name lForeArm
+		channels
+		{
+			channel
+			{
+				name lForeArm:xRotate
+				value -6
+			}
+			channel
+			{
+				name lForeArm:zRotate
+				value -14
+			}
+		}
+	}
+actor rShldr
+	{
+		name rShldr
+		channels
+		{
+			channel
+			{
+				name rShldr:xRotate
+				value -14
+			}
+			channel
+			{
+				name rShldr:zRotate
+				value 142
+			}
+		}
+	}
+actor rForeArm
+	{
+		name rForeArm
+		channels
+		{
+			channel
+			{
+				name rForeArm:xRotate
+				value -6
+			}
+			channel
+			{
+				name rForeArm:zRotate
+				value 14
+			}
+		}
+	}
+actor head
+	{
+		name head
+		channels
+		{
+			channel
+			{
+				name head:xRotate
+				value -6
+			}
+		}
+	}
+actor chest
+	{
+		name chest
+		channels
+		{
+			channel
+			{
+				name chest:xRotate
+				value -3
+			}
+		}
+	}
+actor abdomen
+	{
+		name abdomen
+		channels
+		{
+			channel
+			{
+				name abdomen:xRotate
+				value -2
+			}
+		}
+	}
+actor lThigh
+	{
+		name lThigh
+		channels
+		{
+			channel
+			{
+				name lThigh:zRotate
+				value -5
+			}
+		}
+	}
+actor lShin
+	{
+		name lShin
+		channels
+		{
+			channel
+			{
+				name lShin:xRotate
+				value 4
+			}
+		}
+	}
+actor rThigh
+	{
+		name rThigh
+		channels
+		{
+			channel
+			{
+				name rThigh:zRotate
+				value 5
+			}
+		}
+	}
+actor rShin
+	{
+		name rShin
+		channels
+		{
+			channel
+			{
+				name rShin:xRotate
+				value 4
+			}
+		}
+	}
+prop stool
+	{
+		name stool
+		channels
+		{
+			channel
+			{
+				name stool:xTran
+				value 1.5
+			}
+		}
+	}
+light "Key Light"
+	{
+		name Key Light
+		intensity 1.2
+		color 1 0.9 0.8
+		channels
+		{
+			channel
+			{
+				name Key Light:xTran
+				value 2
+			}
+			channel
+			{
+				name Key Light:yTran
+				value 2.5
+			}
+			channel
+			{
+				name Key Light:zTran
+				value 2
+			}
+		}
+	}
+camera "Main"
+	{
+		name Main
+		focalLength 50
+		channels
+		{
+			channel
+			{
+				name Main:xTran
+				value 0.5
+			}
+			channel
+			{
+				name Main:yTran
+				value 1.5
+			}
+			channel
+			{
+				name Main:zTran
+				value 2.4
+			}
+		}
+	}
+}

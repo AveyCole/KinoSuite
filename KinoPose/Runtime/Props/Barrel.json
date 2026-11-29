@@ -1,0 +1,61 @@
+{
+  "app": "KinoPose",
+  "kind": "prop",
+  "name": "Barrel",
+  "parts": [
+    {
+      "color": "#7a5c38",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.4,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "cylinder",
+      "size": [
+        0.3,
+        0.32,
+        0.8
+      ]
+    },
+    {
+      "color": "#3a3a3a",
+      "metal": 0.8,
+      "pos": [
+        0,
+        0.62,
+        0
+      ],
+      "rough": 0.4,
+      "shape": "cylinder",
+      "size": [
+        0.33,
+        0.33,
+        0.05
+      ]
+    },
+    {
+      "color": "#3a3a3a",
+      "metal": 0.8,
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "rough": 0.4,
+      "shape": "cylinder",
+      "size": [
+        0.33,
+        0.33,
+        0.05
+      ]
+    }
+  ],
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "rotationY": 0
+}

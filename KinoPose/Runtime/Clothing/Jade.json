@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Jade",
+  "outfit": {
+    "cHair": "#241c10",
+    "cSkin": "#c98d64",
+    "cSkirt": "#c8e8d8",
+    "cTop": "#1f7a4d",
+    "cVest": "#14523a"
+  }
+}

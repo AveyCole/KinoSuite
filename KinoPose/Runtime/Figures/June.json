@@ -1,0 +1,15 @@
+{
+  "app": "KinoPose",
+  "base": "girl",
+  "hairStyle": "bob",
+  "kind": "figure",
+  "name": "June",
+  "outfit": {
+    "cHair": "#c9a24a",
+    "cSkin": "#f0c09a",
+    "cSkirt": "#f3d3dc",
+    "cTop": "#e8a2b4",
+    "cVest": "#b45a74"
+  },
+  "scale": 1.04
+}

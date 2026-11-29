@@ -1,0 +1,43 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Lower \u2014 Lunge left",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        -10,
+        0,
+        0
+      ],
+      "foot.R": [
+        8,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        62,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        18,
+        0,
+        0
+      ],
+      "upperLeg.L": [
+        -68,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        28,
+        0,
+        5
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "lower"
+  },
+  "scope": "lower"
+}

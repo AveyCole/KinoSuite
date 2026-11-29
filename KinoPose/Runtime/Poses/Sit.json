@@ -1,0 +1,71 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Sit",
+  "pose": {
+    "bones": {
+      "upperLeg.L": [
+        -86,
+        0,
+        -3
+      ],
+      "lowerLeg.L": [
+        84,
+        0,
+        0
+      ],
+      "foot.L": [
+        -4,
+        0,
+        0
+      ],
+      "upperLeg.R": [
+        -86,
+        0,
+        3
+      ],
+      "lowerLeg.R": [
+        84,
+        0,
+        0
+      ],
+      "foot.R": [
+        -4,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -32,
+        0,
+        -10
+      ],
+      "foreArm.L": [
+        -28,
+        0,
+        0
+      ],
+      "upperArm.R": [
+        -32,
+        0,
+        10
+      ],
+      "foreArm.R": [
+        -28,
+        0,
+        0
+      ],
+      "spine": [
+        6,
+        0,
+        0
+      ],
+      "head": [
+        4,
+        0,
+        0
+      ]
+    },
+    "rootY": -0.475,
+    "rootRot": 0
+  }
+}

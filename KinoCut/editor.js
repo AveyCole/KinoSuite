@@ -434,7 +434,11 @@ function drawBackground(context, overlay, box) {
   const px = overlay.size * .28;
   const py = overlay.size * .11;
   context.save();
-  context.globalAlpha = overlay.fillOpacity / 100;
+  // Multiply, don't overwrite: the caller sets globalAlpha to the text
+  // lane fade (automation.text) * item opacity * entrance/exit Fade
+  // progress. Overwriting here made the background appear at full
+  // fillOpacity while the glyphs faded in/out.
+  context.globalAlpha *= overlay.fillOpacity / 100;
   context.fillStyle = overlay.fill;
   const band = overlay.background === "band";
   const fill = (x, y, w, h, radius) => {

@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Plum",
+  "outfit": {
+    "cHair": "#3a2a4a",
+    "cSkin": "#f0c09a",
+    "cSkirt": "#dcc8ee",
+    "cTop": "#6f4a8f",
+    "cVest": "#452a5f"
+  }
+}

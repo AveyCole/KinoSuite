@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Seafoam",
+  "outfit": {
+    "cHair": "#2e4a3a",
+    "cSkin": "#f5cdb2",
+    "cSkirt": "#e2f2ee",
+    "cTop": "#7fb8a8",
+    "cVest": "#3f7a6a"
+  }
+}

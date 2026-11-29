@@ -1,0 +1,71 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Sit-crossed",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        0,
+        0,
+        22
+      ],
+      "foot.R": [
+        0,
+        0,
+        -22
+      ],
+      "foreArm.L": [
+        -40,
+        0,
+        -12
+      ],
+      "foreArm.R": [
+        -40,
+        0,
+        12
+      ],
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        102,
+        0,
+        26
+      ],
+      "lowerLeg.R": [
+        102,
+        0,
+        -26
+      ],
+      "spine": [
+        2,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        8,
+        0,
+        -26
+      ],
+      "upperArm.R": [
+        8,
+        0,
+        26
+      ],
+      "upperLeg.L": [
+        -78,
+        -46,
+        -16
+      ],
+      "upperLeg.R": [
+        -78,
+        46,
+        16
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.52
+  }
+}

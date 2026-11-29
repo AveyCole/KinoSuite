@@ -1,0 +1,20 @@
+HOW TO RUN — no build step, no install
+=======================================
+1. Unzip this folder anywhere on your PC.
+2. Double-click KinoPose.exe.
+3. That's it. Your files go in Documents\KinoPose\Runtime\.
+
+What your PC needs:
+- .NET Framework 4.6.2 or newer — Windows 10 and 11 ship .NET Framework
+  4.8 built in, so nothing to install. (.NET Framework is the one thing
+  still borrowed from Windows.)
+- Microsoft Edge WebView2 Runtime — BUNDLED in this folder, in
+  webview2-runtime\ (Fixed Version 158.0.4370.45). You do not need Edge
+  or a separate WebView2 install. If you delete webview2-runtime\, the
+  app falls back to the WebView2 Runtime already on your PC (Windows 11
+  and most Windows 10 PCs have it); only if neither exists will it ask
+  you to install it from https://developer.microsoft.com/microsoft-edge/webview2/
+
+Everything else is in this folder: the .exe, the WebView2 DLLs it talks
+to, the app files (app\), the content library (Runtime\ — 245 files),
+and this note.

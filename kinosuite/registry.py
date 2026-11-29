@@ -29,6 +29,7 @@ class KinoAppInfo:
     test_script: str = ""
     build_script: str = ""
     is_custom: bool = False
+    launch_args: List[str] = field(default_factory=list)
 
     @property
     def installed(self) -> bool:
@@ -255,6 +256,7 @@ def discover_suite_apps(suite_root: str, cfg: SuiteConfig) -> List[KinoAppInfo]:
                 folder=os.path.dirname(c.get("exe_path", "")) or suite_root,
                 extensions=list(c.get("extensions", [])),
                 is_custom=True,
+                launch_args=list(c.get("launch_args", [])),
             )
         )
     return apps
@@ -303,7 +305,7 @@ def find_python_executable(windowed: bool = False) -> str:
 
 def launch_kino_app(app: KinoAppInfo, file_args: Optional[List[str]] = None) -> subprocess.Popen:
     """Launch a KinoSuite application (preferring its native .exe, falling back to main.py)."""
-    args = [a for a in (file_args or []) if a]
+    args = list(app.launch_args) + [a for a in (file_args or []) if a]
     if app.app_id == "kinocut" and args:
         args.insert(0,"--import-media")
     if app.exe_path and os.path.isfile(app.exe_path):

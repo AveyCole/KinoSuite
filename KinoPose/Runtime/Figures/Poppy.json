@@ -1,0 +1,15 @@
+{
+  "app": "KinoPose",
+  "base": "girl",
+  "hairStyle": "ponytail",
+  "kind": "figure",
+  "name": "Poppy",
+  "outfit": {
+    "cHair": "#8a3b1e",
+    "cSkin": "#eec39e",
+    "cSkirt": "#f3d9a8",
+    "cTop": "#e8873a",
+    "cVest": "#a3402f"
+  },
+  "scale": 0.88
+}

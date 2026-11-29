@@ -1,0 +1,66 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Tennis-serve",
+  "pose": {
+    "bones": {
+      "chest": [
+        -4,
+        18,
+        0
+      ],
+      "foreArm.L": [
+        -30,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -22,
+        0,
+        10
+      ],
+      "head": [
+        -12,
+        12,
+        0
+      ],
+      "lowerLeg.L": [
+        18,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        14,
+        0,
+        0
+      ],
+      "spine": [
+        -2,
+        10,
+        0
+      ],
+      "upperArm.L": [
+        -20,
+        0,
+        -40
+      ],
+      "upperArm.R": [
+        -150,
+        0,
+        30
+      ],
+      "upperLeg.L": [
+        -16,
+        0,
+        -6
+      ],
+      "upperLeg.R": [
+        12,
+        0,
+        6
+      ]
+    },
+    "rootRot": -10,
+    "rootY": -0.03
+  }
+}

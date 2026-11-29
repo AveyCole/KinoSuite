@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Cobalt",
+  "outfit": {
+    "cHair": "#101012",
+    "cSkin": "#d9a075",
+    "cSkirt": "#9db4e8",
+    "cTop": "#274b9f",
+    "cVest": "#16294f"
+  }
+}

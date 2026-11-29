@@ -1,0 +1,31 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Stand",
+  "pose": {
+    "bones": {
+      "upperArm.L": [
+        0,
+        0,
+        -9
+      ],
+      "upperArm.R": [
+        0,
+        0,
+        9
+      ],
+      "foreArm.L": [
+        -6,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -6,
+        0,
+        0
+      ]
+    },
+    "rootY": 0,
+    "rootRot": 0
+  }
+}

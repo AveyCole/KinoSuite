@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "color": "#ffb85e",
+  "distance": 3,
+  "intensity": 0.8,
+  "kind": "light",
+  "lightType": "point",
+  "name": "Candle-cluster",
+  "position": [
+    0.9,
+    0.6,
+    0.9
+  ]
+}

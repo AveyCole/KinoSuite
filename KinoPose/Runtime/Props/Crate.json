@@ -1,0 +1,61 @@
+{
+  "app": "KinoPose",
+  "kind": "prop",
+  "name": "Crate",
+  "parts": [
+    {
+      "color": "#a8845a",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "color": "#8a6a42",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.64,
+        0.08,
+        0.64
+      ]
+    },
+    {
+      "color": "#8a6a42",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.64,
+        0.08,
+        0.64
+      ]
+    }
+  ],
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "rotationY": 0
+}

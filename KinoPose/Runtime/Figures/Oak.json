@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "base": "mannequin",
+  "kind": "figure",
+  "name": "Oak",
+  "outfit": {
+    "cHair": "#8a6844",
+    "cSkin": "#b08954",
+    "cSkirt": "#b08954",
+    "cTop": "#b08954",
+    "cVest": "#8a6844"
+  },
+  "scale": 1.08
+}

@@ -14,6 +14,8 @@ KinoCut/*.kino
 KinoCut/cookies*.txt
 KinoCut/.env
 _pyi_work/
+# Bundled fixed-version WebView2 runtime (~770 MB per app, files exceed GitHub's 100 MB limit)
+webview2-runtime/
 
 # Local Studio User Data & Cloud Caches
 .kinosuite_hub/

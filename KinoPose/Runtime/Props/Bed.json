@@ -1,0 +1,77 @@
+{
+  "app": "KinoPose",
+  "kind": "prop",
+  "name": "Bed",
+  "parts": [
+    {
+      "color": "#6a4a2a",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        1.1,
+        0.25,
+        2.0
+      ]
+    },
+    {
+      "color": "#f2f0ea",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "rough": 0.9,
+      "shape": "box",
+      "size": [
+        1.0,
+        0.18,
+        1.9
+      ]
+    },
+    {
+      "color": "#e8e8e8",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.62,
+        -0.65
+      ],
+      "rough": 0.9,
+      "shape": "box",
+      "size": [
+        1.0,
+        0.12,
+        0.5
+      ]
+    },
+    {
+      "color": "#6a4a2a",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.7,
+        -1.0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        1.1,
+        0.9,
+        0.08
+      ]
+    }
+  ],
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "rotationY": 0
+}

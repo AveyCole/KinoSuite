@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#6a6f76",
+  "glow": 0,
+  "kind": "material",
+  "mat": "vest",
+  "metal": 85,
+  "name": "Iron-plate",
+  "opacity": 100,
+  "rough": 40
+}

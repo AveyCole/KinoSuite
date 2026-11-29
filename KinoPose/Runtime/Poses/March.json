@@ -1,0 +1,71 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "March",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        10,
+        0,
+        0
+      ],
+      "foot.R": [
+        -8,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -12,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -12,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        70,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        8,
+        0,
+        0
+      ],
+      "spine": [
+        2,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -34,
+        0,
+        -10
+      ],
+      "upperArm.R": [
+        30,
+        0,
+        10
+      ],
+      "upperLeg.L": [
+        -58,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        6,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.02
+  }
+}

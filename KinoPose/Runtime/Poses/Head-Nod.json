@@ -1,0 +1,18 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Head \u2014 Nod",
+  "pose": {
+    "bones": {
+      "head": [
+        18,
+        0,
+        0
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "head"
+  },
+  "scope": "head"
+}

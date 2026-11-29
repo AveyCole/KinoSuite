@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Highland",
+  "outfit": {
+    "cHair": "#3a2a18",
+    "cSkin": "#e8b48c",
+    "cSkirt": "#8f2f38",
+    "cTop": "#2f5a3a",
+    "cVest": "#1f3a24"
+  }
+}

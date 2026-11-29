@@ -1,0 +1,21 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "T-Pose",
+  "pose": {
+    "bones": {
+      "upperArm.L": [
+        0,
+        0,
+        -84
+      ],
+      "upperArm.R": [
+        0,
+        0,
+        84
+      ]
+    },
+    "rootY": 0,
+    "rootRot": 0
+  }
+}

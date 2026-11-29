@@ -1,0 +1,56 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Conduct",
+  "pose": {
+    "bones": {
+      "chest": [
+        -3,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -48,
+        0,
+        -20
+      ],
+      "foreArm.R": [
+        -38,
+        0,
+        10
+      ],
+      "hand.R": [
+        -14,
+        0,
+        0
+      ],
+      "head": [
+        -4,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -52,
+        0,
+        -52
+      ],
+      "upperArm.R": [
+        -62,
+        0,
+        38
+      ],
+      "upperLeg.L": [
+        -4,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        4,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "app": "KinoPose",
+  "kind": "hand",
+  "name": "Fist",
+  "hand": {
+    "hand": [
+      -55,
+      0,
+      15
+    ],
+    "fore": -8
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "base": "robot",
+  "kind": "figure",
+  "name": "Cog",
+  "outfit": {
+    "cHair": "#c9a227",
+    "cSkin": "#b8a888",
+    "cSkirt": "#8a7a4a",
+    "cTop": "#7a5a1a",
+    "cVest": "#4a3a10"
+  },
+  "scale": 0.96
+}

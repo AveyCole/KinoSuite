@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Navy",
+  "outfit": {
+    "cHair": "#2b2b30",
+    "cSkin": "#f0c09a",
+    "cTop": "#2e4057",
+    "cVest": "#1f2c3d",
+    "cSkirt": "#8fa3bd"
+  }
+}

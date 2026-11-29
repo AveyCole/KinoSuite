@@ -1,0 +1,46 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Hug",
+  "pose": {
+    "bones": {
+      "chest": [
+        4,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -72,
+        -24,
+        -14
+      ],
+      "foreArm.R": [
+        -72,
+        24,
+        14
+      ],
+      "head": [
+        6,
+        0,
+        6
+      ],
+      "spine": [
+        4,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -48,
+        0,
+        -52
+      ],
+      "upperArm.R": [
+        -48,
+        0,
+        52
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

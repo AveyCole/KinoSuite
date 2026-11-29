@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Ember",
+  "outfit": {
+    "cHair": "#5a2410",
+    "cSkin": "#f0b98c",
+    "cSkirt": "#f3d9a8",
+    "cTop": "#c2521e",
+    "cVest": "#7a2e12"
+  }
+}

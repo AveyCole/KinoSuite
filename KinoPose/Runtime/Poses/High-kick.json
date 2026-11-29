@@ -1,0 +1,71 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "High-kick",
+  "pose": {
+    "bones": {
+      "chest": [
+        -4,
+        0,
+        0
+      ],
+      "foot.R": [
+        10,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -40,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -40,
+        0,
+        0
+      ],
+      "head": [
+        6,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        6,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        12,
+        0,
+        0
+      ],
+      "spine": [
+        -8,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -30,
+        0,
+        -30
+      ],
+      "upperArm.R": [
+        -30,
+        0,
+        30
+      ],
+      "upperLeg.L": [
+        0,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        -88,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

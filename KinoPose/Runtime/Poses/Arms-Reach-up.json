@@ -1,0 +1,33 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Arms \u2014 Reach up",
+  "pose": {
+    "bones": {
+      "foreArm.L": [
+        -8,
+        0,
+        -8
+      ],
+      "foreArm.R": [
+        -8,
+        0,
+        8
+      ],
+      "upperArm.L": [
+        -16,
+        0,
+        -158
+      ],
+      "upperArm.R": [
+        -16,
+        0,
+        158
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "arms"
+  },
+  "scope": "arms"
+}

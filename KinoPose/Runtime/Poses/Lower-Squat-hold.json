@@ -1,0 +1,43 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Lower \u2014 Squat hold",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        6,
+        0,
+        0
+      ],
+      "foot.R": [
+        6,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        108,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        108,
+        0,
+        0
+      ],
+      "upperLeg.L": [
+        -98,
+        0,
+        -8
+      ],
+      "upperLeg.R": [
+        -98,
+        0,
+        8
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "lower"
+  },
+  "scope": "lower"
+}

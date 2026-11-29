@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#b56a32",
+  "glow": 0,
+  "kind": "material",
+  "mat": "hair",
+  "metal": 25,
+  "name": "Copper-hair",
+  "opacity": 100,
+  "rough": 35
+}

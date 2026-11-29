@@ -1,0 +1,81 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Warrior-II",
+  "pose": {
+    "bones": {
+      "chest": [
+        0,
+        -10,
+        0
+      ],
+      "foot.L": [
+        0,
+        0,
+        0
+      ],
+      "foot.R": [
+        0,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -4,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -4,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        -22,
+        0
+      ],
+      "hips": [
+        0,
+        24,
+        0
+      ],
+      "lowerLeg.L": [
+        38,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        16,
+        0,
+        0
+      ],
+      "spine": [
+        2,
+        -12,
+        0
+      ],
+      "upperArm.L": [
+        -6,
+        0,
+        -88
+      ],
+      "upperArm.R": [
+        -6,
+        0,
+        88
+      ],
+      "upperLeg.L": [
+        -52,
+        0,
+        -14
+      ],
+      "upperLeg.R": [
+        26,
+        0,
+        14
+      ]
+    },
+    "rootRot": 24,
+    "rootY": -0.1
+  }
+}

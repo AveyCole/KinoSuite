@@ -1,0 +1,61 @@
+{
+  "app": "KinoPose",
+  "kind": "prop",
+  "name": "Mirror",
+  "parts": [
+    {
+      "color": "#8a6a42",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.7,
+        1.5,
+        0.06
+      ]
+    },
+    {
+      "color": "#cfe0ea",
+      "metal": 0.95,
+      "pos": [
+        0,
+        0.85,
+        0.04
+      ],
+      "rough": 0.05,
+      "shape": "box",
+      "size": [
+        0.58,
+        1.38,
+        0.02
+      ]
+    },
+    {
+      "color": "#8a6a42",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.04,
+        0.1
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.7,
+        0.08,
+        0.3
+      ]
+    }
+  ],
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "rotationY": 0
+}

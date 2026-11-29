@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 2.4,
+  "focal": 40,
+  "kind": "camera",
+  "name": "Low-hero",
+  "phi": 1.85,
+  "theta": 0.1,
+  "ty": 0.55
+}

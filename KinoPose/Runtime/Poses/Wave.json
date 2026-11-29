@@ -1,0 +1,56 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Wave",
+  "pose": {
+    "bones": {
+      "upperArm.R": [
+        -14,
+        0,
+        158
+      ],
+      "foreArm.R": [
+        -8,
+        0,
+        24
+      ],
+      "hand.R": [
+        0,
+        0,
+        18
+      ],
+      "upperArm.L": [
+        0,
+        0,
+        -10
+      ],
+      "foreArm.L": [
+        -10,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        -8,
+        5
+      ],
+      "chest": [
+        0,
+        -4,
+        2
+      ],
+      "upperLeg.L": [
+        0,
+        0,
+        -3
+      ],
+      "upperLeg.R": [
+        0,
+        0,
+        3
+      ]
+    },
+    "rootY": 0,
+    "rootRot": 0
+  }
+}

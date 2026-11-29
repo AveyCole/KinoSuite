@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "bg": "#1d1f24",
+  "exp": 1.0,
+  "fill": 0.7,
+  "hemi": 0.6,
+  "key": 1.2,
+  "kind": "lightPreset",
+  "name": "Studio",
+  "rim": 0.5
+}

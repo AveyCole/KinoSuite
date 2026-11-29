@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 1.1,
+  "focal": 50,
+  "kind": "camera",
+  "name": "Portrait-close",
+  "phi": 1.45,
+  "theta": 0.15,
+  "ty": 1.35
+}

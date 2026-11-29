@@ -1,0 +1,23 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Upper \u2014 Bow head",
+  "pose": {
+    "bones": {
+      "head": [
+        22,
+        0,
+        0
+      ],
+      "neck": [
+        12,
+        0,
+        0
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "upper"
+  },
+  "scope": "upper"
+}

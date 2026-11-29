@@ -1,0 +1,77 @@
+{
+  "app": "KinoPose",
+  "kind": "prop",
+  "name": "Guitar",
+  "parts": [
+    {
+      "color": "#8a4a22",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "rough": 0.5,
+      "shape": "cylinder",
+      "size": [
+        0.26,
+        0.26,
+        0.09
+      ]
+    },
+    {
+      "color": "#1a1a1a",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.9,
+        0.06
+      ],
+      "rough": 0.4,
+      "shape": "cylinder",
+      "size": [
+        0.12,
+        0.12,
+        0.02
+      ]
+    },
+    {
+      "color": "#5f4526",
+      "metal": 0.0,
+      "pos": [
+        0,
+        1.35,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.07,
+        0.7,
+        0.04
+      ]
+    },
+    {
+      "color": "#2c2c30",
+      "metal": 0.0,
+      "pos": [
+        0,
+        1.76,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.12,
+        0.16,
+        0.05
+      ]
+    }
+  ],
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "rotationY": 0
+}

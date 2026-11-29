@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Curtsy",
+  "pose": {
+    "bones": {
+      "chest": [
+        6,
+        0,
+        0
+      ],
+      "foot.L": [
+        -6,
+        0,
+        0
+      ],
+      "foot.R": [
+        -14,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -52,
+        0,
+        -12
+      ],
+      "foreArm.R": [
+        -52,
+        0,
+        12
+      ],
+      "head": [
+        6,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        58,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        78,
+        0,
+        0
+      ],
+      "spine": [
+        10,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -14,
+        0,
+        -34
+      ],
+      "upperArm.R": [
+        -14,
+        0,
+        34
+      ],
+      "upperLeg.L": [
+        -42,
+        0,
+        -8
+      ],
+      "upperLeg.R": [
+        -18,
+        0,
+        22
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.28
+  }
+}

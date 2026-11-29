@@ -1,0 +1,71 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Tiptoe",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        38,
+        0,
+        0
+      ],
+      "foot.R": [
+        38,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -20,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -20,
+        0,
+        0
+      ],
+      "head": [
+        -4,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        6,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        6,
+        0,
+        0
+      ],
+      "spine": [
+        -3,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -10,
+        0,
+        -60
+      ],
+      "upperArm.R": [
+        -10,
+        0,
+        60
+      ],
+      "upperLeg.L": [
+        0,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        0,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0.06
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Wine",
+  "outfit": {
+    "cHair": "#1f1216",
+    "cSkin": "#eec39e",
+    "cSkirt": "#d8a8b8",
+    "cTop": "#6f1f2f",
+    "cVest": "#3f0f1a"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 5.5,
+  "focal": 30,
+  "kind": "camera",
+  "name": "Wide-establishing",
+  "phi": 1.5,
+  "theta": 0.6,
+  "ty": 0.9
+}

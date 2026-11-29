@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#1f7a4d",
+  "glow": 0,
+  "kind": "material",
+  "mat": "vest",
+  "metal": 0,
+  "name": "Emerald-velvet",
+  "opacity": 100,
+  "rough": 90
+}

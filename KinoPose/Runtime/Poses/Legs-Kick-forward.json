@@ -1,0 +1,28 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Legs \u2014 Kick forward",
+  "pose": {
+    "bones": {
+      "foot.R": [
+        8,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        8,
+        0,
+        0
+      ],
+      "upperLeg.R": [
+        -78,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "legs"
+  },
+  "scope": "legs"
+}

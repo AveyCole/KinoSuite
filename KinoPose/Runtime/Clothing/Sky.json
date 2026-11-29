@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Sky",
+  "outfit": {
+    "cHair": "#3a2a18",
+    "cSkin": "#f0c09a",
+    "cSkirt": "#e2eef8",
+    "cTop": "#8fb8e8",
+    "cVest": "#4a7ab2"
+  }
+}

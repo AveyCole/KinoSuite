@@ -1,0 +1,15 @@
+{
+  "app": "KinoPose",
+  "base": "child",
+  "hairStyle": "short",
+  "kind": "figure",
+  "name": "Pip",
+  "outfit": {
+    "cHair": "#c9a24a",
+    "cSkin": "#f5cdb2",
+    "cSkirt": "#e6e0cf",
+    "cTop": "#3f7fbf",
+    "cVest": "#bf4f3f"
+  },
+  "scale": 0.78
+}

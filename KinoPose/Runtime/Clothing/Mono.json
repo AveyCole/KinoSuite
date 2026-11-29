@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Mono",
+  "outfit": {
+    "cHair": "#17171a",
+    "cSkin": "#f2c49b",
+    "cSkirt": "#ffffff",
+    "cTop": "#e8e8e8",
+    "cVest": "#3a3d42"
+  }
+}

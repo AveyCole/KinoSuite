@@ -1,0 +1,71 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Kneel-pray",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        30,
+        0,
+        0
+      ],
+      "foot.R": [
+        55,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -88,
+        -28,
+        -8
+      ],
+      "foreArm.R": [
+        -88,
+        28,
+        8
+      ],
+      "head": [
+        12,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        125,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        95,
+        0,
+        0
+      ],
+      "spine": [
+        8,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -42,
+        0,
+        -18
+      ],
+      "upperArm.R": [
+        -42,
+        0,
+        18
+      ],
+      "upperLeg.L": [
+        -95,
+        0,
+        -3
+      ],
+      "upperLeg.R": [
+        -30,
+        0,
+        3
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.42
+  }
+}

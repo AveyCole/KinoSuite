@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Squat",
+  "pose": {
+    "bones": {
+      "chest": [
+        10,
+        0,
+        0
+      ],
+      "foot.L": [
+        6,
+        0,
+        0
+      ],
+      "foot.R": [
+        6,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -16,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -16,
+        0,
+        0
+      ],
+      "head": [
+        -10,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        108,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        108,
+        0,
+        0
+      ],
+      "spine": [
+        20,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -58,
+        0,
+        -16
+      ],
+      "upperArm.R": [
+        -58,
+        0,
+        16
+      ],
+      "upperLeg.L": [
+        -98,
+        0,
+        -8
+      ],
+      "upperLeg.R": [
+        -98,
+        0,
+        8
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.4
+  }
+}

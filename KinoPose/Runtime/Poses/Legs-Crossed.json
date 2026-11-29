@@ -1,0 +1,33 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Legs \u2014 Crossed",
+  "pose": {
+    "bones": {
+      "lowerLeg.L": [
+        10,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        10,
+        0,
+        0
+      ],
+      "upperLeg.L": [
+        -6,
+        -14,
+        -8
+      ],
+      "upperLeg.R": [
+        -4,
+        14,
+        8
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "legs"
+  },
+  "scope": "legs"
+}

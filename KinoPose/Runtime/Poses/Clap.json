@@ -1,0 +1,41 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Clap",
+  "pose": {
+    "bones": {
+      "chest": [
+        2,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -78,
+        -20,
+        -10
+      ],
+      "foreArm.R": [
+        -78,
+        20,
+        10
+      ],
+      "head": [
+        4,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -58,
+        0,
+        -28
+      ],
+      "upperArm.R": [
+        -58,
+        0,
+        28
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

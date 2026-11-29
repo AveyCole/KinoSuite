@@ -1,0 +1,87 @@
+{
+  "app": "KinoPose",
+  "kind": "prop",
+  "name": "Plant-pot-big",
+  "parts": [
+    {
+      "color": "#a34a22",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "cylinder",
+      "size": [
+        0.3,
+        0.22,
+        0.45
+      ]
+    },
+    {
+      "color": "#3d7a44",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "rough": 0.8,
+      "shape": "sphere",
+      "size": [
+        0.32
+      ]
+    },
+    {
+      "color": "#4a8a52",
+      "metal": 0.0,
+      "pos": [
+        0.25,
+        0.6,
+        0.1
+      ],
+      "rough": 0.8,
+      "shape": "sphere",
+      "size": [
+        0.22
+      ]
+    },
+    {
+      "color": "#35683e",
+      "metal": 0.0,
+      "pos": [
+        -0.25,
+        0.62,
+        -0.08
+      ],
+      "rough": 0.8,
+      "shape": "sphere",
+      "size": [
+        0.22
+      ]
+    },
+    {
+      "color": "#5f4526",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.03,
+        0.4
+      ]
+    }
+  ],
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "rotationY": 0
+}

@@ -1,0 +1,23 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Head \u2014 Look up",
+  "pose": {
+    "bones": {
+      "head": [
+        -22,
+        0,
+        0
+      ],
+      "neck": [
+        -8,
+        0,
+        0
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "head"
+  },
+  "scope": "head"
+}

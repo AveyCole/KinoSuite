@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "color": "#ffc98a",
+  "distance": 5,
+  "intensity": 1.2,
+  "kind": "light",
+  "lightType": "point",
+  "name": "Lantern",
+  "position": [
+    0.6,
+    1.1,
+    0.6
+  ]
+}

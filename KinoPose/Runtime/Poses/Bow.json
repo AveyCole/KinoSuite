@@ -1,0 +1,61 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Bow",
+  "pose": {
+    "bones": {
+      "spine": [
+        38,
+        0,
+        0
+      ],
+      "chest": [
+        26,
+        0,
+        0
+      ],
+      "head": [
+        14,
+        0,
+        0
+      ],
+      "neck": [
+        8,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        16,
+        0,
+        -8
+      ],
+      "upperArm.R": [
+        16,
+        0,
+        8
+      ],
+      "foreArm.L": [
+        6,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        6,
+        0,
+        0
+      ],
+      "upperLeg.L": [
+        -4,
+        0,
+        0
+      ],
+      "upperLeg.R": [
+        -4,
+        0,
+        0
+      ]
+    },
+    "rootY": -0.03,
+    "rootRot": 0
+  }
+}

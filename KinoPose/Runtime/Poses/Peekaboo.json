@@ -1,0 +1,51 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Peekaboo",
+  "pose": {
+    "bones": {
+      "chest": [
+        4,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -108,
+        -18,
+        -10
+      ],
+      "foreArm.R": [
+        -108,
+        18,
+        10
+      ],
+      "hand.L": [
+        -30,
+        0,
+        12
+      ],
+      "hand.R": [
+        -30,
+        0,
+        -12
+      ],
+      "head": [
+        8,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -52,
+        0,
+        -24
+      ],
+      "upperArm.R": [
+        -52,
+        0,
+        24
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

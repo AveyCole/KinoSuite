@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#8a5a34",
+  "glow": 0,
+  "kind": "material",
+  "mat": "skin",
+  "metal": 5,
+  "name": "Bronze-skin",
+  "opacity": 100,
+  "rough": 50
+}

@@ -1,0 +1,43 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Arms \u2014 Jazz hands",
+  "pose": {
+    "bones": {
+      "foreArm.L": [
+        -20,
+        0,
+        -20
+      ],
+      "foreArm.R": [
+        -20,
+        0,
+        20
+      ],
+      "hand.L": [
+        -20,
+        0,
+        24
+      ],
+      "hand.R": [
+        -20,
+        0,
+        -24
+      ],
+      "upperArm.L": [
+        -30,
+        0,
+        -120
+      ],
+      "upperArm.R": [
+        -30,
+        0,
+        120
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "arms"
+  },
+  "scope": "arms"
+}

@@ -1,0 +1,23 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Head \u2014 Tilt",
+  "pose": {
+    "bones": {
+      "head": [
+        0,
+        0,
+        14
+      ],
+      "neck": [
+        0,
+        0,
+        8
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "head"
+  },
+  "scope": "head"
+}

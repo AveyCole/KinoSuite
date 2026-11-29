@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "base": "brute",
+  "kind": "figure",
+  "name": "Bram",
+  "outfit": {
+    "cHair": "#101012",
+    "cSkin": "#c98d64",
+    "cSkirt": "#4a5568",
+    "cTop": "#2f3a4a",
+    "cVest": "#1f2c3d"
+  },
+  "scale": 1.18
+}

@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Sit-side",
+  "pose": {
+    "bones": {
+      "chest": [
+        4,
+        4,
+        0
+      ],
+      "foot.L": [
+        -4,
+        0,
+        6
+      ],
+      "foot.R": [
+        -4,
+        0,
+        -6
+      ],
+      "foreArm.L": [
+        -34,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -18,
+        0,
+        0
+      ],
+      "head": [
+        2,
+        -8,
+        0
+      ],
+      "lowerLeg.L": [
+        88,
+        0,
+        10
+      ],
+      "lowerLeg.R": [
+        86,
+        0,
+        -8
+      ],
+      "spine": [
+        8,
+        6,
+        0
+      ],
+      "upperArm.L": [
+        -28,
+        0,
+        -12
+      ],
+      "upperArm.R": [
+        -20,
+        0,
+        16
+      ],
+      "upperLeg.L": [
+        -80,
+        -20,
+        -6
+      ],
+      "upperLeg.R": [
+        -84,
+        14,
+        6
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.47
+  }
+}

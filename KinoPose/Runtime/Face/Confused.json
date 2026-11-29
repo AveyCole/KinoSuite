@@ -1,0 +1,16 @@
+{
+  "app": "KinoPose",
+  "expression": {
+    "blink": 0,
+    "brows": 70,
+    "head": [
+      0,
+      0,
+      12
+    ],
+    "mouth": 15,
+    "smile": 10
+  },
+  "kind": "expression",
+  "name": "Confused"
+}

@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#c9a227",
+  "glow": 0,
+  "kind": "material",
+  "mat": "accent",
+  "metal": 90,
+  "name": "Gold-trim",
+  "opacity": 100,
+  "rough": 25
+}

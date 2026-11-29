@@ -1,0 +1,51 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Wave-both",
+  "pose": {
+    "bones": {
+      "chest": [
+        0,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -10,
+        0,
+        -18
+      ],
+      "foreArm.R": [
+        -10,
+        0,
+        18
+      ],
+      "hand.L": [
+        0,
+        0,
+        16
+      ],
+      "hand.R": [
+        0,
+        0,
+        -16
+      ],
+      "head": [
+        0,
+        0,
+        4
+      ],
+      "upperArm.L": [
+        -16,
+        0,
+        -148
+      ],
+      "upperArm.R": [
+        -16,
+        0,
+        148
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

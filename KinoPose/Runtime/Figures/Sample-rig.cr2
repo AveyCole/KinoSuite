@@ -1,0 +1,81 @@
+{
+version
+	{
+	number 6.0
+	}
+figure
+	{
+	name SampleGirl
+	actor hip
+		{
+		name hip
+		channels
+			{
+			channel
+				{
+				name hip:xRotate
+				initValue 0
+				value -6
+				}
+			channel
+				{
+				name hip:yRotate
+				initValue 0
+				value -10
+				}
+			}
+		}
+	actor abdomen
+		{
+		name abdomen
+		channels
+			{
+			channel
+				{
+				name abdomen:xRotate
+				initValue 0
+				value 8
+				}
+			}
+		}
+	actor head
+		{
+		name head
+		channels
+			{
+			channel
+				{
+				name head:xRotate
+				initValue 0
+				value -4
+				}
+			}
+		}
+	actor lThigh
+		{
+		name lThigh
+		channels
+			{
+			channel
+				{
+				name lThigh:xRotate
+				initValue 0
+				value -26
+				}
+			}
+		}
+	actor rThigh
+		{
+		name rThigh
+		channels
+			{
+			channel
+				{
+				name rThigh:xRotate
+				initValue 0
+				value 22
+				}
+			}
+		}
+	}
+}

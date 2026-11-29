@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "base": "robot",
+  "kind": "figure",
+  "name": "Bolt",
+  "outfit": {
+    "cHair": "#c9ccd4",
+    "cSkin": "#8a8f98",
+    "cSkirt": "#4a5568",
+    "cTop": "#5a6a8a",
+    "cVest": "#2c3442"
+  },
+  "scale": 1.1
+}

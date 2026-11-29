@@ -1,0 +1,43 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Arms \u2014 Carry tray",
+  "pose": {
+    "bones": {
+      "foreArm.L": [
+        -84,
+        -10,
+        -6
+      ],
+      "foreArm.R": [
+        -84,
+        10,
+        6
+      ],
+      "hand.L": [
+        -12,
+        0,
+        0
+      ],
+      "hand.R": [
+        -12,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -38,
+        0,
+        -20
+      ],
+      "upperArm.R": [
+        -38,
+        0,
+        20
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "arms"
+  },
+  "scope": "arms"
+}

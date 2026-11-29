@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Walk",
+  "pose": {
+    "bones": {
+      "upperLeg.L": [
+        -26,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        10,
+        0,
+        0
+      ],
+      "foot.L": [
+        8,
+        0,
+        0
+      ],
+      "upperLeg.R": [
+        22,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        30,
+        0,
+        0
+      ],
+      "foot.R": [
+        -12,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        20,
+        0,
+        -8
+      ],
+      "foreArm.L": [
+        -14,
+        0,
+        0
+      ],
+      "upperArm.R": [
+        -22,
+        0,
+        8
+      ],
+      "foreArm.R": [
+        -10,
+        0,
+        0
+      ],
+      "spine": [
+        3,
+        -5,
+        0
+      ],
+      "chest": [
+        0,
+        6,
+        0
+      ],
+      "head": [
+        2,
+        -4,
+        0
+      ]
+    },
+    "rootY": -0.015,
+    "rootRot": 0
+  }
+}

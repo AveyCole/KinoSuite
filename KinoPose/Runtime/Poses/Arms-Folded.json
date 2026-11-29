@@ -1,0 +1,33 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Arms \u2014 Folded",
+  "pose": {
+    "bones": {
+      "foreArm.L": [
+        -95,
+        -55,
+        -30
+      ],
+      "foreArm.R": [
+        -95,
+        55,
+        30
+      ],
+      "upperArm.L": [
+        -28,
+        -28,
+        -22
+      ],
+      "upperArm.R": [
+        -28,
+        28,
+        22
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "arms"
+  },
+  "scope": "arms"
+}

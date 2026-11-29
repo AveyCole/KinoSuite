@@ -1,0 +1,15 @@
+{
+  "app": "KinoPose",
+  "base": "girl",
+  "hairStyle": "long",
+  "kind": "figure",
+  "name": "Mira",
+  "outfit": {
+    "cHair": "#2b1a12",
+    "cSkin": "#f5cdb2",
+    "cSkirt": "#eed8f2",
+    "cTop": "#b96ab8",
+    "cVest": "#7a3a7a"
+  },
+  "scale": 0.96
+}

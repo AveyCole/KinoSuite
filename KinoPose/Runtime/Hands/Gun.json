@@ -1,0 +1,20 @@
+{
+  "app": "KinoPose",
+  "hand": {
+    "fingers": [
+      90,
+      0,
+      90,
+      90,
+      90
+    ],
+    "fore": 0,
+    "hand": [
+      0,
+      0,
+      -15
+    ]
+  },
+  "kind": "hand",
+  "name": "Gun"
+}

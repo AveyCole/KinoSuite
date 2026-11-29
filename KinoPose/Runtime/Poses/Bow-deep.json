@@ -1,0 +1,61 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Bow-deep",
+  "pose": {
+    "bones": {
+      "chest": [
+        34,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        8,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        8,
+        0,
+        0
+      ],
+      "head": [
+        20,
+        0,
+        0
+      ],
+      "neck": [
+        10,
+        0,
+        0
+      ],
+      "spine": [
+        52,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        22,
+        0,
+        -10
+      ],
+      "upperArm.R": [
+        22,
+        0,
+        10
+      ],
+      "upperLeg.L": [
+        -6,
+        0,
+        0
+      ],
+      "upperLeg.R": [
+        -6,
+        0,
+        0
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.05
+  }
+}

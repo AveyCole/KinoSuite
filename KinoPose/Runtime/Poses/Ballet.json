@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Ballet",
+  "pose": {
+    "bones": {
+      "chest": [
+        -3,
+        0,
+        0
+      ],
+      "foot.L": [
+        -28,
+        0,
+        0
+      ],
+      "foot.R": [
+        -28,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -6,
+        0,
+        -14
+      ],
+      "foreArm.R": [
+        -6,
+        0,
+        14
+      ],
+      "head": [
+        -6,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        4,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        4,
+        0,
+        0
+      ],
+      "spine": [
+        -2,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -14,
+        0,
+        -142
+      ],
+      "upperArm.R": [
+        -14,
+        0,
+        142
+      ],
+      "upperLeg.L": [
+        0,
+        0,
+        -5
+      ],
+      "upperLeg.R": [
+        0,
+        0,
+        5
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0.02
+  }
+}

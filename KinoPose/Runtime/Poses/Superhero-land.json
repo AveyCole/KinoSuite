@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Superhero-land",
+  "pose": {
+    "bones": {
+      "chest": [
+        8,
+        0,
+        0
+      ],
+      "foot.L": [
+        28,
+        0,
+        0
+      ],
+      "foot.R": [
+        48,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -40,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -88,
+        0,
+        14
+      ],
+      "head": [
+        -6,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        118,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        88,
+        0,
+        0
+      ],
+      "spine": [
+        12,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -30,
+        0,
+        -24
+      ],
+      "upperArm.R": [
+        -8,
+        0,
+        26
+      ],
+      "upperLeg.L": [
+        -96,
+        0,
+        -6
+      ],
+      "upperLeg.R": [
+        -34,
+        0,
+        6
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.4
+  }
+}

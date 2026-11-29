@@ -1,0 +1,61 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Yawn-stretch",
+  "pose": {
+    "bones": {
+      "chest": [
+        -6,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -14,
+        0,
+        -10
+      ],
+      "foreArm.R": [
+        -14,
+        0,
+        10
+      ],
+      "head": [
+        14,
+        0,
+        0
+      ],
+      "neck": [
+        8,
+        0,
+        0
+      ],
+      "spine": [
+        -8,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -24,
+        0,
+        -148
+      ],
+      "upperArm.R": [
+        -24,
+        0,
+        148
+      ],
+      "upperLeg.L": [
+        -6,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        6,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

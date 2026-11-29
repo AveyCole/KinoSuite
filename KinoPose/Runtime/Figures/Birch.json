@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "base": "mannequin",
+  "kind": "figure",
+  "name": "Birch",
+  "outfit": {
+    "cHair": "#d8c8a8",
+    "cSkin": "#d8c8a8",
+    "cSkirt": "#d8c8a8",
+    "cTop": "#d8c8a8",
+    "cVest": "#b8a888"
+  },
+  "scale": 0.94
+}

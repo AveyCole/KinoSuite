@@ -1,0 +1,16 @@
+{
+  "app": "KinoPose",
+  "expression": {
+    "blink": 60,
+    "brows": 0,
+    "head": [
+      12,
+      0,
+      0
+    ],
+    "mouth": 95,
+    "smile": 0
+  },
+  "kind": "expression",
+  "name": "Yawn"
+}

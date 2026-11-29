@@ -1,0 +1,27 @@
+HOW TO RUN — no build step, no install
+=======================================
+1. Unzip this folder anywhere on your PC.
+2. Double-click KinoSheet.exe.
+3. That's it.
+
+What your PC needs:
+- .NET Framework 4.7.2 or newer — Windows 10 and 11 ship .NET
+  Framework 4.8 built in, so nothing to install. (.NET Framework
+  is the one thing still borrowed from Windows.)
+- Microsoft Edge WebView2 Runtime — BUNDLED in this folder, in
+  webview2-runtime\ (Fixed Version 158.0.4370.45). You do not need
+  Edge or a separate WebView2 install. If you delete
+  webview2-runtime\, the app falls back to the WebView2 Runtime
+  already on your PC (Windows 11 and most Windows 10 PCs have it);
+  only if neither exists will it ask you to install it from
+  https://developer.microsoft.com/microsoft-edge/webview2/
+
+Your files go in Documents\KinoSheet\ (see INTEGRATION.md).
+
+Unsigned app: Windows SmartScreen will warn on first launch
+(the exe is not code-signed). Click 'More info' then 'Run anyway'.
+
+Co-editing on your local network: the exe starts the bundled
+Node relay (lan-relay.mjs) for you — Node.js must be installed.
+Open Tools -> Co-editing (LAN) in the app; the relay URL is
+already filled in. Same-machine tabs need no relay.

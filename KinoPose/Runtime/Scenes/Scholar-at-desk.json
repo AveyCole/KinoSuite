@@ -1,0 +1,174 @@
+{
+  "app": "KinoPose",
+  "camera": {
+    "dist": 3.0,
+    "phi": 1.5,
+    "theta": 0.6,
+    "tx": 0,
+    "ty": 0.9,
+    "tz": 0
+  },
+  "cloth": {
+    "dir": 40,
+    "grav": 60,
+    "on": false,
+    "stiff": 45,
+    "wind": 35
+  },
+  "duration": 4,
+  "faceBones": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "faceShape": {
+    "fBrowThick": 100,
+    "fCheek": 45,
+    "fChin": 0,
+    "fEyeGap": 100,
+    "fEyeSize": 100,
+    "fMouthW": 100,
+    "fNose": 100
+  },
+  "figure": "girl",
+  "fingers": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "focal": 42,
+  "hairState": {
+    "color": "#6e3f1f",
+    "length": 100,
+    "shine": 25,
+    "style": "long",
+    "sway": false,
+    "thick": 100
+  },
+  "keyInt": 1.0,
+  "keys": [],
+  "kind": "scene",
+  "lightPreset": "Moonlight",
+  "materials": {},
+  "morphSliders": {
+    "mBlink": 0,
+    "mBrows": 0,
+    "mBuild": 100,
+    "mHair": 100,
+    "mHead": 100,
+    "mHeight": 100,
+    "mMouth": 0,
+    "mSmile": 15
+  },
+  "pose": {
+    "bones": {
+      "chest": [
+        10,
+        0,
+        0
+      ],
+      "foot.L": [
+        -4,
+        0,
+        0
+      ],
+      "foot.R": [
+        -4,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -30,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -118,
+        0,
+        -14
+      ],
+      "head": [
+        22,
+        8,
+        4
+      ],
+      "lowerLeg.L": [
+        84,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        84,
+        0,
+        0
+      ],
+      "spine": [
+        14,
+        6,
+        0
+      ],
+      "upperArm.L": [
+        -38,
+        0,
+        -12
+      ],
+      "upperArm.R": [
+        -52,
+        -18,
+        16
+      ],
+      "upperLeg.L": [
+        -86,
+        0,
+        -3
+      ],
+      "upperLeg.R": [
+        -86,
+        0,
+        3
+      ]
+    },
+    "morphs": {
+      "blink": 0,
+      "brows": 0,
+      "mouth": 0,
+      "smile": 15
+    },
+    "rootRot": 0,
+    "rootY": 0
+  },
+  "props": [
+    "Desk",
+    "Bookshelf",
+    "Lamp-post"
+  ],
+  "renderSize": "1280",
+  "rimInt": 0.6,
+  "second": {
+    "on": false,
+    "pose": "Stand",
+    "rot": 0,
+    "type": "girl",
+    "x": 0.8
+  },
+  "shadows": true,
+  "style": "textured",
+  "talkKeys": [],
+  "talkText": "",
+  "toes": [
+    0,
+    0
+  ],
+  "version": 3,
+  "wardrobe": {
+    "cHair": "#2b2b30",
+    "cSkin": "#f0c09a",
+    "cSkirt": "#8fa3bd",
+    "cTop": "#2e4057",
+    "cVest": "#1f2c3d"
+  }
+}

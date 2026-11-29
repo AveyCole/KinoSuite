@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "bg": "#23262b",
+  "exp": 1.0,
+  "fill": 0.8,
+  "hemi": 1.0,
+  "key": 0.9,
+  "kind": "lightPreset",
+  "name": "Overcast",
+  "rim": 0.2
+}

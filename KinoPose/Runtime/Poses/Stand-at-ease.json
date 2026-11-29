@@ -1,0 +1,51 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Stand-at-ease",
+  "pose": {
+    "bones": {
+      "foreArm.L": [
+        -10,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -10,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "spine": [
+        -2,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        4,
+        0,
+        -12
+      ],
+      "upperArm.R": [
+        4,
+        0,
+        12
+      ],
+      "upperLeg.L": [
+        0,
+        0,
+        -8
+      ],
+      "upperLeg.R": [
+        0,
+        0,
+        8
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

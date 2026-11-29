@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "bg": "#2a2430",
+  "exp": 1.0,
+  "fill": 0.35,
+  "hemi": 0.5,
+  "key": 0.8,
+  "kind": "lightPreset",
+  "name": "Dawn",
+  "rim": 0.5
+}

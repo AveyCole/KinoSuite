@@ -1,0 +1,13 @@
+{
+  "app": "KinoPose",
+  "kind": "hand",
+  "name": "Thumbs up",
+  "hand": {
+    "hand": [
+      0,
+      30,
+      -35
+    ],
+    "fore": -6
+  }
+}

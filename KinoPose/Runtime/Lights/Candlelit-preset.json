@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "bg": "#1c1410",
+  "exp": 0.95,
+  "fill": 0.2,
+  "hemi": 0.3,
+  "key": 0.6,
+  "kind": "lightPreset",
+  "name": "Candlelit",
+  "rim": 0.3
+}

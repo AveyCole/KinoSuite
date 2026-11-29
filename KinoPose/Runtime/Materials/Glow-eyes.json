@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#7ad7ff",
+  "glow": 70,
+  "kind": "material",
+  "mat": "accent",
+  "metal": 0,
+  "name": "Glow-eyes",
+  "opacity": 100,
+  "rough": 20
+}

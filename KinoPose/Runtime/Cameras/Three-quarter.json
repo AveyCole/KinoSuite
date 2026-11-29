@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 2.8,
+  "focal": 45,
+  "kind": "camera",
+  "name": "Three-quarter",
+  "phi": 1.5,
+  "theta": 0.7,
+  "ty": 1.0
+}

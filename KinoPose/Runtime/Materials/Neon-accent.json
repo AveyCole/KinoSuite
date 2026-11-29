@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#ff4a9a",
+  "glow": 40,
+  "kind": "material",
+  "mat": "accent",
+  "metal": 10,
+  "name": "Neon-accent",
+  "opacity": 100,
+  "rough": 30
+}

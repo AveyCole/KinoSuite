@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 1.8,
+  "focal": 55,
+  "kind": "camera",
+  "name": "Over-shoulder",
+  "phi": 1.5,
+  "theta": -0.5,
+  "ty": 1.2
+}

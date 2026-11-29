@@ -1,0 +1,13 @@
+{
+  "app": "KinoPose",
+  "color": "#9ab8ff",
+  "intensity": 0.6,
+  "kind": "light",
+  "lightType": "directional",
+  "name": "Cool-moon",
+  "position": [
+    1.5,
+    2.5,
+    -1.5
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "app": "KinoPose",
+  "hand": {
+    "fingers": [
+      80,
+      0,
+      30,
+      80,
+      80
+    ],
+    "fore": 0,
+    "hand": [
+      -20,
+      0,
+      5
+    ]
+  },
+  "kind": "hand",
+  "name": "Fingers-crossed"
+}

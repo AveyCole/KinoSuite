@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Arctic-night",
+  "outfit": {
+    "cHair": "#c8ccd4",
+    "cSkin": "#f2c49b",
+    "cSkirt": "#ffffff",
+    "cTop": "#dfe8f2",
+    "cVest": "#5a7a9a"
+  }
+}

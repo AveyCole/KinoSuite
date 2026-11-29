@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Forest-night",
+  "outfit": {
+    "cHair": "#101012",
+    "cSkin": "#d9a075",
+    "cSkirt": "#7a9a7a",
+    "cTop": "#2c4a2e",
+    "cVest": "#16241a"
+  }
+}

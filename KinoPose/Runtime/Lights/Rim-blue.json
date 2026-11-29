@@ -1,0 +1,13 @@
+{
+  "app": "KinoPose",
+  "color": "#6a8aff",
+  "intensity": 0.9,
+  "kind": "light",
+  "lightType": "directional",
+  "name": "Rim-blue",
+  "position": [
+    -2.0,
+    2.0,
+    -2.0
+  ]
+}

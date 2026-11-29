@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "color": "#ffffff",
+  "distance": 10,
+  "intensity": 2.2,
+  "kind": "light",
+  "lightType": "spot",
+  "name": "Stage-spot",
+  "position": [
+    0.0,
+    3.0,
+    2.0
+  ]
+}

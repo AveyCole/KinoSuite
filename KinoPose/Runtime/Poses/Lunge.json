@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Lunge",
+  "pose": {
+    "bones": {
+      "chest": [
+        4,
+        0,
+        0
+      ],
+      "foot.L": [
+        -10,
+        0,
+        0
+      ],
+      "foot.R": [
+        8,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -20,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -20,
+        0,
+        0
+      ],
+      "head": [
+        -4,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        62,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        18,
+        0,
+        0
+      ],
+      "spine": [
+        8,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        14,
+        0,
+        -12
+      ],
+      "upperArm.R": [
+        14,
+        0,
+        12
+      ],
+      "upperLeg.L": [
+        -68,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        28,
+        0,
+        5
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.16
+  }
+}

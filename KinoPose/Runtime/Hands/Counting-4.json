@@ -1,0 +1,20 @@
+{
+  "app": "KinoPose",
+  "hand": {
+    "fingers": [
+      90,
+      0,
+      0,
+      0,
+      90
+    ],
+    "fore": 0,
+    "hand": [
+      0,
+      0,
+      0
+    ]
+  },
+  "kind": "hand",
+  "name": "Counting-4"
+}

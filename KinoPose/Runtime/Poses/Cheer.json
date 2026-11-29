@@ -1,0 +1,66 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Cheer",
+  "pose": {
+    "bones": {
+      "chest": [
+        -6,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -10,
+        0,
+        -12
+      ],
+      "foreArm.R": [
+        -10,
+        0,
+        12
+      ],
+      "head": [
+        -8,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        14,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        14,
+        0,
+        0
+      ],
+      "spine": [
+        -4,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -18,
+        0,
+        -150
+      ],
+      "upperArm.R": [
+        -18,
+        0,
+        150
+      ],
+      "upperLeg.L": [
+        -8,
+        0,
+        -6
+      ],
+      "upperLeg.R": [
+        8,
+        0,
+        6
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0.03
+  }
+}

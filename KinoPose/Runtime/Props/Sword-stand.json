@@ -1,0 +1,77 @@
+{
+  "app": "KinoPose",
+  "kind": "prop",
+  "name": "Sword-stand",
+  "parts": [
+    {
+      "color": "#4a3220",
+      "metal": 0.0,
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.5,
+        0.08,
+        0.3
+      ]
+    },
+    {
+      "color": "#4a3220",
+      "metal": 0.0,
+      "pos": [
+        -0.18,
+        0.5,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.06,
+        0.9,
+        0.06
+      ]
+    },
+    {
+      "color": "#4a3220",
+      "metal": 0.0,
+      "pos": [
+        0.18,
+        0.5,
+        0
+      ],
+      "rough": 0.7,
+      "shape": "box",
+      "size": [
+        0.06,
+        0.9,
+        0.06
+      ]
+    },
+    {
+      "color": "#c9ccd4",
+      "metal": 0.9,
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "rough": 0.3,
+      "shape": "box",
+      "size": [
+        0.5,
+        0.05,
+        0.05
+      ]
+    }
+  ],
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "rotationY": 0
+}

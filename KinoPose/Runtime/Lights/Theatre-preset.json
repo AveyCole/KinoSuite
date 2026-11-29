@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "bg": "#100e14",
+  "exp": 0.95,
+  "fill": 0.1,
+  "hemi": 0.2,
+  "key": 0.5,
+  "kind": "lightPreset",
+  "name": "Theatre",
+  "rim": 1.4
+}

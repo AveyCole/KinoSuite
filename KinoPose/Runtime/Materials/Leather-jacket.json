@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#4a2a1a",
+  "glow": 0,
+  "kind": "material",
+  "mat": "vest",
+  "metal": 10,
+  "name": "Leather-jacket",
+  "opacity": 100,
+  "rough": 55
+}

@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "color": "#cfe0ff",
+  "distance": 9,
+  "intensity": 1.6,
+  "kind": "light",
+  "lightType": "spot",
+  "name": "Window-light",
+  "position": [
+    -2.2,
+    2.0,
+    1.0
+  ]
+}

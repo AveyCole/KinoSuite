@@ -1,0 +1,16 @@
+{
+  "app": "KinoPose",
+  "expression": {
+    "blink": 0,
+    "brows": 20,
+    "head": [
+      0,
+      0,
+      10
+    ],
+    "mouth": 40,
+    "smile": 60
+  },
+  "kind": "expression",
+  "name": "Cheeky-tongue"
+}

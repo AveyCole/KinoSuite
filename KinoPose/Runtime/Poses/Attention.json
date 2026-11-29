@@ -1,0 +1,51 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Attention",
+  "pose": {
+    "bones": {
+      "chest": [
+        -2,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -4,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -4,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        0,
+        0,
+        -6
+      ],
+      "upperArm.R": [
+        0,
+        0,
+        6
+      ],
+      "upperLeg.L": [
+        0,
+        0,
+        -2
+      ],
+      "upperLeg.R": [
+        0,
+        0,
+        2
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "color": "#ff4a9a",
+  "distance": 5,
+  "intensity": 1.3,
+  "kind": "light",
+  "lightType": "point",
+  "name": "Neon-pink",
+  "position": [
+    -0.8,
+    1.6,
+    0.8
+  ]
+}

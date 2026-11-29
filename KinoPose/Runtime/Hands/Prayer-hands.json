@@ -1,0 +1,20 @@
+{
+  "app": "KinoPose",
+  "hand": {
+    "fingers": [
+      95,
+      10,
+      10,
+      10,
+      10
+    ],
+    "fore": -6,
+    "hand": [
+      -20,
+      0,
+      0
+    ]
+  },
+  "kind": "hand",
+  "name": "Prayer-hands"
+}

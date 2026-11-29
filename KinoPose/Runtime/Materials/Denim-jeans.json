@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#3d5a80",
+  "glow": 0,
+  "kind": "material",
+  "mat": "top",
+  "metal": 0,
+  "name": "Denim-jeans",
+  "opacity": 100,
+  "rough": 85
+}

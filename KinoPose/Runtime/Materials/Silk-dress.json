@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#e8a2b4",
+  "glow": 0,
+  "kind": "material",
+  "mat": "skirt",
+  "metal": 5,
+  "name": "Silk-dress",
+  "opacity": 100,
+  "rough": 25
+}

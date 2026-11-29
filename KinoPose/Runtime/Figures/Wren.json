@@ -1,0 +1,15 @@
+{
+  "app": "KinoPose",
+  "base": "child",
+  "hairStyle": "bob",
+  "kind": "figure",
+  "name": "Wren",
+  "outfit": {
+    "cHair": "#3a2a18",
+    "cSkin": "#e8b48c",
+    "cSkirt": "#cfe0c0",
+    "cTop": "#5f9a7d",
+    "cVest": "#3d5a3a"
+  },
+  "scale": 0.82
+}

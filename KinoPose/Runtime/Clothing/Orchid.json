@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Orchid",
+  "outfit": {
+    "cHair": "#2b1a2e",
+    "cSkin": "#f0c09a",
+    "cSkirt": "#eed8f2",
+    "cTop": "#b96ab8",
+    "cVest": "#7a3a7a"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Propose",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        26,
+        0,
+        0
+      ],
+      "foot.R": [
+        52,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -30,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -72,
+        0,
+        12
+      ],
+      "hand.R": [
+        -16,
+        0,
+        0
+      ],
+      "head": [
+        -4,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        120,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        92,
+        0,
+        0
+      ],
+      "spine": [
+        4,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -12,
+        0,
+        -18
+      ],
+      "upperArm.R": [
+        -48,
+        0,
+        20
+      ],
+      "upperLeg.L": [
+        -92,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        -28,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.42
+  }
+}

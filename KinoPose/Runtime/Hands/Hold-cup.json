@@ -1,0 +1,20 @@
+{
+  "app": "KinoPose",
+  "hand": {
+    "fingers": [
+      55,
+      55,
+      55,
+      55,
+      55
+    ],
+    "fore": -10,
+    "hand": [
+      -45,
+      0,
+      5
+    ]
+  },
+  "kind": "hand",
+  "name": "Hold-cup"
+}

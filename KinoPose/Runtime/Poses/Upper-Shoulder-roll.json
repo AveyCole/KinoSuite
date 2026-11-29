@@ -1,0 +1,28 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Upper \u2014 Shoulder roll",
+  "pose": {
+    "bones": {
+      "chest": [
+        2,
+        0,
+        -5
+      ],
+      "head": [
+        0,
+        0,
+        6
+      ],
+      "spine": [
+        4,
+        0,
+        -6
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "upper"
+  },
+  "scope": "upper"
+}

@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Sage",
+  "outfit": {
+    "cHair": "#4a3220",
+    "cSkin": "#f0c09a",
+    "cSkirt": "#eef2e4",
+    "cTop": "#a8b89a",
+    "cVest": "#5f7a52"
+  }
+}

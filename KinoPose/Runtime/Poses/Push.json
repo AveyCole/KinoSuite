@@ -1,0 +1,66 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Push",
+  "pose": {
+    "bones": {
+      "chest": [
+        6,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -8,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -8,
+        0,
+        0
+      ],
+      "head": [
+        -6,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        24,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        10,
+        0,
+        0
+      ],
+      "spine": [
+        10,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -84,
+        0,
+        -8
+      ],
+      "upperArm.R": [
+        -84,
+        0,
+        8
+      ],
+      "upperLeg.L": [
+        -28,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        16,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.06
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Salute",
+  "pose": {
+    "bones": {
+      "chest": [
+        0,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -10,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -118,
+        0,
+        18
+      ],
+      "hand.R": [
+        -8,
+        0,
+        0
+      ],
+      "head": [
+        2,
+        -6,
+        0
+      ],
+      "upperArm.L": [
+        0,
+        0,
+        -10
+      ],
+      "upperArm.R": [
+        -16,
+        0,
+        128
+      ],
+      "upperLeg.L": [
+        0,
+        0,
+        -3
+      ],
+      "upperLeg.R": [
+        0,
+        0,
+        3
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0
+  }
+}

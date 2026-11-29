@@ -1,0 +1,33 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Upper \u2014 Lean back",
+  "pose": {
+    "bones": {
+      "chest": [
+        -10,
+        0,
+        0
+      ],
+      "head": [
+        -12,
+        0,
+        0
+      ],
+      "neck": [
+        -6,
+        0,
+        0
+      ],
+      "spine": [
+        -14,
+        0,
+        0
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "upper"
+  },
+  "scope": "upper"
+}

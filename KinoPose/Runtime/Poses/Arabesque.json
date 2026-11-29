@@ -1,0 +1,76 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Arabesque",
+  "pose": {
+    "bones": {
+      "chest": [
+        8,
+        0,
+        0
+      ],
+      "foot.L": [
+        -20,
+        0,
+        0
+      ],
+      "foot.R": [
+        22,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -10,
+        0,
+        0
+      ],
+      "foreArm.R": [
+        -10,
+        0,
+        0
+      ],
+      "head": [
+        -8,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        6,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        10,
+        0,
+        0
+      ],
+      "spine": [
+        16,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -40,
+        0,
+        -60
+      ],
+      "upperArm.R": [
+        -40,
+        0,
+        60
+      ],
+      "upperLeg.L": [
+        -6,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        24,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.02
+  }
+}

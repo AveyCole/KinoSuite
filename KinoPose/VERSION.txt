@@ -1,0 +1,23 @@
+KinoPose standalone (Windows, portable folder)
+Web app source: ts-spaces/kinopose/index.html
+Web app SHA-256: bf422610ef360080e9e86f6efafaaaa26650223dd64ba58e1ee0f73f233313fd
+Built: 2026-11-28, from the current web app (see README).
+Fixes included vs the previous standalone:
+ - Import outside character meshes (Poser .cr2/.pz3/.pp2, OBJ, FBX,
+   DAE, GLB/glTF, DAZ, STL, 3DS, PLY, X3D, USD, Runtime.zip)
+   + Sketchfab Download API search (paste your own token)
+ - Texture/colour import fix (Sora + Jack render coloured)
+ - Head/torso pivots derived from each model's geometry
+ - Timeline controls pinned, K = Add keyframe, arrow-key stepping
+ - Joint selection: bigger hit discs, body-part click, bone list,
+   Tab/Shift+Tab cycling
+ - Pan camera mode + right-drag pan
+ - Feet/toe-split fix (no fake Toe bones on solid shoes/gloves)
+ - Poser-style joint limits with limit toast
+ - Smooth arm skinning (no rigid-weight shoulder tearing)
+Host: WinForms + WebView2, .NET Framework 4.7.2, Mono-compiled.
+WebView2 Fixed Version 158.0.4370.45 bundled in webview2-runtime/
+ — no Edge/WebView2 install needed on the PC. .NET Framework
+ 4.7.2+ is still borrowed from Windows (built into Win 10/11).
+Exe is UNSIGNED — expect a Windows SmartScreen prompt.
+Launch on real Windows has NOT been verified.

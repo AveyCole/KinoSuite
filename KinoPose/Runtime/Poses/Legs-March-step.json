@@ -1,0 +1,28 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Legs \u2014 March step",
+  "pose": {
+    "bones": {
+      "foot.L": [
+        10,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        70,
+        0,
+        0
+      ],
+      "upperLeg.L": [
+        -58,
+        0,
+        -4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "legs"
+  },
+  "scope": "legs"
+}

@@ -1,0 +1,33 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Lower \u2014 Wide stance",
+  "pose": {
+    "bones": {
+      "lowerLeg.L": [
+        4,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        4,
+        0,
+        0
+      ],
+      "upperLeg.L": [
+        0,
+        0,
+        -18
+      ],
+      "upperLeg.R": [
+        0,
+        0,
+        18
+      ]
+    },
+    "rootRot": 0,
+    "rootY": 0,
+    "scope": "lower"
+  },
+  "scope": "lower"
+}

@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "color": "#ffca7a",
+  "distance": 6,
+  "intensity": 1.1,
+  "kind": "light",
+  "lightType": "point",
+  "name": "Warm-bulb",
+  "position": [
+    0.0,
+    2.2,
+    0.0
+  ]
+}

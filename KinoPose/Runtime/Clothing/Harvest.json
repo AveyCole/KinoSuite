@@ -1,0 +1,12 @@
+{
+  "app": "KinoPose",
+  "kind": "outfit",
+  "name": "Harvest",
+  "outfit": {
+    "cHair": "#4a3220",
+    "cSkin": "#eec39e",
+    "cSkirt": "#f2e2b8",
+    "cTop": "#c98a2a",
+    "cVest": "#8a5a1a"
+  }
+}

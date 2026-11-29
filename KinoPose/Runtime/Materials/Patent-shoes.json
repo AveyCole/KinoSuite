@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#17181c",
+  "glow": 0,
+  "kind": "material",
+  "mat": "shoe",
+  "metal": 20,
+  "name": "Patent-shoes",
+  "opacity": 100,
+  "rough": 12
+}

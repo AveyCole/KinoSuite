@@ -1,0 +1,14 @@
+{
+  "app": "KinoPose",
+  "color": "#ffd9a0",
+  "distance": 7,
+  "intensity": 1.0,
+  "kind": "light",
+  "lightType": "point",
+  "name": "Streetlamp",
+  "position": [
+    1.8,
+    2.4,
+    -1.2
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "app": "KinoPose",
+  "kind": "pose",
+  "name": "Carry-box",
+  "pose": {
+    "bones": {
+      "chest": [
+        4,
+        0,
+        0
+      ],
+      "foreArm.L": [
+        -92,
+        -16,
+        -8
+      ],
+      "foreArm.R": [
+        -92,
+        16,
+        8
+      ],
+      "head": [
+        2,
+        0,
+        0
+      ],
+      "lowerLeg.L": [
+        14,
+        0,
+        0
+      ],
+      "lowerLeg.R": [
+        12,
+        0,
+        0
+      ],
+      "spine": [
+        6,
+        0,
+        0
+      ],
+      "upperArm.L": [
+        -52,
+        0,
+        -16
+      ],
+      "upperArm.R": [
+        -52,
+        0,
+        16
+      ],
+      "upperLeg.L": [
+        -10,
+        0,
+        -4
+      ],
+      "upperLeg.R": [
+        8,
+        0,
+        4
+      ]
+    },
+    "rootRot": 0,
+    "rootY": -0.02
+  }
+}

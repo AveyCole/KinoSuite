@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 3.0,
+  "focal": 35,
+  "kind": "camera",
+  "name": "Top-down",
+  "phi": 0.25,
+  "theta": 0.0,
+  "ty": 0.9
+}

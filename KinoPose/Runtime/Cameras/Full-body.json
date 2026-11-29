@@ -1,0 +1,10 @@
+{
+  "app": "KinoPose",
+  "dist": 3.4,
+  "focal": 42,
+  "kind": "camera",
+  "name": "Full-body",
+  "phi": 1.57,
+  "theta": 0.0,
+  "ty": 0.95
+}

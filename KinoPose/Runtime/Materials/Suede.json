@@ -1,0 +1,11 @@
+{
+  "app": "KinoPose",
+  "color": "#8a6a42",
+  "glow": 0,
+  "kind": "material",
+  "mat": "top",
+  "metal": 0,
+  "name": "Suede",
+  "opacity": 100,
+  "rough": 92
+}
