@@ -11,7 +11,6 @@
 | **`Kd`** | **KinoDraw** | Vector & Graphics | Precision Bezier vector illustration, artboards, typography, image trace & SVG |
 | **`Kw`** | **KinoWave** | Audio & Mastering | 32-bit float multitrack audio studio, 46+ DSP FX, spectrogram, MIDI & VST3/VST2 host |
 | **`Kf`** | **KinoFill** | PDF & Documents | PDF editing, interactive form filling, e-signatures, OCR, redaction & merging |
-| **`Kp`** | **KinoPixel v3.0** | Retro Games (GB/GBC/GBA) | Universal GB/GBC/GBA studio — `16×16` to `64×64` metasprites, **Pro Pixel Art tools** (Dither, Luminance Shade, Auto-Outline, PNG Sprite Sheet/Portrait Importer w/ 15-color BGR555 quantization), up to 128 maps, **Visual Wiring + 9-Slice GBA UI/Menu Designer + KinoScript Native ARM7TDMI Compiler** (full 128-OAM, 3-BG, 9-slice windows, segmented gauges, hardware fades/flashes, 240 KB RAM custom engine for any genre), 5-voice audio (PSG Ch1-4 + Direct Sound DMA + **Sequence Genie**), SRAM saves, playable `.gba`/`.gb`/`.gbc` ROMs & full `devkitARM` C export |
 
 ## Prebuilt Windows Downloads (No Python Required)
 
@@ -23,8 +22,6 @@ Download ready-to-run standalone Windows `.exe` executables directly from [**Git
 - **`KinoDraw.exe`** — Vector Illustration Studio
 - **`KinoWave.exe`** — Multitrack Audio & VST3/VST2 Studio
 - **`KinoFill.exe`** — PDF Editor & Form Studio
-- **`KinoPixel.exe`** — Universal GB/GBC/GBA Game Studio v3.0 with Sequence Genie & Zero-Toolchain `.gba` ROM Compiler
-- **Showcase Playable `.gba` ROMs** — `starbit_quest.gba` (Platformer), `bsl_fusion.gba` (3-Room Sci-Fi Exploration), `legacy_rpg.gba` (Top-Down Action-RPG), `omega_wing.gba` (8-Way Space Action), `advance_ops.gba` (Tactical Grid)
 
 ## Quick Start (From Source)
 
@@ -43,7 +40,6 @@ python KinoShop/main.py
 python KinoDraw/main.py
 python KinoWave/main.py
 python KinoFill/main.py
-python KinoPixel/main.py
 ```
 
 ### Build KinoCut for Windows
@@ -58,14 +54,12 @@ Each app (and the Hub itself) includes a lightweight `.NET` launcher builder (`b
 
 ```powershell
 .\build_launcher.ps1
-.\KinoPixel\build_launcher.ps1
 ```
 
 ## Verification Tests
 
 ```powershell
 python tests/test_kinosuite.py
-python KinoPixel/tests/test_kinopixel.py
 ```
 
 ## Phone transfers with KinoPortal
@@ -77,9 +71,9 @@ the phone's pairing link into the Windows receiver.
 
 Browse the shared folder or select **Phone queue**. Select files and click
 **Open in KinoSuite**. If several apps can use a file, choose the destination.
-Photos can become editable images, vector tracing references, or game sprites.
+Photos can become editable images or vector tracing references.
 Videos and audio can go to KinoCut's media library, audio and MIDI to KinoWave,
-PDFs to KinoFill, and native game projects to KinoPixel.
+and PDFs to KinoFill.
 
 **Pull files…** on the phone queue saves to **Portal Inbox**, which the Hub can
 open. Downloads are acknowledged after the file is saved, and reconnecting

@@ -26,6 +26,6 @@ webview2-runtime/
 .kinofill_data/
 .kinopixel_config/
 
-# Keep KinoPixel starter playable ROM & project
-!KinoPixel/examples/*.gba
-!KinoPixel/examples/*.kpx
+# Apps kept local only (not published in this repo)
+KinoPixel/
+KinoBlend/
