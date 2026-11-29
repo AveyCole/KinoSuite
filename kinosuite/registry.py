@@ -136,6 +136,33 @@ BUILTIN_APP_SPECS: List[Dict[str, Any]] = [
     },
 ]
 
+# WebView2-hosted apps: each ships as <Name>/<Name>.exe with its app/ folder and
+# bundled webview2-runtime/ beside it.
+_WEB_APPS = [
+    ("kinopose", "KinoPose", "Ko", "Pose figures and build character scenes", "Character & Pose", "#88E4CC", "#152D2B", []),
+    ("kinocomic", "KinoComic", "Co", "Comic creation", "Creative apps", "#FFB76C", "#202027", []),
+    ("kinodoc", "KinoDoc", "Do", "Document editing", "Creative apps", "#83BAFF", "#202027", []),
+    ("kinomotion", "KinoMotion", "Mo", "Animation and motion design", "Creative apps", "#E894DF", "#202027", []),
+    ("kinosheet", "KinoSheet", "Sh", "Spreadsheets", "Creative apps", "#86DFB0", "#202027", []),
+    ("kinopoint", "KinoPoint", "Pt", "Presentations and slides", "Creative apps", "#F59E70", "#202027", ["--no-lan"]),
+]
+for _id, _name, _mono, _tag, _cat, _accent, _bg, _args in _WEB_APPS:
+    BUILTIN_APP_SPECS.append({
+        "app_id": _id,
+        "name": _name,
+        "monogram": _mono,
+        "tagline": _tag,
+        "category": _cat,
+        "accent": _accent,
+        "bg_hex": _bg,
+        "exe_candidates": [os.path.join(_name, _name + ".exe")],
+        "folder_rel": _name,
+        "extensions": [],
+        "cloud_rel": [],
+        "plugin_rel": [],
+        "launch_args": _args,
+    })
+
 
 class SuiteConfig:
     """Persists KinoSuite Hub preferences, custom registered apps, and recent files."""
@@ -224,11 +251,15 @@ def discover_suite_apps(suite_root: str, cfg: SuiteConfig) -> List[KinoAppInfo]:
                 plugin_dirs=[os.path.join(suite_root, r) for r in sp["plugin_rel"] if os.path.isdir(os.path.join(suite_root, r))],
                 test_script=test_script,
                 build_script=build_script,
+                launch_args=list(sp.get("launch_args", [])),
             )
         )
 
-    # Custom user-registered Kino apps (future-proofing for Kino3D, KinoMotion, etc.)
+    # Custom user-registered Kino apps (skipping any that are now built in)
+    builtin_ids = {a.app_id for a in apps}
     for c in cfg.data.get("custom_apps", []):
+        if c.get("app_id") in builtin_ids:
+            continue
         apps.append(
             KinoAppInfo(
                 app_id=c["app_id"],

@@ -22,8 +22,12 @@ def main() -> None:
     apps = discover_suite_apps(ROOT, cfg)
     installed = [a.name for a in apps if a.installed]
     print("Discovered Installed KinoSuite Apps:", installed)
-    for expected in ("KinoCut", "KinoShop", "KinoDraw", "KinoWave", "KinoFill"):
+    for expected in ("KinoCut", "KinoShop", "KinoDraw", "KinoWave", "KinoFill",
+                     "KinoPose", "KinoComic", "KinoDoc", "KinoMotion", "KinoSheet", "KinoPoint"):
         assert expected in installed, f"Missing {expected}"
+    ids = [a.app_id for a in apps]
+    assert len(ids) == len(set(ids)), f"Duplicate apps: {ids}"
+    assert next(a for a in apps if a.app_id == "kinopoint").launch_args == ["--no-lan"]
 
     # Verify Universal File Router
     assert route_file_to_app("clip.mp4", apps).app_id == "kinocut"
@@ -68,7 +72,7 @@ def main() -> None:
     assert os.path.isfile(shot) and os.path.getsize(shot) > 10000
     win.cfg.data["minimize_to_tray"] = False
     win.close()
-    print(f"[PASS] KinoSuite Hub verified! Startup: {t_ms:.0f} ms | Apps: {len(installed)}/5 | Cloud/Recent: {len(win._all_projects)} | Plugins: {len(win._all_plugins)}")
+    print(f"[PASS] KinoSuite Hub verified! Startup: {t_ms:.0f} ms | Apps: {len(installed)} | Cloud/Recent: {len(win._all_projects)} | Plugins: {len(win._all_plugins)}")
 
 
 if __name__ == "__main__":

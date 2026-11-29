@@ -20,14 +20,15 @@
 
 ## Prebuilt Windows Downloads (No Python Required)
 
-Download ready-to-run standalone Windows `.exe` executables directly from [**GitHub Releases**](https://github.com/AveyCole/KinoSuite/releases/latest):
+Download from [**GitHub Releases**](https://github.com/AveyCole/KinoSuite/releases/latest):
 
-- **`KinoSuite.exe`** — Unified KinoSuite Hub (drop alongside any `Kino*.exe` apps to launch and route files)
-- [**`KinoCut.exe`**](https://github.com/AveyCole/KinoSuite/releases/latest/download/KinoCut.exe) — Non-linear video editor
-- **`KinoShop.exe`** — Raster Photo Editor
-- **`KinoDraw.exe`** — Vector Illustration Studio
-- **`KinoWave.exe`** — Multitrack Audio & VST3/VST2 Studio
-- **`KinoFill.exe`** — PDF Editor & Form Studio
+1. **`KinoSuite-v1.1.0-Windows.zip`**: the KinoSuite Hub plus KinoCut, KinoShop, KinoDraw, KinoWave, KinoFill and KinoPortal.
+2. Any of the web apps you want, one zip each, with the WebView2 runtime included:
+   `KinoSuite-v1.1.0-KinoComic.zip`, `-KinoDoc.zip`, `-KinoMotion.zip`, `-KinoPoint.zip`, `-KinoPose.zip`, `-KinoSheet.zip`.
+3. Extract every zip into the same place. They all unpack into one `KinoSuite` folder.
+4. Run `KinoSuite\KinoSuite.exe`. The hub lists every app you extracted.
+
+No Python install is needed.
 
 ### WebView2 apps (KinoDoc, KinoSheet, KinoPoint, KinoMotion, KinoComic, KinoPose)
 
