@@ -22,7 +22,7 @@ def main() -> None:
     apps = discover_suite_apps(ROOT, cfg)
     installed = [a.name for a in apps if a.installed]
     print("Discovered Installed KinoSuite Apps:", installed)
-    for expected in ("KinoCut", "KinoShop", "KinoDraw", "KinoWave", "KinoFill", "KinoPixel"):
+    for expected in ("KinoCut", "KinoShop", "KinoDraw", "KinoWave", "KinoFill"):
         assert expected in installed, f"Missing {expected}"
 
     # Verify Universal File Router
@@ -31,8 +31,6 @@ def main() -> None:
     assert route_file_to_app("logo.svg", apps).app_id == "kinodraw"
     assert route_file_to_app("mix.wav", apps).app_id == "kinowave"
     assert route_file_to_app("form.pdf", apps).app_id == "kinofill"
-    assert route_file_to_app("starbit.kpx", apps).app_id == "kinopixel"
-    assert route_file_to_app("starbit.gba", apps).app_id == "kinopixel"
 
     # Verify Single-Instance Guard blocks a second Hub instance and wakes the primary instance
     from main import SingleInstanceGuard
@@ -70,7 +68,7 @@ def main() -> None:
     assert os.path.isfile(shot) and os.path.getsize(shot) > 10000
     win.cfg.data["minimize_to_tray"] = False
     win.close()
-    print(f"[PASS] KinoSuite Hub verified! Startup: {t_ms:.0f} ms | Apps: {len(installed)}/6 | Cloud/Recent: {len(win._all_projects)} | Plugins: {len(win._all_plugins)}")
+    print(f"[PASS] KinoSuite Hub verified! Startup: {t_ms:.0f} ms | Apps: {len(installed)}/5 | Cloud/Recent: {len(win._all_projects)} | Plugins: {len(win._all_plugins)}")
 
 
 if __name__ == "__main__":

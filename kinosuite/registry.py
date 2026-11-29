@@ -134,20 +134,6 @@ BUILTIN_APP_SPECS: List[Dict[str, Any]] = [
         "cloud_rel": [os.path.join("KinoFill", ".kinofill_data")],
         "plugin_rel": [],
     },
-    {
-        "app_id": "kinopixel",
-        "name": "KinoPixel",
-        "monogram": "Kp",
-        "tagline": "From-scratch GB/GBC/GBA game studio — sprites, animation, button wiring, PSG chiptune & playable .gba ROMs",
-        "category": "Retro Games (GB/GBA)",
-        "accent": "#8B5CF6",
-        "bg_hex": "#161029",
-        "exe_candidates": [os.path.join("KinoPixel", "KinoPixel.exe"), "KinoPixel.exe"],
-        "folder_rel": "KinoPixel",
-        "extensions": [".kpx", ".gba", ".gbc", ".gb"],
-        "cloud_rel": [os.path.join("KinoPixel", ".kinocloud"), os.path.join("KinoPixel", "examples")],
-        "plugin_rel": [],
-    },
 ]
 
 
@@ -283,7 +269,6 @@ def portal_targets(file_path: str, apps: List[KinoAppInfo]) -> List[KinoAppInfo]
         "kinodraw": raster | {".svg", ".kdrw", ".kdraw"},
         "kinowave": {".kwp", ".wav", ".flac", ".mp3", ".ogg", ".opus", ".m4a", ".aiff", ".aif", ".wma", ".ac3", ".amr", ".mid", ".midi"},
         "kinofill": {".pdf", ".kinofill", ".freefill", ".lfill"},
-        "kinopixel": raster | {".kpx"},
     }
     return [app for app in apps if not app.is_custom and app.installed and ext in formats.get(app.app_id, ())]
 
@@ -427,7 +412,7 @@ def collect_suite_projects(apps: List[KinoAppInfo], cfg: SuiteConfig) -> List[Di
             })
 
     # Scan each app's .kinocloud / data directories for saved projects
-    proj_exts = {".ksd", ".kdraw", ".kwp", ".kcut", ".kpx", ".gba", ".pdf", ".svg", ".wav", ".png"}
+    proj_exts = {".ksd", ".kdraw", ".kwp", ".kcut", ".pdf", ".svg", ".wav", ".png"}
     for app in apps:
         for cdir in app.cloud_dirs:
             if not os.path.isdir(cdir):

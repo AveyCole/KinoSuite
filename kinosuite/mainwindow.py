@@ -73,7 +73,7 @@ class FileDropZone(QFrame):
         lay.setContentsMargins(16, 8, 16, 8)
         lay.setSpacing(12)
 
-        lbl = QLabel("<b>Universal File Router</b> — Drop any Video, Photo, Vector, Audio, MIDI, PDF, or Retro Game (.kpx/.gba) file here to open it automatically in the matching KinoSuite app")
+        lbl = QLabel("<b>Universal File Router</b> — Drop any Video, Photo, Vector, Audio, MIDI, or PDF file here to open it automatically in the matching KinoSuite app")
         lbl.setWordWrap(True)
         lay.addWidget(lbl, 1)
 
@@ -117,7 +117,7 @@ class AppCardWidget(QFrame):
         top.setSpacing(12)
 
         lbl_icon = QLabel()
-        lbl_icon.setPixmap(make_app_badge(app.monogram, app.accent, app.bg_hex, 52, wave_bars=(app.app_id == "kinowave"), pixel_blocks=(app.app_id == "kinopixel")))
+        lbl_icon.setPixmap(make_app_badge(app.monogram, app.accent, app.bg_hex, 52, wave_bars=(app.app_id == "kinowave")))
         lbl_icon.setFixedSize(52, 52)
         top.addWidget(lbl_icon)
 
@@ -547,7 +547,7 @@ class KinoSuiteHubWindow(QMainWindow):
         top.addWidget(t)
         top.addStretch(1)
         self.cmb_proj_filter = QComboBox()
-        self.cmb_proj_filter.addItems(["All Apps", "KinoCut", "KinoShop", "KinoDraw", "KinoWave", "KinoFill", "KinoPixel"])
+        self.cmb_proj_filter.addItems(["All Apps", "KinoCut", "KinoShop", "KinoDraw", "KinoWave", "KinoFill"])
         self.cmb_proj_filter.currentTextChanged.connect(self._render_projects_table)
         top.addWidget(self.cmb_proj_filter)
         lay.addLayout(top)
@@ -633,8 +633,7 @@ class KinoSuiteHubWindow(QMainWindow):
         workflows = [
             ("Video + Audio Mastering", "Launch KinoCut & KinoWave side-by-side for soundtrack mixing & sound design.", ["kinocut", "kinowave"], "#FF4D6D"),
             ("Vector + Photo Design", "Launch KinoDraw & KinoShop together for brand assets, posters, and retouching.", ["kinodraw", "kinoshop"], "#FF9A00"),
-            ("Retro Game + Chiptune Dev", "Launch KinoPixel & KinoWave together to craft GB/GBC/GBA sprites, SFX, and playable .gba ROMs.", ["kinopixel", "kinowave"], "#8B5CF6"),
-            ("Complete KinoSuite Studio", "Launch all 6 KinoSuite creative studios at once.", ["kinocut", "kinoshop", "kinodraw", "kinowave", "kinofill", "kinopixel"], "#00C2FF"),
+            ("Complete KinoSuite Studio", "Launch all 5 KinoSuite creative studios at once.", ["kinocut", "kinoshop", "kinodraw", "kinowave", "kinofill"], "#00C2FF"),
         ]
         for i, (title, desc, ids, col) in enumerate(workflows):
             card = QFrame()

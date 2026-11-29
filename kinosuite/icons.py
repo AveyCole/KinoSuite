@@ -1,5 +1,5 @@
 """Programmatic crisp KinoSuite master badge ('KS') and authentic sibling app badges
-(KinoCut Kc, KinoShop Ks, KinoDraw Kd, KinoWave Kw, KinoFill Kf, KinoPixel Kp)."""
+(KinoCut Kc, KinoShop Ks, KinoDraw Kd, KinoWave Kw, KinoFill Kf)."""
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF, Qt
@@ -61,7 +61,7 @@ def make_suite_pixmap(size: int = 64) -> QPixmap:
     return pm
 
 
-def make_app_badge(monogram: str, accent: str, bg_hex: str, size: int = 56, wave_bars: bool = False, pixel_blocks: bool = False) -> QPixmap:
+def make_app_badge(monogram: str, accent: str, bg_hex: str, size: int = 56, wave_bars: bool = False) -> QPixmap:
     """Create a matching KinoSuite rounded-square monogram badge for any Kino app."""
     pm = QPixmap(size, size)
     pm.fill(Qt.GlobalColor.transparent)
@@ -89,17 +89,6 @@ def make_app_badge(monogram: str, accent: str, bg_hex: str, size: int = 56, wave
         for i, r in enumerate(bars):
             bh = size * r * 0.48
             p.drawRoundedRect(QRectF(sx + i * bw + 1, size * 0.55 - bh / 2, bw * 0.65, bh), 1.5, 1.5)
-
-    if pixel_blocks:
-        cell = size * 0.11
-        for rx, ry, col in (
-            (0.16, 0.28, QColor(167, 139, 250, 45)),
-            (0.73, 0.28, QColor(245, 158, 11, 45)),
-            (0.16, 0.72, QColor(52, 211, 153, 42)),
-            (0.73, 0.72, QColor(139, 92, 246, 52)),
-        ):
-            p.setBrush(col)
-            p.drawRoundedRect(QRectF(size * rx, size * ry, cell, cell), 1.5, 1.5)
 
     font = QFont("Segoe UI", max(8, int(size * 0.38)), QFont.Weight.Bold)
     font.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 93)

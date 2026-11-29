@@ -106,19 +106,6 @@ def main() -> int:
             ["numpy", "cv2", "PIL", "reportlab", "pypdf", "sounddevice", "PySide6.QtPdf", "PySide6.QtPdfWidgets", "PySide6.QtSvg", "PySide6.QtPrintSupport"],
         ),
         (
-            "KinoPixel",
-            os.path.join(ROOT, "KinoPixel", "main.py"),
-            os.path.join(ROOT, "KinoPixel", "KinoPixel.ico"),
-            [
-                "--collect-data", "_sounddevice_data",
-                "--collect-binaries", "_sounddevice_data",
-                "--hidden-import", "sounddevice",
-                "--hidden-import", "_sounddevice_data",
-                "--hidden-import", "PIL.Image",
-            ],
-            ["cv2", "reportlab", "pypdf", "PySide6.QtPdf", "PySide6.QtPdfWidgets", "PySide6.QtSvg", "PySide6.QtPrintSupport"],
-        ),
-        (
             "KinoShop",
             os.path.join(ROOT, "KinoShop", "main.py"),
             os.path.join(ROOT, "KinoShop", "KinoShop.ico"),
@@ -158,14 +145,9 @@ def main() -> int:
     if not only or "kinocut" in only:
         build_kinocut()
 
-    # Copy standalone KinoWave and the showcase GBA ROMs.
+    # Copy standalone KinoWave.
     for src, dst_name in [
         (os.path.join(ROOT, "KinoWave", "KinoWave.exe"), "KinoWave.exe"),
-        (os.path.join(ROOT, "KinoPixel", "examples", "starbit_quest.gba"), "starbit_quest.gba"),
-        (os.path.join(ROOT, "KinoPixel", "examples", "bsl_fusion.gba"), "bsl_fusion.gba"),
-        (os.path.join(ROOT, "KinoPixel", "examples", "legacy_rpg.gba"), "legacy_rpg.gba"),
-        (os.path.join(ROOT, "KinoPixel", "examples", "omega_wing.gba"), "omega_wing.gba"),
-        (os.path.join(ROOT, "KinoPixel", "examples", "advance_ops.gba"), "advance_ops.gba"),
     ]:
         if os.path.isfile(src):
             shutil.copy2(src, os.path.join(OUT_DIR, dst_name))
